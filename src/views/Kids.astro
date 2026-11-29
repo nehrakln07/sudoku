@@ -4,16 +4,17 @@ import { join } from 'node:path';
 import ContentPage from '../components/ContentPage.astro';
 import Sections from '../components/Sections.astro';
 import KidsGame from '../game/KidsGame';
-import { getMessages } from '../i18n';
+import { getGuides, getMessages } from '../i18n';
 
 
 const { locale } = Astro.props;
 const messages = getMessages(locale);
 const copy = messages.features.kids;
+const more = getGuides(locale)?.extras.kids ?? [];
 const initial = (JSON.parse(readFileSync(join(process.cwd(), 'public', 'kids', '4x4.json'), 'utf8')) as Array<{ g: string; s: string }>)[0];
 ---
 
-<ContentPage locale={locale} path="/kids/" title={copy.title} description={copy.description}>
+<ContentPage view="Kids" ogImage="kids" locale={locale} path="/kids/" title={copy.title} description={copy.description}>
   <header class="page-head">
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.lead}</p>
@@ -24,5 +25,6 @@ const initial = (JSON.parse(readFileSync(join(process.cwd(), 'public', 'kids', '
     <h2>{copy.rulesHeading}</h2>
     <ol>{copy.rules.map((r) => <li>{r}</li>)}</ol>
     <Sections sections={copy.sections} />
+    <Sections sections={more} />
   </div>
 </ContentPage>

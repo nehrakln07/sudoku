@@ -8,7 +8,6 @@ import { TECHNIQUE_ORDER, type TechniqueId } from '../engine/types';
 import { getMessages } from '../i18n';
 import { format } from '../i18n/format';
 import { localePath } from '../i18n/utils';
-import { howToLd } from '../lib/jsonld';
 
 
 const { locale, id } = Astro.props as { locale: Locale; id: TechniqueId };
@@ -22,16 +21,9 @@ const vars = { n: index + 1, total, technique: name, summary: guide.summary };
 const previous = TECHNIQUE_ORDER[index - 1];
 const next = TECHNIQUE_ORDER[index + 1];
 const path = `/learn/${id}/`;
-const howTo = howToLd(
-  locale,
-  path,
-  format(copy.howToName, vars),
-  guide.summary,
-  guide.steps.map((text, i) => ({ name: format(copy.stepName, { n: i + 1 }), text })),
-);
 ---
 
-<ContentPage locale={locale} path={path} title={format(copy.title, vars)} description={format(copy.description, vars)} jsonLd={[howTo]}>
+<ContentPage view="Lesson" noindex locale={locale} path={path} title={format(copy.title, vars)} description={format(copy.description, vars)}>
   <link slot="head" rel="preload" href={`/drills/${id}.json`} as="fetch" crossorigin="anonymous" />
   <header class="page-head">
     <h1>{format(copy.h1, vars)}</h1>

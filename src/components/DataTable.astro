@@ -1,0 +1,28 @@
+---
+interface Props {
+  caption?: string;
+  head: string[];
+  rows: Array<Array<unknown>>;
+  /** First column is a row header. */
+  rowHeaders?: boolean;
+}
+const { caption, head, rows, rowHeaders = true } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table class="data-table">
+    {caption && <caption>{caption}</caption>}
+    <thead>
+      <tr>{head.map((h) => <th scope="col">{h}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            {row.map((cell, i) => (rowHeaders && i === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

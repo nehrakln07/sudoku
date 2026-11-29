@@ -18,6 +18,8 @@ export const slugs = {
     kids: 'bambini',
     widget: 'widget',
     embed: 'incorpora',
+    glossary: 'glossario',
+    'difficulty-levels': 'livelli-di-difficolta',
   },
   techniques: {
     'naked-single': 'singolo-nudo',

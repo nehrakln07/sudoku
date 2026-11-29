@@ -22,6 +22,8 @@ export const slugs = {
     kids: 'kids',
     widget: 'widget',
     embed: 'embed',
+    glossary: 'glossary',
+    'difficulty-levels': 'difficulty-levels',
   },
   techniques: {
     'naked-single': 'naked-single',

@@ -2,11 +2,11 @@
 import { SITE_NAME, type Locale } from '../config';
 import Game from '../game/Game';
 import type { Puzzle } from '../engine/types';
-import { getMessages } from '../i18n';
+import { getGuides, getMessages } from '../i18n';
 import { absoluteUrl, localePath } from '../i18n/utils';
 import { TECHNIQUE_ORDER } from '../engine/types';
 import Base from '../layouts/Base.astro';
-import { faqLd, videoGameLd, websiteLd } from '../lib/jsonld';
+import { faqLd, organizationLd, videoGameLd, websiteLd } from '../lib/jsonld';
 import { siteLinks } from './links';
 import AdSlot from './AdSlot.astro';
 import Faq from './Faq.astro';
@@ -36,10 +36,11 @@ const ui = messages.ui;
 const techniqueSummaries = Object.fromEntries(TECHNIQUE_ORDER.map((id) => [id, messages.techniques[id].summary]));
 
 const jsonLd: object[] = [videoGameLd(locale, path, `${SITE_NAME} – ${h1}`, description), faqLd(faq)];
-if (home) jsonLd.unshift(websiteLd(locale, description));
+if (home) jsonLd.unshift(websiteLd(locale, description), organizationLd());
+const guides = getGuides(locale);
 ---
 
-<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside>
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside ogImage={home ? 'default' : 'game'}>
   <header class="page-head">
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
@@ -68,6 +69,15 @@ if (home) jsonLd.unshift(websiteLd(locale, description));
   <div class="prose">
     <Sections sections={sections} />
     <Faq heading={ui.faqHeading} items={faq} />
+    {
+      guides && (
+        <p class="next-links">
+          <a class="btn" href={localePath(locale, '/strategy/')}>{guides.labels.hubLink}</a>
+          <a class="btn" href={localePath(locale, '/solver/')}>{guides.labels.solverLink}</a>
+          <a class="btn" href={localePath(locale, '/difficulty-levels/')}>{guides.labels.levelsLink}</a>
+        </p>
+      )
+    }
   </div>
 
   <slot name="walkthrough" />

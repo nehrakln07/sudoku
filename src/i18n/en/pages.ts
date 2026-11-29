@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku Haven – Free Online Sudoku, Easy to Expert',
+    title: 'Sudoku Online – Play Free Sudoku Puzzles | Sudoku Haven',
     description:
-      'Play free Sudoku online with a fresh puzzle every time. Notes, hints, a daily puzzle and four difficulty levels. No sign-up, works offline.',
-    h1: 'Free Online Sudoku',
-    lead: 'A medium puzzle is ready for you. Pick a cell, enter a digit and see how far logic takes you.',
+      'Play sudoku online for free with a fresh puzzle every time. Notes, hints, a daily puzzle and four levels. No sign-up, and it works offline.',
+    h1: 'Play Free Sudoku Online',
+    lead: 'Play sudoku online for free: a medium puzzle is ready, so pick a cell, enter a digit and see how far logic takes you.',
     sections: [
       {
         heading: 'A calm place to play Sudoku',
@@ -53,7 +53,7 @@ export const pages = {
       description:
         'Play easy Sudoku online for free. Beginner-friendly puzzles that only need basic singles, with notes, hints and automatic saving.',
       h1: 'Easy Sudoku',
-      lead: 'Gentle puzzles that only need the two basic techniques. A great place to start.',
+      lead: 'Easy sudoku puzzles that only need the two basic techniques, naked and hidden singles. A great place to start.',
       sections: [
         {
           heading: 'What makes a puzzle easy?',
@@ -89,7 +89,7 @@ export const pages = {
       description:
         'Play medium Sudoku online for free. Puzzles that need naked pairs, pointing pairs and box-line reduction, with notes, hints and saved progress.',
       h1: 'Medium Sudoku',
-      lead: 'A step up from the basics. Singles are no longer enough, so pencil marks start to pay off.',
+      lead: 'Medium sudoku puzzles are a step up from the basics. Singles are no longer enough, so pencil marks start to pay off.',
       sections: [
         {
           heading: 'What to expect',
@@ -126,7 +126,7 @@ export const pages = {
       description:
         'Play hard Sudoku online for free. Puzzles that require hidden pairs, naked triples and X-wing. Notes, undo, hints and automatic saving included.',
       h1: 'Hard Sudoku',
-      lead: 'Serious puzzles for players who already know the basics. Expect hidden pairs, triples and X-wings.',
+      lead: 'Hard sudoku puzzles for players who already know the basics. Expect hidden pairs, triples and X-wings.',
       sections: [
         {
           heading: 'The techniques you will need',
@@ -163,7 +163,7 @@ export const pages = {
       description:
         'Play expert Sudoku online for free. The toughest puzzles, built around swordfish, XY-wing and deeper logic. Hints, notes and saved progress.',
       h1: 'Expert Sudoku',
-      lead: 'The toughest puzzles on the site. Swordfish, XY-wing and logic that goes further still.',
+      lead: 'Expert sudoku puzzles are the toughest on the site: swordfish, XY-wing and logic that goes further still.',
       sections: [
         {
           heading: 'Built for patient solvers',
@@ -201,7 +201,7 @@ export const pages = {
     description:
       'Today’s free daily Sudoku, the same puzzle for every player. Keep your streak going and browse the archive of past daily puzzles.',
     h1: 'Daily Sudoku',
-    lead: 'One puzzle a day, the same for everyone. Win on the day to extend your streak.',
+    lead: 'Today’s daily sudoku is one puzzle a day, the same for everyone. Win on the day to extend your streak.',
     sections: [
       {
         heading: 'How the daily puzzle works',
@@ -330,7 +330,7 @@ export const pages = {
     description:
       'Print free Sudoku puzzles at any difficulty. Choose a level and how many puzzles per page, with solutions on a separate page.',
     h1: 'Printable Sudoku',
-    lead: 'Pick a level, choose how many puzzles you want and print a clean sheet.',
+    lead: 'Printable sudoku sheets in four levels: pick a level, choose how many puzzles you want and print a clean page.',
     intro: [
       'Each sheet is laid out for standard A4 and US Letter paper with large, high-contrast grids. Turn on the solutions option to print an answer page after the puzzles.',
     ],
@@ -415,7 +415,7 @@ export const pages = {
     link: 'Play Sudoku instead',
   },
   strategyIndex: {
-    title: 'Sudoku Strategy Guides – Every Technique Explained | Sudoku Haven',
+    title: 'Sudoku Strategy Guides – All Techniques | Sudoku Haven',
     description:
       'Learn every Sudoku technique from naked singles to swordfish. Step-by-step guides with diagrams, ordered from easy to expert.',
     h1: 'Sudoku Strategy Guides',

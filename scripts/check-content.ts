@@ -104,7 +104,13 @@ for (const locale of locales) {
   const tag = `[${code}]`;
   const m = getMessages(code);
 
-  compareShape(en as unknown as Json, m as unknown as Json, '', tag);
+  // The long-form guides are required for live languages and optional while a language is under review.
+  const enShape = { ...en } as Record<string, unknown>;
+  if (!m.guides) {
+    if (locale.status === 'live') fail(`${tag} is live but has no long-form guides (guides.ts)`);
+    delete enShape.guides;
+  }
+  compareShape(enShape as unknown as Json, m as unknown as Json, '', tag);
 
   const archiveVars = {
     date: 'x', weekday: 'x', difficulty: m.game.difficulties.medium, clues: 24, days: 90,
@@ -135,6 +141,29 @@ for (const locale of locales) {
     if (block.faq.length < 3) fail(`${tag} ${name}: needs at least 3 FAQ entries`);
   }
 
+  // ---- long-form guides: definitions have a fixed length so they work as stand-alone answers ----
+  if (m.guides) {
+    const g = m.guides;
+    const defLimits = unit === 'words' ? { min: 40, max: 60 } : { min: Math.round(min / 12), max: Math.round(max / 5) };
+    const definitions: Array<[string, string]> = [
+      ['hub', g.hub.definition],
+      ['rules', g.rules.definition],
+      ['solver', g.solver.definition],
+      ['glossary', g.glossary.definition],
+      ['levels', g.levels.definition],
+      ...Object.entries(g.technique).map(([k, t]) => [`technique:${k}`, t.definition] as [string, string]),
+    ];
+    for (const [name, text] of definitions) {
+      const n = words(text, unit);
+      if (n < defLimits.min || n > defLimits.max) fail(`${tag} guides ${name}: definition is ${n} ${unit}, expected ${defLimits.min}-${defLimits.max}`);
+    }
+    const termIds = g.glossary.terms.map((t) => t.id);
+    if (new Set(termIds).size !== termIds.length) fail(`${tag} guides glossary has duplicate term ids`);
+    for (const [k, t] of Object.entries(g.technique)) {
+      if (t.faq.length < 3) fail(`${tag} guides technique:${k} needs at least 3 FAQ entries`);
+    }
+  }
+
   // ---- titles and descriptions ----
   const { titleMax, descMin, descMax } = locale.meta;
   const metas: Array<[string, string, string]> = [
@@ -159,6 +188,16 @@ for (const locale of locales) {
         [`practice:${k}`, format(m.features.learn.practice.title, vars), format(m.features.learn.practice.description, { ...vars, summary: t.summary })],
       ] as Array<[string, string, string]>;
     }),
+    ...(m.guides
+      ? ([
+          ['guide:hub', m.guides.hub.title, m.guides.hub.description],
+          ['guide:rules', m.guides.rules.title, m.guides.rules.description],
+          ['guide:solver', m.guides.solver.title, m.guides.solver.description],
+          ['guide:glossary', m.guides.glossary.title, m.guides.glossary.description],
+          ['guide:levels', m.guides.levels.title, m.guides.levels.description],
+          ...Object.entries(m.guides.technique).map(([k, t]) => [`guide:technique:${k}`, t.title, t.description]),
+        ] as Array<[string, string, string]>)
+      : []),
     ...(['easy', 'medium', 'hard', 'expert'] as const).map((d) => {
       const vars = { difficulty: m.game.difficulties[d], count: 12 };
       return [`pack:${d}`, format(m.features.printPack.title, vars), format(m.features.printPack.description, vars)] as [string, string, string];
@@ -212,7 +251,8 @@ for (const locale of locales) {
           fail(`${tag} ${path}: plural block for "${block.name}" needs ${['other', ...required.filter((c) => c !== 'other')].join(', ')} but has ${block.categories.join(', ')}`);
         }
       }
-      if (path.startsWith('slugs.')) continue;
+      // Slugs, and the glossary's anchor ids and page links, are language-neutral and must match English.
+      if (path.startsWith('slugs.') || /\.(id|link)$/.test(path)) continue;
       const noLetters = !/\p{L}/u.test(source.replace(/\{[^}]*\}/g, ''));
       if (text === source && source.length > 3 && !SAME_OK.test(source) && !noLetters) {
         identical++;

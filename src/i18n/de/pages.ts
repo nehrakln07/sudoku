@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku Haven – Sudoku online spielen, kostenlos',
+    title: 'Sudoku online – Kostenlos und ohne Anmeldung | Sudoku Haven',
     description:
-      'Sudoku kostenlos online spielen: immer neue Rätsel, Notizen, Tipps, ein Tagesrätsel und vier Schwierigkeitsstufen. Ohne Anmeldung, auch offline spielbar.',
-    h1: 'Sudoku online spielen',
-    lead: 'Ein Rätsel der Stufe Mittel wartet auf dich. Wähle eine Zelle, trage eine Ziffer ein und probiere aus, wie weit dich die Logik trägt.',
+      'Sudoku online kostenlos spielen: immer neue Rätsel, Notizen, Tipps, ein Tagesrätsel und vier Stufen. Ohne Anmeldung, auch offline spielbar.',
+    h1: 'Sudoku kostenlos online spielen',
+    lead: 'Sudoku online spielen, kostenlos und ohne Anmeldung: Ein mittleres Rätsel wartet schon. Wähle eine Zelle, trage eine Ziffer ein und probiere aus, wie weit dich die Logik trägt.',
     sections: [
       {
         heading: 'Ein ruhiger Ort für dein Sudoku',
@@ -49,11 +49,11 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Leichtes Sudoku – Kostenlose Rätsel für Anfänger | Sudoku Haven',
+      title: 'Sudoku leicht – Kostenlose Anfänger-Rätsel | Sudoku Haven',
       description:
-        'Leichtes Sudoku kostenlos online spielen. Einsteigerfreundliche Rätsel, die nur einfache Einzelkandidaten brauchen, mit Notizen, Tipps und Autospeicherung.',
+        'Sudoku leicht und kostenlos online spielen. Einsteigerfreundliche Rätsel, die nur Einzelkandidaten brauchen, mit Notizen, Tipps und Autospeicherung.',
       h1: 'Leichtes Sudoku',
-      lead: 'Sanfte Rätsel, die nur die zwei Grundtechniken brauchen. Ein idealer Einstieg.',
+      lead: 'Leichte Sudoku-Rätsel, die nur die zwei Grundtechniken brauchen: Einzelkandidat und Versteckter Einzelkandidat. Ein idealer Einstieg.',
       sections: [
         {
           heading: 'Was macht ein Rätsel leicht?',
@@ -85,11 +85,11 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Mittleres Sudoku – Kostenlose Rätsel online | Sudoku Haven',
+      title: 'Sudoku mittel – Kostenlose Rätsel online | Sudoku Haven',
       description:
-        'Mittleres Sudoku kostenlos online spielen. Rätsel, die Nackte Paare, Hinweisende Paare und Block-Linien-Reduktion brauchen, mit Notizen und Tipps.',
+        'Sudoku mittel kostenlos online spielen. Rätsel, die Nackte Paare, Hinweisende Paare und Block-Linien-Reduktion brauchen, mit Notizen und Tipps.',
       h1: 'Mittleres Sudoku',
-      lead: 'Ein Schritt über die Grundlagen hinaus. Einzelkandidaten reichen nicht mehr, deshalb lohnen sich Notizen jetzt.',
+      lead: 'Mittlere Sudoku-Rätsel sind ein Schritt über die Grundlagen hinaus. Einzelkandidaten reichen nicht mehr, deshalb lohnen sich Notizen jetzt.',
       sections: [
         {
           heading: 'Das erwartet dich',
@@ -122,11 +122,11 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Schweres Sudoku – Knifflige kostenlose Rätsel | Sudoku Haven',
+      title: 'Sudoku schwer – Knifflige kostenlose Rätsel | Sudoku Haven',
       description:
-        'Schweres Sudoku kostenlos online spielen. Rätsel mit Versteckten Paaren, Nackten Tripeln und X-Wing. Notizen, Rückgängig, Tipps und Autospeicherung inklusive.',
+        'Sudoku schwer kostenlos online spielen. Rätsel mit Versteckten Paaren, Nackten Tripeln und X-Wing, mit Notizen, Tipps und Autospeicherung.',
       h1: 'Schweres Sudoku',
-      lead: 'Anspruchsvolle Rätsel für alle, die die Grundlagen schon kennen. Dich erwarten Versteckte Paare, Tripel und X-Wings.',
+      lead: 'Schwere Sudoku-Rätsel für alle, die die Grundlagen schon kennen. Dich erwarten Versteckte Paare, Tripel und X-Wings.',
       sections: [
         {
           heading: 'Diese Techniken brauchst du',
@@ -159,11 +159,11 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Experten-Sudoku – Die schwersten kostenlosen Rätsel | Sudoku Haven',
+      title: 'Sudoku extrem schwer – Experten-Rätsel | Sudoku Haven',
       description:
-        'Experten-Sudoku kostenlos online spielen. Die härtesten Rätsel rund um Swordfish, XY-Wing und tiefere Logik. Mit Tipps, Notizen und gespeichertem Fortschritt.',
+        'Sudoku extrem schwer kostenlos online spielen: die härtesten Rätsel rund um Swordfish, XY-Wing und tiefere Logik, mit Tipps und Notizen.',
       h1: 'Experten-Sudoku',
-      lead: 'Die härtesten Rätsel der Seite. Swordfish, XY-Wing und Logik, die noch weiter geht.',
+      lead: 'Experten-Sudoku mit den härtesten Rätseln der Seite: Swordfish, XY-Wing und Logik, die noch weiter geht.',
       sections: [
         {
           heading: 'Für geduldige Löser gemacht',
@@ -201,7 +201,7 @@ export const pages = {
     description:
       'Das kostenlose Tagesrätsel: Sudoku für alle Spieler gleich. Halte deine Serie am Laufen und stöbere im Archiv vergangener Tagesrätsel.',
     h1: 'Tägliches Sudoku',
-    lead: 'Ein Rätsel pro Tag, für alle gleich. Löse es am selben Tag, um deine Serie zu verlängern.',
+    lead: 'Das tägliche Sudoku: ein Rätsel pro Tag, für alle gleich. Löse es am selben Tag, um deine Serie zu verlängern.',
     sections: [
       {
         heading: 'So funktioniert das Tagesrätsel',
@@ -234,8 +234,8 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Tägliches Sudoku vom {date} | Sudoku Haven',
-    description: 'Spiele das tägliche Sudoku vom {date} (Stufe: {difficulty}). Kostenlos, mit Notizen, Tipps und gespeichertem Fortschritt, mit demselben Raster wie damals.',
+    title: 'Sudoku vom {date} | Sudoku Haven',
+    description: 'Spiele das tägliche Sudoku vom {date} ({difficulty}): kostenlos, mit Notizen, Tipps und Autospeicherung, im selben Raster wie damals.',
     h1: 'Tägliches Sudoku, {date}',
     lead: 'Das Rätsel der Stufe {difficulty} vom {weekday}. Archiv-Rätsel ändern sich nie.',
     previous: '← Vortag',
@@ -330,7 +330,7 @@ export const pages = {
     description:
       'Kostenlose Sudoku-Rätsel in jeder Stufe ausdrucken. Wähle Stufe und Anzahl der Rätsel pro Seite, die Lösungen kommen auf eine eigene Seite.',
     h1: 'Sudoku zum Ausdrucken',
-    lead: 'Wähle eine Stufe und die Anzahl der Rätsel und drucke ein sauberes Blatt aus.',
+    lead: 'Sudoku zum Ausdrucken in vier Stufen: Wähle eine Stufe und die Anzahl der Rätsel und drucke ein sauberes Blatt aus.',
     intro: [
       'Jedes Blatt ist für Standard-A4- und US-Letter-Papier ausgelegt, mit großen, kontrastreichen Rastern. Aktiviere die Lösungsoption, um nach den Rätseln eine Lösungsseite auszudrucken.',
     ],

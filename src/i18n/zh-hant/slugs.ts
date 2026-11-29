@@ -18,6 +18,8 @@ export const slugs = {
     kids: 'ertong',
     widget: 'widget',
     embed: 'qianru',
+    glossary: 'mingci',
+    'difficulty-levels': 'nanduji',
   },
   techniques: {
     'naked-single': 'weiyi-houxuanshu',

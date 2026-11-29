@@ -26,14 +26,27 @@ Other checks that run against the content and the build output:
 
 ```sh
 npm run check:content   # locale checks (also run before every build)
-npm run check:seo       # run after a build: SEO, language statuses, hreflang, sitemaps
+npm run check:seo       # SEO checks on the built site (also the last step of npm run build)
+npm run stats           # recount which puzzles need which technique (also part of npm run puzzles)
 npm run verify:puzzles  # the no-guessing guarantee (also runs automatically before every build)
 node scripts/bundle-size.mjs   # gzipped first-load JavaScript per page, fails above 60 KB
 ```
 
+## SEO, AI answers and structured data
+
+`npm run build` ends with `scripts/check-seo.ts`, which **fails the build** on: a missing, duplicate or over-long title, description or canonical; a page without exactly one h1; broken internal links or anchors; orphan pages or pages more than three clicks from the home page; invalid or non-reciprocal hreflang; invalid JSON-LD or JSON-LD that does not match the visible page (FAQ text, dates, breadcrumbs, glossary anchors); a sitemap that lists a noindex page, misses an indexable page or has a wrong `lastmod`; skipped heading levels; thin pages; technique guides outside 900-1,500 words; a missing explicit allow for the AI crawlers in `robots.txt`.
+
+- **Long-form guides.** Each live language has `guides.ts` and `guides-techniques.ts` (strategy hub, ten technique guides, rules, solver, glossary, difficulty explainer, About additions). A language still under `review` may omit `guides`: it then keeps the shorter pages it had and the glossary and difficulty pages are not built for it.
+- **Real numbers only.** `scripts/technique-stats.ts` counts, from the shipped puzzles, how many puzzles at each level use each technique and picks one real position per technique for the worked example. The output (`src/data/technique-stats.json`) is committed; `prebuild` fails if it is out of date with the puzzles or the solver. The words around the numbers live in `guides.ts` as `{placeholders}`; never write a count by hand.
+- **Dates.** "Last updated" and `dateModified` come from git history (`src/lib/modified.ts`): the newest commit among the files a page is made from. Use a full git clone in CI; a shallow clone can only report one date.
+- **Structured data** (`src/lib/jsonld.ts`): WebSite and Organization on the home page, VideoGame on game pages, Article on strategy pages, HowTo on technique and rules pages, FAQPage only where the FAQ is visible, DefinedTerm on the glossary, BreadcrumbList on every page.
+- **Index control.** Practice, lesson, play and widget pages are `noindex` and stay out of the sitemaps (thin or duplicate intent): the strategy page is the single indexable page for each technique.
+- **Crawlers.** `robots.txt` names GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Bingbot and Applebot, and `/llms.txt` is generated as a plain list of the main sections.
+- **Share images.** One per kind of page (`public/og*.png`, drawn by `npm run assets`), with no sentences so they work in every language.
+
 ## Setting your domain
 
-The domain lives in one place: `SITE_URL` in [src/config.ts](src/config.ts). Canonical URLs, hreflang links, Open Graph tags, JSON-LD, the sitemap and `robots.txt` are all derived from it. The site name (`SITE_NAME`) is in the same file. Change both before launch and rebuild.
+The domain lives in one place: `SITE_URL` in [src/config.ts](src/config.ts) (currently `https://sudokutoki.com`); `CONTACT_URL` there is the public contact link shown on the About page. Canonical URLs, hreflang links, Open Graph tags, JSON-LD, the sitemap and `robots.txt` are all derived from it. The site name (`SITE_NAME`) is in the same file. Change both before launch and rebuild.
 
 ## How the puzzles work
 

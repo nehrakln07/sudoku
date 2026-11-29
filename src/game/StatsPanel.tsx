@@ -72,7 +72,7 @@ export function StatsPanel({ stats, labels, features, today, blocked, links, lan
           {labels.stats.longestStreak}: <strong>{format(labels.stats.days, { count: stats?.daily.longest ?? 0 }, lang)}</strong>
         </p>
 
-        <h3>{features.rating.title}</h3>
+        <h2>{features.rating.title}</h2>
         {skill && skill.rating !== null ? (
           <>
             <p>
@@ -91,7 +91,7 @@ export function StatsPanel({ stats, labels, features, today, blocked, links, lan
         )}
         <p class="muted">{features.rating.note}</p>
 
-        <h3>{features.milestones.title}</h3>
+        <h2>{features.milestones.title}</h2>
         {earned.length === 0 ? (
           <p>{features.milestones.none}</p>
         ) : (

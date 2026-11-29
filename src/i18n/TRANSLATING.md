@@ -16,6 +16,7 @@ A language lives in `src/i18n/<prefix>/` where the prefix is the lowercase code 
 | `techniques.ts` | The ten strategy guides |
 | `features.ts` | Hint explanations, lessons and drills, review, play-any-puzzle, widget, kids, printable packs, settings |
 | `slugs.ts` | URL slugs for pages and techniques |
+| `guides.ts`, `guides-techniques.ts` | Long-form guides (strategy hub, technique guides, rules, solver, glossary, difficulty explainer, About additions). Required for `live` languages, optional while a language is under `review`. Same keys and list lengths as English; every number is a `{placeholder}`; each `definition` is 40-60 words (CJK: see `check-content.ts`) |
 | `GLOSSARY.md` | Terms and the game's name in this language (write this first) |
 | `REVIEW.md` | What a native reviewer should look at first |
 | `index.ts` | `export const <name>: Messages = { ui, game, pages, howTo, techniques, features, slugs }` |

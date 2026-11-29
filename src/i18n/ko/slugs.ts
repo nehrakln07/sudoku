@@ -18,6 +18,8 @@ export const slugs = {
     kids: 'eorini',
     widget: 'widget',
     embed: 'sabip',
+    glossary: 'yongeo',
+    'difficulty-levels': 'nanido',
   },
   techniques: {
     'naked-single': 'neikideu-singgeul',

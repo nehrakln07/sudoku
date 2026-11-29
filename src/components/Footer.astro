@@ -1,6 +1,6 @@
 ---
 import { SITE_NAME, type Locale } from '../config';
-import { getMessages, type Messages } from '../i18n';
+import { getGuides, getMessages, type Messages } from '../i18n';
 import { format } from '../i18n/format';
 import { localePath } from '../i18n/utils';
 
@@ -10,6 +10,7 @@ interface Props {
 }
 const { locale, ui } = Astro.props;
 const extra = getMessages(locale).features.nav;
+const guides = getGuides(locale);
 ---
 
 <footer class="site-footer">
@@ -27,6 +28,8 @@ const extra = getMessages(locale).features.nav;
         <li><a href={localePath(locale, '/strategy/')}>{ui.nav.strategy}</a></li>
         <li><a href={localePath(locale, '/solver/')}>{ui.nav.solver}</a></li>
         <li><a href={localePath(locale, '/printable/')}>{ui.nav.printable}</a></li>
+        {guides && <li><a href={localePath(locale, '/glossary/')}>{guides.labels.nav.glossary}</a></li>}
+        {guides && <li><a href={localePath(locale, '/difficulty-levels/')}>{guides.labels.nav.levels}</a></li>}
       </ul>
     </nav>
     <p class="muted">{ui.footer.note}</p>

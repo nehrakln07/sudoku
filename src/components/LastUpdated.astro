@@ -1,0 +1,18 @@
+---
+import type { Locale } from '../config';
+import { getGuides } from '../i18n';
+import { format } from '../i18n/format';
+import { formatDate } from '../i18n/intl';
+import { parseUtcDate } from '../engine/daily';
+
+interface Props {
+  locale: Locale;
+  /** YYYY-MM-DD */
+  date: string;
+}
+const { locale, date } = Astro.props;
+const guides = getGuides(locale);
+const text = guides ? format(guides.labels.updated, { date: formatDate(parseUtcDate(date)!, locale, { dateStyle: 'long' }) }) : '';
+---
+
+{text && <p class="last-updated"><time datetime={date}>{text}</time></p>}

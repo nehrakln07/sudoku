@@ -2,7 +2,8 @@
 import ContentPage from '../components/ContentPage.astro';
 import PrintableTool from '../game/PrintableTool';
 import { SITE_NAME } from '../config';
-import { getMessages } from '../i18n';
+import Sections from '../components/Sections.astro';
+import { getGuides, getMessages } from '../i18n';
 import { localePath } from '../i18n/utils';
 import { DIFFICULTIES } from '../engine/types';
 import { format } from '../i18n/format';
@@ -11,9 +12,10 @@ import { format } from '../i18n/format';
 const { locale } = Astro.props;
 const messages = getMessages(locale);
 const copy = messages.pages.printable;
+const more = getGuides(locale)?.extras.printable ?? [];
 ---
 
-<ContentPage locale={locale} path="/printable/" title={copy.title} description={copy.description}>
+<ContentPage view="PrintableIndex" ogImage="print" locale={locale} path="/printable/" title={copy.title} description={copy.description}>
   <header class="page-head">
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.lead}</p>
@@ -37,5 +39,8 @@ const copy = messages.pages.printable;
       }
     </ul>
   </section>
+  <div class="prose no-print">
+    <Sections sections={more} />
+  </div>
   <noscript><p>{messages.ui.noscript}</p></noscript>
 </ContentPage>

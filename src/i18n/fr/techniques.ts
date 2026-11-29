@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Singleton caché',
     summary: 'Un chiffre qui n’a qu’une seule case possible dans une ligne, une colonne ou une boîte.',
-    title: 'Singleton caché – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Singleton caché – Technique de Sudoku | Sudoku Haven',
     description: 'Découvrez le singleton caché : trouvez l’unique case où un chiffre peut aller dans une ligne, une colonne ou une boîte, avec schéma et conseils.',
     intro: [
       'Un singleton caché est un chiffre qui ne peut aller que dans une seule case d’une ligne, d’une colonne ou d’une boîte, même si cette case a encore plusieurs candidats. Le chiffre se dissimule parmi les autres notes.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Paire pointante',
     summary: 'Un chiffre cantonné à une seule ligne ou colonne à l’intérieur d’une boîte.',
-    title: 'Paire pointante – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Paire pointante – Technique de Sudoku | Sudoku Haven',
     description: 'Découvrez les paires et triplets pointants : quand un chiffre d’une boîte est limité à une ligne, éliminez-le du reste de cette ligne.',
     intro: [
       'Une paire pointante apparaît quand tous les candidats d’un chiffre à l’intérieur d’une boîte se trouvent sur une même ligne ou une même colonne. Le chiffre doit tomber sur cette ligne dans la boîte : il ne peut donc pas figurer sur la même ligne en dehors de la boîte.',

@@ -4,7 +4,7 @@ import { siteLinks } from '../components/links';
 import ContentPage from '../components/ContentPage.astro';
 import { techniqueSummaries } from '../components/techniqueProps';
 import Trainer from '../game/Trainer';
-import { TECHNIQUE_ORDER, type TechniqueId } from '../engine/types';
+import { type TechniqueId } from '../engine/types';
 import { getMessages } from '../i18n';
 import { format } from '../i18n/format';
 import { localePath } from '../i18n/utils';
@@ -17,7 +17,7 @@ const guide = messages.techniques[id];
 const vars = { technique: guide.name, summary: guide.summary };
 ---
 
-<ContentPage locale={locale} path={`/practice/${id}/`} title={format(copy.title, vars)} description={format(copy.description, vars)}>
+<ContentPage view="Practice" noindex locale={locale} path={`/practice/${id}/`} title={format(copy.title, vars)} description={format(copy.description, vars)}>
   <link slot="head" rel="preload" href={`/drills/${id}.json`} as="fetch" crossorigin="anonymous" />
   <header class="page-head">
     <h1>{format(copy.h1, vars)}</h1>

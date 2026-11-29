@@ -1,20 +1,62 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
+import DataTable from '../components/DataTable.astro';
+import Faq from '../components/Faq.astro';
+import LastUpdated from '../components/LastUpdated.astro';
 import { TECHNIQUE_LEVEL, TECHNIQUE_ORDER, DIFFICULTIES } from '../engine/types';
-import { getMessages } from '../i18n';
+import { getGuides, getMessages } from '../i18n';
 import { localePath } from '../i18n/utils';
-
+import { articleLd, faqLd } from '../lib/jsonld';
+import { modifiedFor, publishedFor } from '../lib/modified';
+import { shareText } from '../lib/stats';
 
 const { locale } = Astro.props;
 const messages = getMessages(locale);
 const copy = messages.pages.strategyIndex;
+const guides = getGuides(locale);
+const hub = guides?.hub;
+const L = guides?.labels;
+const modified = modifiedFor(locale, 'StrategyIndex');
+const jsonLd =
+  hub
+    ? [
+        articleLd({ locale, path: '/strategy/', headline: hub.title, description: hub.description, published: publishedFor(locale, 'StrategyIndex'), modified }),
+        faqLd(hub.faq),
+      ]
+    : [];
 ---
 
-<ContentPage locale={locale} path="/strategy/" title={copy.title} description={copy.description}>
+<ContentPage
+  view="StrategyIndex"
+  customUpdated
+  ogImage="guide"
+  locale={locale}
+  path="/strategy/"
+  title={hub ? hub.title : copy.title}
+  description={hub ? hub.description : copy.description}
+  jsonLd={jsonLd}
+>
   <header class="page-head">
-    <h1>{copy.h1}</h1>
-    <p class="lead">{copy.lead}</p>
+    <h1>{hub ? hub.h1 : copy.h1}</h1>
+    <p class={hub ? 'lead definition' : 'lead'}>{hub ? hub.definition : copy.lead}</p>
   </header>
+  {hub && L && <LastUpdated locale={locale} date={modified} />}
+
+  {
+    hub && (
+      <div class="prose">
+        <section>
+          <h2 id="when">{hub.whenHeading}</h2>
+          <ul>{hub.when.map((x) => <li>{x}</li>)}</ul>
+        </section>
+        <section>
+          <h2 id="order">{hub.orderHeading}</h2>
+          <ol>{hub.order.map((x) => <li>{x}</li>)}</ol>
+        </section>
+      </div>
+    )
+  }
+
   {
     DIFFICULTIES.map((level) => {
       const ids = TECHNIQUE_ORDER.filter((id) => TECHNIQUE_LEVEL[id] === level);
@@ -34,5 +76,37 @@ const copy = messages.pages.strategyIndex;
         </section>
       );
     })
+  }
+
+  {
+    hub && guides && (
+      <div class="prose">
+        <section>
+          <h2 id="compare">{hub.tableHeading}</h2>
+          <DataTable
+            head={[hub.tableName, hub.tableLevel, hub.tableCells, hub.tableShare]}
+            rows={TECHNIQUE_ORDER.map((id) => [
+              messages.techniques[id].name,
+              messages.ui.techniqueLevel[TECHNIQUE_LEVEL[id]],
+              guides.technique[id].facts.cells,
+              shareText(id, locale),
+            ])}
+          />
+          <p class="muted">{guides.labels.data.note}</p>
+        </section>
+        <section>
+          <h2 id="mistakes">{hub.mistakesHeading}</h2>
+          <ul>{hub.mistakes.map((x) => <li>{x}</li>)}</ul>
+        </section>
+        <Faq heading={hub.faqHeading} items={hub.faq} open />
+        <p>
+          <a class="btn btn--primary" href={localePath(locale, '/learn/')}>{hub.learnLink}</a>
+          <a class="btn" href={localePath(locale, '/practice/')}>{hub.practiceLink}</a>
+          <a class="btn" href={localePath(locale, '/solver/')}>{guides.labels.solverLink}</a>
+          <a class="btn" href={localePath(locale, '/glossary/')}>{guides.labels.glossaryLink}</a>
+          <a class="btn" href={localePath(locale, '/difficulty-levels/')}>{guides.labels.levelsLink}</a>
+        </p>
+      </div>
+    )
   }
 </ContentPage>

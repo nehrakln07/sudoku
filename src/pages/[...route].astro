@@ -1,16 +1,19 @@
 ---
 import { LOCALES } from '../config';
 import { localePath } from '../i18n/utils';
-import { routeEntries } from '../routes';
+import { getGuides } from '../i18n';
+import { builtFor, routeEntries } from '../routes';
 import About from '../views/About.astro';
 import Daily from '../views/Daily.astro';
 import DailyArchive from '../views/DailyArchive.astro';
+import Glossary from '../views/Glossary.astro';
 import Embed from '../views/Embed.astro';
 import Home from '../views/Home.astro';
 import HowToPlay from '../views/HowToPlay.astro';
 import Kids from '../views/Kids.astro';
 import LearnIndex from '../views/LearnIndex.astro';
 import Lesson from '../views/Lesson.astro';
+import Levels from '../views/Levels.astro';
 import Level from '../views/Level.astro';
 import Play from '../views/Play.astro';
 import Practice from '../views/Practice.astro';
@@ -24,7 +27,7 @@ import Technique from '../views/Technique.astro';
 import Widget from '../views/Widget.astro';
 
 const VIEWS = {
-  About, Daily, DailyArchive, Embed, Home, HowToPlay, Kids, LearnIndex, Lesson, Level, Play, Practice,
+  About, Daily, DailyArchive, Embed, Glossary, Home, HowToPlay, Kids, LearnIndex, Lesson, Level, Levels, Play, Practice,
   PracticeIndex, PrintableIndex, PrintPack, Privacy, Solver, StrategyIndex, Technique, Widget,
 };
 
@@ -32,10 +35,12 @@ const VIEWS = {
 export function getStaticPaths() {
   const entries = routeEntries();
   return LOCALES.flatMap((locale) =>
-    entries.map((entry) => ({
-      params: { route: localePath(locale, entry.path).replace(/^\/|\/$/g, '') || undefined },
-      props: { locale, view: entry.view, path: entry.path, ...entry.props },
-    })),
+    entries
+      .filter((entry) => builtFor(entry, getGuides(locale) !== null))
+      .map((entry) => ({
+        params: { route: localePath(locale, entry.path).replace(/^\/|\/$/g, '') || undefined },
+        props: { locale, view: entry.view, path: entry.path, ...entry.props },
+      })),
   );
 }
 

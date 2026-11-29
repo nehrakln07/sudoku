@@ -8,7 +8,7 @@ const { locale } = Astro.props;
 const copy = getMessages(locale).pages.privacy;
 ---
 
-<ContentPage locale={locale} path="/privacy/" title={copy.title} description={copy.description}>
+<ContentPage view="Privacy" locale={locale} path="/privacy/" title={copy.title} description={copy.description}>
   <article class="prose">
     <header class="page-head">
       <h1>{copy.h1}</h1>

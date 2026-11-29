@@ -1,6 +1,9 @@
 ---
 import type { Locale } from '../config';
 import Base from '../layouts/Base.astro';
+import { modifiedFor } from '../lib/modified';
+import type { ViewKey } from '../routes';
+import LastUpdated from './LastUpdated.astro';
 
 interface Props {
   locale: Locale;
@@ -8,11 +11,20 @@ interface Props {
   title: string;
   description: string;
   jsonLd?: object[];
+  /** Asks search engines not to index the page (thin or duplicate-intent pages). */
+  noindex?: boolean;
+  ogImage?: 'default' | 'game' | 'guide' | 'tool' | 'print' | 'kids';
+  /** Which kind of page this is. When given, the last-updated date is shown at the end of the page. */
+  view?: ViewKey;
+  /** Pages that place the last-updated line themselves. */
+  customUpdated?: boolean;
 }
-const { locale, path, title, description, jsonLd } = Astro.props;
+const { locale, path, title, description, jsonLd, noindex, ogImage, view, customUpdated = false } = Astro.props;
+const updated = view && !customUpdated && !noindex ? modifiedFor(locale, view) : null;
 ---
 
-<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd}>
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogImage={ogImage}>
   <slot name="head" slot="head" />
   <slot />
+  {updated && <LastUpdated locale={locale} date={updated} />}
 </Base>

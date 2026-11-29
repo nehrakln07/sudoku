@@ -12,7 +12,13 @@ import { ptBR } from './pt-br';
 import { zhHant } from './zh-hant';
 import type { DeepString } from './types';
 
-export type Messages = DeepString<typeof en>;
+type EnglishMessages = DeepString<typeof en>;
+/**
+ * The long-form guides (`guides`) are required for live languages and optional for languages
+ * still under review: a language without them keeps the shorter pages it had before.
+ */
+export type Messages = Omit<EnglishMessages, 'guides'> & { guides?: EnglishMessages['guides'] };
+export type Guides = EnglishMessages['guides'];
 export type GameLabels = Messages['game'];
 export type { DeepString };
 
@@ -40,4 +46,9 @@ export function getMessages(locale: Locale): Messages {
   const messages = catalogue[locale];
   if (!messages) throw new Error(`No messages for locale "${locale}". Add it to src/i18n/index.ts.`);
   return messages;
+}
+
+/** The long-form guides for a language, or null when it has none yet (languages under review). */
+export function getGuides(locale: Locale): Guides | null {
+  return getMessages(locale).guides ?? null;
 }

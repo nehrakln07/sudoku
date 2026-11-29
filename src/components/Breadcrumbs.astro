@@ -1,0 +1,27 @@
+---
+import type { Locale } from '../config';
+import { getMessages } from '../i18n';
+import { localePath } from '../i18n/utils';
+import type { Crumb } from '../lib/breadcrumbs';
+
+interface Props {
+  locale: Locale;
+  crumbs: Crumb[];
+}
+const { locale, crumbs } = Astro.props;
+const label = getMessages(locale).ui.breadcrumbs.label;
+---
+
+{
+  crumbs.length > 1 && (
+    <nav class="breadcrumb" aria-label={label}>
+      <ol>
+        {crumbs.map((c, i) => (
+          <li>
+            {i < crumbs.length - 1 ? <a href={localePath(locale, c.path)}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

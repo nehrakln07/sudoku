@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "tsx scripts/verify-puzzles.ts && tsx scripts/check-content.ts",
-    "build": "astro build && node scripts/build-sw.mjs",
+    "prebuild": "tsx scripts/verify-puzzles.ts && tsx scripts/technique-stats.ts --check && tsx scripts/check-content.ts",
+    "build": "astro build && node scripts/build-sw.mjs && tsx scripts/check-seo.ts",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
@@ -20,7 +20,8 @@
     "check:seo": "tsx scripts/check-seo.ts",
     "verify:puzzles": "tsx scripts/verify-puzzles.ts",
     "drills": "tsx scripts/drills.ts",
-    "kids": "tsx scripts/generate-kids.ts"
+    "kids": "tsx scripts/generate-kids.ts",
+    "stats": "tsx scripts/technique-stats.ts"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",

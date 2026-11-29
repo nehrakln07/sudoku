@@ -1,19 +1,52 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
+import LastUpdated from '../components/LastUpdated.astro';
 import Sections from '../components/Sections.astro';
-import { getMessages } from '../i18n';
-
+import { CONTACT_URL } from '../config';
+import { getGuides, getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatNumber } from '../i18n/intl';
+import { aboutPageLd, organizationLd } from '../lib/jsonld';
+import { modifiedFor } from '../lib/modified';
+import { technique_stats } from '../lib/stats';
 
 const { locale } = Astro.props;
 const copy = getMessages(locale).pages.about;
+const g = getGuides(locale)?.about;
+const modified = modifiedFor(locale, 'About');
+const jsonLd = g ? [aboutPageLd(locale, '/about/', copy.title, copy.description, modified), organizationLd()] : [];
+const [contactBefore, contactAfter] = g ? g.contact.split('{link}') : ['', ''];
 ---
 
-<ContentPage locale={locale} path="/about/" title={copy.title} description={copy.description}>
+<ContentPage view="About" customUpdated locale={locale} path="/about/" title={copy.title} description={copy.description} jsonLd={jsonLd}>
   <article class="prose">
     <header class="page-head">
       <h1>{copy.h1}</h1>
-
     </header>
+    {g && <LastUpdated locale={locale} date={modified} />}
     <Sections sections={copy.sections} />
+    {
+      g && (
+        <>
+          <section>
+            <h2 id="who">{g.whoHeading}</h2>
+            {g.who.map((p) => <p>{p}</p>)}
+          </section>
+          <section>
+            <h2 id="guarantee">{g.guaranteeHeading}</h2>
+            <p>{g.guarantee[0]}</p>
+            <p>{format(g.guarantee[1], { total: formatNumber(technique_stats.generatedFrom.puzzles, locale), solved: formatNumber(technique_stats.solvedByLogic, locale) })}</p>
+          </section>
+          <section>
+            <h2 id="contact">{g.contactHeading}</h2>
+            <p>
+              {contactBefore}
+              <a href={CONTACT_URL} rel="noopener">{g.contactLinkText}</a>
+              {contactAfter}
+            </p>
+          </section>
+        </>
+      )
+    }
   </article>
 </ContentPage>

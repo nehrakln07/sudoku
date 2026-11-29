@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Box-line reduction',
     summary: 'A digit in a row or column confined to one box.',
-    title: 'Box-Line Reduction – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Box-Line Reduction – Sudoku Technique | Sudoku Haven',
     description: 'Learn box-line reduction: when a digit in a row or column is limited to one box, remove it from the rest of that box.',
     intro: [
       'Box-line reduction, also called claiming, works in the opposite direction to a pointing pair. If every candidate for a digit in a row or column lies inside one box, that digit must be in that box, so it can be removed from the box’s other cells.',

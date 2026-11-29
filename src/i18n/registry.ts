@@ -42,6 +42,8 @@ export interface LocaleInfo {
 
 const WORDS: BodyLength = { unit: 'words', min: 200, max: 400 };
 const LATIN_META = { titleMax: 66, descMin: 70, descMax: 165 };
+/** Live Latin-script languages: titles under 60 characters and descriptions under 155, so results are not cut off. */
+const LIVE_LATIN_META = { titleMax: 60, descMin: 70, descMax: 155 };
 const CJK_META = { titleMax: 42, descMin: 40, descMax: 125 };
 
 const make = (info: Omit<LocaleInfo, 'bodyLength' | 'meta'> & Partial<Pick<LocaleInfo, 'bodyLength' | 'meta'>>): LocaleInfo => ({
@@ -51,13 +53,13 @@ const make = (info: Omit<LocaleInfo, 'bodyLength' | 'meta'> & Partial<Pick<Local
 });
 
 export const REGISTRY: readonly LocaleInfo[] = [
-  make({ code: 'en', nativeName: 'English', prefix: '', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'en_US' }),
+  make({ code: 'en', nativeName: 'English', prefix: '', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'en_US', meta: LIVE_LATIN_META }),
   make({
     code: 'ja', nativeName: '日本語', prefix: 'ja', dir: 'ltr', script: 'Jpan', wave: 0, status: 'live', og: 'ja_JP',
     bodyLength: { unit: 'chars', min: 500, max: 1000 }, meta: CJK_META,
   }),
-  make({ code: 'de', nativeName: 'Deutsch', prefix: 'de', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'de_DE' }),
-  make({ code: 'fr', nativeName: 'Français', prefix: 'fr', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'fr_FR' }),
+  make({ code: 'de', nativeName: 'Deutsch', prefix: 'de', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'de_DE', meta: LIVE_LATIN_META }),
+  make({ code: 'fr', nativeName: 'Français', prefix: 'fr', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'fr_FR', meta: LIVE_LATIN_META }),
 
   // Wave 1
   make({ code: 'es', nativeName: 'Español', prefix: 'es', dir: 'ltr', script: 'Latn', wave: 1, status: 'review', og: 'es_ES' }),

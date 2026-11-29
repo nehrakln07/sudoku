@@ -1,0 +1,16 @@
+---
+import GridDiagram from './GridDiagram.astro';
+import type { RenderedExample } from '../lib/example';
+
+interface Props {
+  example: RenderedExample;
+}
+const { example } = Astro.props;
+---
+
+<p>{example.intro}</p>
+<GridDiagram cells={example.diagram} label={example.label} caption={example.caption} />
+<p>{example.explanation}</p>
+<p>{example.cellsLead}</p>
+<ul class="example-cells">{example.cells.map((c) => <li>{c}</li>)}</ul>
+<p><strong>{example.result}</strong></p>

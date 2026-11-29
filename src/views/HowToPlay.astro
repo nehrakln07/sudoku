@@ -1,33 +1,62 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
+import DataTable from '../components/DataTable.astro';
 import Faq from '../components/Faq.astro';
 import GridDiagram from '../components/GridDiagram.astro';
+import LastUpdated from '../components/LastUpdated.astro';
 import Sections from '../components/Sections.astro';
+import WorkedExample from '../components/WorkedExample.astro';
 import { HOWTO_DIAGRAMS } from '../data/diagrams';
-import { getMessages } from '../i18n';
+import { DIFFICULTIES, TECHNIQUE_LEVEL } from '../engine/types';
+import { getGuides, getMessages } from '../i18n';
+import { format } from '../i18n/format';
 import { localePath } from '../i18n/utils';
-import { faqLd, howToLd } from '../lib/jsonld';
-
+import { articleLd, faqLd, howToLd } from '../lib/jsonld';
+import { modifiedFor, publishedFor } from '../lib/modified';
+import { workedExample } from '../lib/example';
+import { technique_stats } from '../lib/stats';
 
 const { locale } = Astro.props;
 const messages = getMessages(locale);
 const t = messages.howTo;
 const ui = messages.ui;
+const guides = getGuides(locale);
+const r = guides?.rules;
 const diagrams = [HOWTO_DIAGRAMS.row, HOWTO_DIAGRAMS.column, HOWTO_DIAGRAMS.box];
+const faq = r ? [...t.faq, ...r.faqExtra] : t.faq;
+const modified = modifiedFor(locale, 'HowToPlay');
+const title = r ? r.title : t.title;
+const description = r ? r.description : t.description;
+const jsonLd = [
+  ...(r ? [articleLd({ locale, path: '/how-to-play/', headline: r.title, description: r.description, published: publishedFor(locale, 'HowToPlay'), modified })] : []),
+  howToLd(locale, '/how-to-play/', t.howToName, description, t.steps),
+  faqLd(faq),
+];
+const example = guides ? workedExample(locale, 'naked-single') : null;
+// The hardest technique each level asks for, for the table (the first technique of the level in the ladder order).
+const hardestFor = (level: (typeof DIFFICULTIES)[number]) =>
+  Object.entries(TECHNIQUE_LEVEL)
+    .filter(([, l]) => l === level)
+    .map(([id]) => messages.techniques[id as keyof typeof messages.techniques].name)
+    .join(', ');
 ---
 
-<ContentPage
-  locale={locale}
-  path="/how-to-play/"
-  title={t.title}
-  description={t.description}
-  jsonLd={[howToLd(locale, '/how-to-play/', t.howToName, t.description, t.steps), faqLd(t.faq)]}
->
+<ContentPage view="HowToPlay" customUpdated ogImage="guide" locale={locale} path="/how-to-play/" title={title} description={description} jsonLd={jsonLd}>
   <article class="prose">
     <header class="page-head">
-      <h1>{t.h1}</h1>
-      <p class="lead">{t.lead}</p>
+      <h1>{r ? r.h1 : t.h1}</h1>
+      <p class={r ? 'lead definition' : 'lead'}>{r ? r.definition : t.lead}</p>
     </header>
+    {r && <LastUpdated locale={locale} date={modified} />}
+
+    {
+      r && (
+        <section>
+          <h2 id="glance">{r.glanceHeading}</h2>
+          <ul>{r.glance.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )
+    }
 
     <Sections sections={t.sectionsBefore} />
 
@@ -48,7 +77,7 @@ const diagrams = [HOWTO_DIAGRAMS.row, HOWTO_DIAGRAMS.column, HOWTO_DIAGRAMS.box]
     <GridDiagram cells={HOWTO_DIAGRAMS.firstMove} label={t.firstMove.label} caption={t.firstMove.caption} />
 
     <section>
-      <h2>{t.howToName}</h2>
+      <h2>{r ? r.stepsHeading : t.howToName}</h2>
       <ol>
         {
           t.steps.map((step, i) => (
@@ -60,9 +89,49 @@ const diagrams = [HOWTO_DIAGRAMS.row, HOWTO_DIAGRAMS.column, HOWTO_DIAGRAMS.box]
       </ol>
     </section>
 
-    <Sections sections={[t.tipsSection]} />
-    <Faq heading={ui.faqHeading} items={t.faq} />
+    {
+      r && example && (
+        <section>
+          <h2 id="example">{r.exampleHeading}</h2>
+          <WorkedExample example={example} />
+        </section>
+      )
+    }
 
-    <p><a class="btn btn--primary" href={localePath(locale, '/easy/')}>{ui.playLevel.replace('{level}', messages.game.difficulties.easy)}</a></p>
+    {
+      r && (
+        <section>
+          <h2 id="levels">{r.levelsHeading}</h2>
+          <p>{r.levelsIntro}</p>
+          <DataTable
+            head={[r.levelsTable.level, r.levelsTable.techniques, r.levelsTable.givens]}
+            rows={DIFFICULTIES.map((d) => [
+              messages.game.difficulties[d],
+              hardestFor(d),
+              format(r.givensRange, { min: technique_stats.givens[d].min, max: technique_stats.givens[d].max }),
+            ])}
+          />
+        </section>
+      )
+    }
+
+    <Sections sections={[t.tipsSection]} />
+
+    {
+      r && (
+        <section>
+          <h2 id="mistakes">{r.mistakesHeading}</h2>
+          <ul>{r.mistakes.map((x) => <li>{x}</li>)}</ul>
+        </section>
+      )
+    }
+
+    <Faq heading={ui.faqHeading} items={faq} open={!!r} />
+
+    <p>
+      <a class="btn btn--primary" href={localePath(locale, '/easy/')}>{ui.playLevel.replace('{level}', messages.game.difficulties.easy)}</a>
+      {r && <a class="btn" href={localePath(locale, '/strategy/')}>{r.strategyLink}</a>}
+      {r && <a class="btn" href={localePath(locale, '/solver/')}>{guides!.labels.solverLink}</a>}
+    </p>
   </article>
 </ContentPage>

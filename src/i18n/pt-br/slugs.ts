@@ -20,6 +20,8 @@ export const slugs = {
     kids: 'criancas',
     widget: 'widget',
     embed: 'incorporar',
+    glossary: 'glossario',
+    'difficulty-levels': 'niveis-de-dificuldade',
   },
   techniques: {
     'naked-single': 'unico-nu',

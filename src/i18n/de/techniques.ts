@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Versteckter Einzelkandidat',
     summary: 'Eine Ziffer, die in einer Zeile, Spalte oder einem Block nur eine mögliche Zelle hat.',
-    title: 'Versteckter Einzelkandidat – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Versteckter Einzelkandidat – Sudoku-Technik | Sudoku Haven',
     description: 'Der Versteckte Einzelkandidat (Hidden Single): So findest du die eine Zelle, in die eine Ziffer in einer Zeile, Spalte oder einem Block passt.',
     intro: [
       'Ein Versteckter Einzelkandidat ist eine Ziffer, die in einer Zeile, Spalte oder einem Block nur in eine Zelle passt, auch wenn diese Zelle noch mehrere Kandidaten hat. Die Ziffer versteckt sich zwischen den anderen Notizen.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Block-Linien-Reduktion',
     summary: 'Eine Ziffer in einer Zeile oder Spalte, die auf einen Block beschränkt ist.',
-    title: 'Block-Linien-Reduktion – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Block-Linien-Reduktion – Sudoku-Technik | Sudoku Haven',
     description: 'Block-Linien-Reduktion: Ist eine Ziffer in einer Zeile oder Spalte auf einen Block beschränkt, streichst du sie im Rest dieses Blocks.',
     intro: [
       'Die Block-Linien-Reduktion, auch Claiming genannt, wirkt in die Gegenrichtung zum Hinweisenden Paar. Liegen alle Kandidaten einer Ziffer in einer Zeile oder Spalte in einem einzigen Block, muss die Ziffer in diesem Block stehen, also kannst du sie aus den anderen Zellen des Blocks streichen.',

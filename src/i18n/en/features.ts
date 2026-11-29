@@ -54,7 +54,7 @@ export const features = {
       eliminated: '{count, plural, one {Removed # candidate.} other {Removed # candidates.}} Auto-notes are now on so you can see them.',
       erased: 'Erased {cell}.',
     },
-    cellShort: 'r{row}c{col}',
+    cellShort: 'R{row}C{col}',
   },
   explain: {
     'naked-single': 'Only {digit} can go in {cell}: every other digit already appears in its row, column or box.',
@@ -141,7 +141,7 @@ export const features = {
       description:
         'Learn Sudoku technique by technique. Ten short interactive lessons with real boards and practice positions, from naked singles to swordfish.',
       h1: 'Learn Sudoku, one technique at a time',
-      lead: 'Ten short lessons, each with a real board to explore and five positions to practise on.',
+      lead: 'Learn sudoku one technique at a time with ten short lessons, each with a real board to explore and five positions to practise on.',
       intro: [
         'Every lesson follows the same rhythm. First you watch the technique work on a real position, one hint stage at a time. Then you find it yourself in five fresh positions, with instant feedback and a plain explanation of why it works.',
         'The order matters: each technique builds on the one before it. Work from the top, and you will never need to guess.',
@@ -154,7 +154,7 @@ export const features = {
     lesson: {
       title: 'Lesson {n}: {technique} – Sudoku Lesson | Sudoku Haven',
       description:
-        'Lesson {n} of {total}: learn the {technique} with an interactive example and five practice positions. {summary}',
+        'Lesson {n} of {total}: learn the {technique} on a real board, then practise it. {summary}',
       h1: 'Lesson {n}: {technique}',
       howToHeading: 'How to find it',
       howToName: 'How to find a {technique} in Sudoku',
@@ -310,7 +310,7 @@ export const features = {
     description:
       'Print {count} free {difficulty} Sudoku puzzles on clean sheets, with the solutions on a separate page. Choose large print and puzzles per page.',
     h1: 'Printable {difficulty} Sudoku',
-    lead: '{count} {difficulty} puzzles ready to print, with solutions on their own page.',
+    lead: '{count} printable {difficulty} sudoku puzzles, ready to print with the solutions on their own page.',
     packLabel: 'This week’s pack: {count} puzzles, published for the week of {date}.',
     refresh: 'A new pack appears every week. Want different puzzles right now? Use the custom sheet maker.',
     customSheet: 'Make a custom sheet',
@@ -344,7 +344,7 @@ export const features = {
     h1: 'Daily Sudoku',
   },
   widget: {
-    title: 'Sudoku Widget – Embed a Daily Puzzle on Your Site | Sudoku Haven',
+    title: 'Sudoku Widget – Embed a Daily Puzzle | Sudoku Haven',
     description:
       'Add a playable Sudoku to your website with one line of HTML. Choose the size, theme, difficulty and language, then copy the embed code.',
     h1: 'Embed Sudoku on your site',
@@ -372,7 +372,7 @@ export const features = {
     description:
       'Free Sudoku for children: small 4×4 and 6×6 boards, friendly feedback and no timer. A gentle first step into logic puzzles.',
     h1: 'Sudoku for kids',
-    lead: 'Small boards, big buttons and no timer. Fill every square so no number repeats.',
+    lead: 'Sudoku for kids on small boards, with big buttons and no timer. Fill every square so no number repeats.',
     rulesHeading: 'How to play',
     rules: [
       'Every row, every column and every box must have each number once.',

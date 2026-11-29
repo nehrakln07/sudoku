@@ -1,9 +1,10 @@
 import { features } from './features';
 import { game } from './game';
+import { guides } from './guides';
 import { howTo } from './howto';
 import { pages } from './pages';
 import { slugs } from './slugs';
 import { techniques } from './techniques';
 import { ui } from './ui';
 
-export const en = { ui, game, pages, howTo, techniques, features, slugs };
+export const en = { ui, game, pages, howTo, techniques, features, slugs, guides };

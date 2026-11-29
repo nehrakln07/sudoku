@@ -144,7 +144,7 @@ export const features: Messages['features'] = {
       description:
         'Lerne Sudoku Technik für Technik: zehn kurze interaktive Lektionen mit echten Brettern und Übungspositionen, vom Einzelkandidaten bis zum Swordfish.',
       h1: 'Sudoku lernen, Technik für Technik',
-      lead: 'Zehn kurze Lektionen, jeweils mit einem echten Brett zum Erkunden und fünf Positionen zum Üben.',
+      lead: 'Sudoku lernen Technik für Technik: zehn kurze Lektionen, jeweils mit einem echten Brett zum Erkunden und fünf Positionen zum Üben.',
       intro: [
         'Jede Lektion folgt demselben Ablauf. Zuerst siehst du, wie die Technik an einer echten Position funktioniert, Tipp-Stufe für Tipp-Stufe. Dann findest du sie selbst in fünf neuen Positionen, mit sofortigem Feedback und einer verständlichen Erklärung, warum sie funktioniert.',
         'Die Reihenfolge ist wichtig: Jede Technik baut auf der vorigen auf. Arbeite dich von oben nach unten durch, dann musst du nie raten.',
@@ -157,7 +157,7 @@ export const features: Messages['features'] = {
     lesson: {
       title: 'Sudoku-Lektion {n}: {technique} | Sudoku Haven',
       description:
-        'Lektion {n} von {total}: {technique} lernen, mit Beispiel und Übungen. {summary}',
+        'Lektion {n}/{total}: {technique} mit Beispiel und Übungen. {summary}',
       h1: 'Lektion {n}: {technique}',
       howToHeading: 'So findest du sie',
       howToName: 'So findest du diese Technik im Sudoku: {technique}',
@@ -313,7 +313,7 @@ export const features: Messages['features'] = {
     description:
       'Drucke {count} kostenlose Sudoku-Rätsel der Stufe {difficulty} auf übersichtlichen Blättern, die Lösungen kommen auf eine eigene Seite. Optional mit großer Schrift.',
     h1: 'Sudoku zum Ausdrucken: {difficulty}',
-    lead: '{count} Rätsel der Stufe {difficulty} zum Ausdrucken, mit den Lösungen auf einer eigenen Seite.',
+    lead: 'Sudoku {difficulty} zum Ausdrucken: {count} Rätsel, bereit zum Drucken, mit den Lösungen auf einer eigenen Seite.',
     packLabel: 'Das Paket dieser Woche: {count} Rätsel, veröffentlicht für die Woche ab {date}.',
     refresh: 'Jede Woche erscheint ein neues Paket. Du willst sofort andere Rätsel? Nutze den Blatt-Generator.',
     customSheet: 'Eigenes Blatt erstellen',
@@ -347,7 +347,7 @@ export const features: Messages['features'] = {
     h1: 'Tägliches Sudoku',
   },
   widget: {
-    title: 'Sudoku-Widget – Tagesrätsel auf deiner Website | Sudoku Haven',
+    title: 'Sudoku-Widget – Tagesrätsel einbetten | Sudoku Haven',
     description:
       'Binde ein spielbares Sudoku mit einer Zeile HTML in deine Website ein. Wähle Größe, Design, Stufe und Sprache und kopiere dann den Einbettungscode.',
     h1: 'Sudoku auf deiner Website einbetten',
@@ -371,11 +371,11 @@ export const features: Messages['features'] = {
     iframeTitle: 'Sudoku-Rätsel',
   },
   kids: {
-    title: 'Sudoku für Kinder – leichte 4×4- und 6×6-Rätsel | Sudoku Haven',
+    title: 'Sudoku für Kinder – 4×4- und 6×6-Rätsel | Sudoku Haven',
     description:
       'Kostenloses Sudoku für Kinder: kleine 4×4- und 6×6-Bretter, freundliche Rückmeldungen und kein Zeitdruck. Ein sanfter erster Schritt in Logikrätsel.',
     h1: 'Sudoku für Kinder',
-    lead: 'Kleine Bretter, große Knöpfe und kein Zeitdruck. Fülle alle Felder, ohne dass sich eine Zahl wiederholt.',
+    lead: 'Sudoku für Kinder auf kleinen Brettern, mit großen Knöpfen und ohne Zeitdruck. Fülle alle Felder, ohne dass sich eine Zahl wiederholt.',
     rulesHeading: 'So wird gespielt',
     rules: [
       'In jeder Zeile, jeder Spalte und jedem Block muss jede Zahl genau einmal stehen.',

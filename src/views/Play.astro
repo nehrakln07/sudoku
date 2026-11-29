@@ -5,7 +5,7 @@ import { techniqueSummaries } from '../components/techniqueProps';
 import { SITE_NAME } from '../config';
 import PlayTool from '../game/PlayTool';
 import { getMessages } from '../i18n';
-import { absoluteUrl, localePath } from '../i18n/utils';
+import { absoluteUrl } from '../i18n/utils';
 
 
 const { locale } = Astro.props;
@@ -13,7 +13,7 @@ const messages = getMessages(locale);
 const copy = messages.features.play;
 ---
 
-<ContentPage locale={locale} path="/play/" title={copy.title} description={copy.description}>
+<ContentPage view="Play" noindex locale={locale} path="/play/" title={copy.title} description={copy.description}>
   <header class="page-head">
     <h1>{copy.h1}</h1>
     <p class="lead">{copy.lead}</p>

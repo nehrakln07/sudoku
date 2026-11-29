@@ -6,7 +6,9 @@
 import { BUILT, DEFAULT_LOCALE, LIVE, info, type Locale } from './i18n/registry';
 
 export const SITE_NAME = 'Sudoku Haven';
-export const SITE_URL = 'https://sudokuhaven.example';
+export const SITE_URL = 'https://sudokutoki.com';
+/** Where readers can reach whoever runs the site (shown on the About page and in structured data). */
+export const CONTACT_URL = 'https://github.com/nehrakln07/sudoku/issues';
 
 export { DEFAULT_LOCALE };
 export type { Locale };

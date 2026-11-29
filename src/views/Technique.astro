@@ -1,63 +1,192 @@
 ---
-import ContentPage from '../components/ContentPage.astro';
-import GridDiagram from '../components/GridDiagram.astro';
-import { TECHNIQUE_DIAGRAMS } from '../data/diagrams';
-import { TECHNIQUE_LEVEL, TECHNIQUE_ORDER, type TechniqueId } from '../engine/types';
-import { getMessages } from '../i18n';
-import { format } from '../i18n/format';
-import { localePath } from '../i18n/utils';
 import type { Locale } from '../config';
-
+import ContentPage from '../components/ContentPage.astro';
+import DataTable from '../components/DataTable.astro';
+import Faq from '../components/Faq.astro';
+import GridDiagram from '../components/GridDiagram.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import WorkedExample from '../components/WorkedExample.astro';
+import { COMPARE_WITH, RELATED } from '../data/techniqueGraph';
+import { TECHNIQUE_DIAGRAMS } from '../data/diagrams';
+import { DIFFICULTIES, TECHNIQUE_LEVEL, type TechniqueId } from '../engine/types';
+import { getGuides, getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatNumber } from '../i18n/intl';
+import { localePath } from '../i18n/utils';
+import { articleLd, faqLd, howToLd } from '../lib/jsonld';
+import { modifiedFor, publishedFor } from '../lib/modified';
+import { workedExample } from '../lib/example';
+import { hardestTotal, percent, puzzlesAt, shareText, technique_stats, totalPuzzles, usedAt, usedTotal } from '../lib/stats';
 
 const { locale, id } = Astro.props as { locale: Locale; id: TechniqueId };
 const messages = getMessages(locale);
 const ui = messages.ui;
+const guides = getGuides(locale);
 const t = messages.techniques[id];
 const level = TECHNIQUE_LEVEL[id];
-const index = TECHNIQUE_ORDER.indexOf(id);
-const related = [TECHNIQUE_ORDER[index - 1], TECHNIQUE_ORDER[index + 1]].filter(Boolean) as TechniqueId[];
+const path = `/strategy/${id}/`;
+const name = (x: TechniqueId) => messages.techniques[x].name;
+
+// Long-form guide (live languages). Languages still under review keep the shorter page.
+const tg = guides?.technique[id];
+const other = COMPARE_WITH[id];
+const related = RELATED[id];
+const modified = modifiedFor(locale, 'Technique');
+const published = publishedFor(locale, 'Technique');
+const L = guides?.labels;
+const jsonLd =
+  guides && tg && L
+    ? [
+        articleLd({ locale, path, headline: tg.title, description: tg.description, published, modified }),
+        howToLd(locale, path, `${tg.h1}: ${L.howToSpot}`, tg.description, tg.spot.map((text, i) => ({ name: format(L.stepName, { n: i + 1 }), text }))),
+        faqLd(tg.faq),
+      ]
+    : [];
+const example = guides ? workedExample(locale, id) : null;
+const lvl = (d: (typeof DIFFICULTIES)[number]) => messages.game.difficulties[d];
 ---
 
-<ContentPage locale={locale} path={`/strategy/${id}/`} title={t.title} description={t.description}>
-  <article class="prose">
-    <nav class="breadcrumb" aria-label={ui.breadcrumbs.label}>
-      <a href={localePath(locale, '/')}>{ui.breadcrumbs.home}</a> <span aria-hidden="true">›</span>
-      <a href={localePath(locale, '/strategy/')}>{ui.breadcrumbs.strategy}</a>
-    </nav>
-    <header class="page-head">
-      <h1>{t.name}</h1>
-      <p class="lead"><span class="badge">{ui.techniqueLevel[level]}</span> {t.summary}</p>
-    </header>
+{
+  guides && tg && L && example ? (
+    <ContentPage view="Technique" customUpdated ogImage="guide" locale={locale} path={path} title={tg.title} description={tg.description} jsonLd={jsonLd}>
+      <article class="prose">
+        <header class="page-head">
+          <h1>{tg.h1}</h1>
+          <p class="lead definition">{tg.definition}</p>
+        </header>
+        <LastUpdated locale={locale} date={modified} />
 
-    {t.intro.map((p) => <p>{p}</p>)}
+        <section>
+          <h2 id="when">{L.whenToUse}</h2>
+          <ul>{tg.whenToUse.map((x) => <li>{x}</li>)}</ul>
+        </section>
 
-    <h2>{ui.exampleHeading}</h2>
-    <GridDiagram cells={TECHNIQUE_DIAGRAMS[id]} label={t.example.label} caption={t.example.caption} />
+        <section>
+          <h2 id="spot">{L.howToSpot}</h2>
+          <ol>{tg.spot.map((x, i) => <li id={`step-${i + 1}`}>{x}</li>)}</ol>
+        </section>
 
-    <h2>{ui.stepsHeading}</h2>
-    <ol>{t.steps.map((s) => <li>{s}</li>)}</ol>
+        <section>
+          <h2 id="example">{L.exampleHeading}</h2>
+          <WorkedExample example={example} />
+        </section>
 
-    <h2>{ui.tipsHeading}</h2>
-    <ul>{t.tips.map((s) => <li>{s}</li>)}</ul>
+        <section>
+          <h2 id="why">{L.whyItWorks}</h2>
+          {tg.why.map((x) => <p>{x}</p>)}
+        </section>
 
-    <h2>{ui.related}</h2>
-    <ul class="card-grid">
-      {
-        related.map((rid) => (
-          <li>
-            <a class="card" href={localePath(locale, `/strategy/${rid}/`)}>
-              <strong>{messages.techniques[rid].name}</strong>
-              <span class="muted">{messages.techniques[rid].summary}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p>
-      <a class="btn btn--primary" href={localePath(locale, `/${level}/`)}>
-        {format(ui.playLevel, { level: messages.game.difficulties[level] })}
-      </a>
-      <a class="btn" href={localePath(locale, '/strategy/')}>{ui.allTechniques}</a>
-    </p>
-  </article>
-</ContentPage>
+        <section>
+          <h2 id="compare">{format(L.compareHeading, { technique: name(id), other: name(other) })}</h2>
+          <p>{tg.compare}</p>
+          <DataTable
+            head={[L.table.feature, name(id), name(other)]}
+            rows={[
+              [L.table.cells, tg.facts.cells, guides.technique[other].facts.cells],
+              [L.table.level, ui.techniqueLevel[level], ui.techniqueLevel[TECHNIQUE_LEVEL[other]]],
+              [L.table.share, shareText(id, locale), shareText(other, locale)],
+              [L.table.effect, tg.facts.effect, guides.technique[other].facts.effect],
+            ]}
+          />
+        </section>
+
+        <section>
+          <h2 id="data">{L.dataHeading}</h2>
+          <p>
+            {format(L.data.summary, {
+              total: formatNumber(totalPuzzles, locale),
+              used: formatNumber(usedTotal(id), locale),
+              percent: percent(usedTotal(id), totalPuzzles, locale),
+              technique: name(id),
+            })}
+            {hardestTotal(id) > 0 && ` ${format(L.data.hardest, { count: formatNumber(hardestTotal(id), locale) })}`}
+          </p>
+          <DataTable
+            head={[L.data.levelColumn, L.data.puzzlesColumn, L.data.useColumn, L.data.shareColumn, L.data.hardestColumn]}
+            rows={DIFFICULTIES.map((d) => [
+              lvl(d),
+              formatNumber(puzzlesAt(d), locale),
+              formatNumber(usedAt(id, d), locale),
+              percent(usedAt(id, d), puzzlesAt(d), locale),
+              formatNumber(technique_stats.techniques[id].byLevel[d].hardestIn, locale),
+            ])}
+          />
+          <p class="muted">{L.data.note}</p>
+        </section>
+
+        <section>
+          <h2 id="mistakes">{L.mistakes}</h2>
+          <ul>{tg.mistakes.map((x) => <li>{x}</li>)}</ul>
+        </section>
+
+        <section>
+          <h2 id="tips">{L.tips}</h2>
+          <ul>{tg.tips.map((x) => <li>{x}</li>)}</ul>
+        </section>
+
+        <Faq heading={L.faq} items={tg.faq} open />
+
+        <section>
+          <h2 id="keep-learning">{L.keepLearning}</h2>
+          <p>{L.techniqueFooter.practiceIntro}</p>
+          <p>
+            <a class="btn btn--primary" href={localePath(locale, `/practice/${id}/`)}>{format(L.practiceLink, { technique: name(id) })}</a>
+            <a class="btn" href={localePath(locale, `/learn/${id}/`)}>{format(L.lessonLink, { technique: name(id) })}</a>
+          </p>
+          <h3>{L.relatedHeading}</h3>
+          <ul class="card-grid">
+            {related.map((rid) => (
+              <li>
+                <a class="card" href={localePath(locale, `/strategy/${rid}/`)}>
+                  <strong>{name(rid)}</strong>
+                  <span class="muted">{messages.techniques[rid].summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a class="btn" href={localePath(locale, '/strategy/')}>{L.hubLink}</a>
+            <a class="btn" href={localePath(locale, '/solver/')}>{L.solverLink}</a>
+            <a class="btn" href={localePath(locale, `/${level}/`)}>{format(ui.playLevel, { level: lvl(level) })}</a>
+          </p>
+        </section>
+      </article>
+    </ContentPage>
+  ) : (
+    <ContentPage view="Technique" locale={locale} path={path} title={t.title} description={t.description}>
+      <article class="prose">
+        <header class="page-head">
+          <h1>{t.name}</h1>
+          <p class="lead"><span class="badge">{ui.techniqueLevel[level]}</span> {t.summary}</p>
+        </header>
+
+        {t.intro.map((p) => <p>{p}</p>)}
+
+        <h2>{ui.exampleHeading}</h2>
+        <GridDiagram cells={TECHNIQUE_DIAGRAMS[id]} label={t.example.label} caption={t.example.caption} />
+
+        <h2>{ui.stepsHeading}</h2>
+        <ol>{t.steps.map((s) => <li>{s}</li>)}</ol>
+
+        <h2>{ui.tipsHeading}</h2>
+        <ul>{t.tips.map((s) => <li>{s}</li>)}</ul>
+
+        <h2>{ui.related}</h2>
+        <ul class="card-grid">
+          {related.map((rid) => (
+            <li>
+              <a class="card" href={localePath(locale, `/strategy/${rid}/`)}>
+                <strong>{name(rid)}</strong>
+                <span class="muted">{messages.techniques[rid].summary}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a class="btn btn--primary" href={localePath(locale, `/${level}/`)}>{format(ui.playLevel, { level: lvl(level) })}</a>
+          <a class="btn" href={localePath(locale, '/strategy/')}>{ui.allTechniques}</a>
+        </p>
+      </article>
+    </ContentPage>
+  )
+}

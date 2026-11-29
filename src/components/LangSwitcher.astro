@@ -1,6 +1,8 @@
 ---
 import type { Locale } from '../config';
+import { getGuides } from '../i18n';
 import { BUILT, info } from '../i18n/registry';
+import { needsGuidesPath } from '../routes';
 import { localePath } from '../i18n/utils';
 
 interface Props {
@@ -10,6 +12,9 @@ interface Props {
 }
 const { locale, path, label } = Astro.props;
 const here = info(locale);
+// The 404 page and guide-only pages do not exist in every language: those links go to that language's home page.
+const guideOnly = needsGuidesPath(path);
+const target = (code: string) => (path === '/404/' || (guideOnly && getGuides(code) === null) ? localePath(code, '/') : localePath(code, path));
 ---
 
 <details class="lang">
@@ -21,7 +26,7 @@ const here = info(locale);
       // Every built language, in one plain list, each linking to the same page.
       BUILT.map((l) => (
         <li>
-          <a href={localePath(l.code, path)} hreflang={l.code} lang={l.code} dir={l.dir} aria-current={l.code === locale ? 'true' : undefined}>
+          <a href={target(l.code)} hreflang={l.code} lang={l.code} dir={l.dir} aria-current={l.code === locale ? 'true' : undefined}>
             {l.nativeName}
           </a>
         </li>

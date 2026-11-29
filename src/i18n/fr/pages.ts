@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku Haven – Sudoku gratuit en ligne, de facile à expert',
+    title: 'Sudoku en ligne gratuit – Jouer au Sudoku | Sudoku Haven',
     description:
-      'Jouez au Sudoku gratuit en ligne avec une nouvelle grille à chaque partie. Notes, indices, grille du jour et quatre niveaux. Sans inscription, hors ligne.',
-    h1: 'Sudoku gratuit en ligne',
-    lead: 'Une grille de niveau moyen vous attend. Choisissez une case, saisissez un chiffre et voyez jusqu’où la logique vous mène.',
+      'Jouez au sudoku gratuit en ligne avec une nouvelle grille à chaque partie. Notes, indices, grille du jour et quatre niveaux. Sans inscription, hors ligne.',
+    h1: 'Jouer au Sudoku gratuit en ligne',
+    lead: 'Jouez au sudoku en ligne gratuitement : une grille de niveau moyen vous attend. Choisissez une case, saisissez un chiffre et voyez jusqu’où la logique vous mène.',
     sections: [
       {
         heading: 'Un coin tranquille pour jouer au Sudoku',
@@ -49,11 +49,11 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku facile – Grilles gratuites pour débutants | Sudoku Haven',
+      title: 'Sudoku facile – Grilles pour débutants | Sudoku Haven',
       description:
         'Jouez gratuitement au Sudoku facile en ligne. Des grilles pour débutants, résolues avec de simples singletons, avec notes, indices et sauvegarde.',
       h1: 'Sudoku facile',
-      lead: 'Des grilles tout en douceur, qui ne demandent que les deux techniques de base. Idéal pour commencer.',
+      lead: 'Sudoku facile pour débutants : des grilles qui ne demandent que les deux techniques de base, les singletons nus et cachés. Idéal pour commencer.',
       sections: [
         {
           heading: 'Qu’est-ce qui rend une grille facile ?',
@@ -89,7 +89,7 @@ export const pages = {
       description:
         'Jouez gratuitement au Sudoku moyen en ligne. Des grilles qui demandent paires nues, paires pointantes et réduction ligne-boîte, avec notes et indices.',
       h1: 'Sudoku moyen',
-      lead: 'Un cran au-dessus des bases. Les singletons ne suffisent plus : les notes commencent à porter leurs fruits.',
+      lead: 'Sudoku moyen : un cran au-dessus des bases. Les singletons ne suffisent plus et les notes commencent à porter leurs fruits.',
       sections: [
         {
           heading: 'À quoi s’attendre',
@@ -122,11 +122,11 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku difficile – Grilles gratuites et exigeantes | Sudoku Haven',
+      title: 'Sudoku difficile – Grilles exigeantes | Sudoku Haven',
       description:
         'Jouez gratuitement au Sudoku difficile en ligne. Des grilles qui exigent paires cachées, triplets nus et X-Wing. Notes, annulation, indices et sauvegarde.',
       h1: 'Sudoku difficile',
-      lead: 'De vraies grilles pour les joueurs qui maîtrisent déjà les bases. Attendez-vous à des paires cachées, des triplets et des X-Wing.',
+      lead: 'Sudoku difficile pour les joueurs qui maîtrisent déjà les bases. Attendez-vous à des paires cachées, des triplets nus et des X-Wing.',
       sections: [
         {
           heading: 'Les techniques qu’il vous faudra',
@@ -159,11 +159,11 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku expert – Grilles gratuites les plus dures | Sudoku Haven',
+      title: 'Sudoku expert – Les grilles les plus dures | Sudoku Haven',
       description:
         'Jouez gratuitement au Sudoku expert en ligne. Les grilles les plus coriaces, bâties autour de l’espadon, du XY-Wing et d’une logique plus profonde.',
       h1: 'Sudoku expert',
-      lead: 'Les grilles les plus coriaces du site. Espadon, XY-Wing et une logique qui va encore plus loin.',
+      lead: 'Sudoku expert : les grilles les plus coriaces du site, avec espadon, XY-Wing et une logique qui va encore plus loin.',
       sections: [
         {
           heading: 'Conçu pour les solveurs patients',
@@ -201,7 +201,7 @@ export const pages = {
     description:
       'Le Sudoku gratuit du jour, la même grille pour tous les joueurs. Gardez votre série en cours et parcourez les archives des grilles passées.',
     h1: 'Sudoku du jour',
-    lead: 'Une grille par jour, la même pour tout le monde. Gagnez le jour même pour prolonger votre série.',
+    lead: 'Le sudoku du jour : une seule grille par jour, la même pour tout le monde. Gagnez le jour même pour prolonger votre série.',
     sections: [
       {
         heading: 'Comment fonctionne la grille du jour',
@@ -235,7 +235,7 @@ export const pages = {
   },
   archive: {
     title: 'Sudoku du jour – {date} | Sudoku Haven',
-    description: 'Jouez au Sudoku du jour de niveau {difficulty} du {date}. Gratuit, avec notes, indices et sauvegarde, et la même grille que tous les joueurs ce jour-là.',
+    description: 'Sudoku du jour de niveau {difficulty}, {date} : grille gratuite, identique pour tous, avec notes, indices et sauvegarde.',
     h1: 'Sudoku du jour, {date}',
     lead: 'La grille du {weekday}, de niveau {difficulty}. Les grilles des archives ne changent jamais.',
     previous: '← Jour précédent',
@@ -292,9 +292,9 @@ export const pages = {
   solver: {
     title: 'Solveur de Sudoku – Solution pas à pas | Sudoku Haven',
     description:
-      'Saisissez n’importe quelle grille de Sudoku et obtenez la solution, avec l’explication pas à pas de chaque technique employée. Gratuit, instantané et privé.',
+      'Saisissez n’importe quelle grille de sudoku et obtenez la solution, avec l’explication pas à pas de chaque technique. Gratuit, instantané et privé.',
     h1: 'Solveur de Sudoku',
-    lead: 'Saisissez une grille quelconque et voyez comment elle se résout, technique après technique.',
+    lead: 'Pour résoudre un sudoku pas à pas, saisissez une grille quelconque et voyez comment elle se résout, technique après technique.',
     intro: [
       'Renseignez les chiffres que vous connaissez, puis appuyez sur Résoudre. Le solveur commence par vérifier que votre grille a une solution unique, puis la déroule comme le ferait une personne, en nommant chaque technique utilisée.',
       'Si la grille demande une logique qui dépasse nos dix techniques, les cases restantes sont complétées par une recherche et clairement signalées comme telles.',
@@ -326,11 +326,11 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku à imprimer – Grilles gratuites au format PDF | Sudoku Haven',
+    title: 'Sudoku à imprimer – Grilles gratuites | Sudoku Haven',
     description:
-      'Imprimez des grilles de Sudoku gratuites, de tous niveaux. Choisissez la difficulté et le nombre de grilles par page, avec les solutions sur une page à part.',
+      'Imprimez des grilles de sudoku gratuites, de tous niveaux. Choisissez la difficulté et le nombre de grilles par page, avec les solutions à part.',
     h1: 'Sudoku à imprimer',
-    lead: 'Choisissez un niveau, le nombre de grilles voulu et imprimez une feuille bien nette.',
+    lead: 'Sudoku à imprimer en quatre niveaux : choisissez un niveau, le nombre de grilles voulu et imprimez une feuille bien nette.',
     intro: [
       'Chaque feuille est mise en page pour le papier A4 comme pour le format US Letter, avec de grandes grilles très contrastées. Cochez l’option des solutions pour imprimer une page de corrigés après les grilles.',
     ],

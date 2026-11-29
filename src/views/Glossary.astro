@@ -1,0 +1,48 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import { getGuides } from '../i18n';
+import { localePath } from '../i18n/utils';
+import { articleLd, definedTermSetLd } from '../lib/jsonld';
+import { modifiedFor, publishedFor } from '../lib/modified';
+
+const { locale } = Astro.props;
+const g = getGuides(locale)!;
+const gl = g.glossary;
+const modified = modifiedFor(locale, 'Glossary');
+const jsonLd = [
+  articleLd({ locale, path: '/glossary/', headline: gl.title, description: gl.description, published: publishedFor(locale, 'Glossary'), modified }),
+  definedTermSetLd(locale, '/glossary/', gl.termSetName, gl.terms, modified),
+];
+---
+
+<ContentPage view="Glossary" customUpdated ogImage="guide" locale={locale} path="/glossary/" title={gl.title} description={gl.description} jsonLd={jsonLd}>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{gl.h1}</h1>
+      <p class="lead definition">{gl.definition}</p>
+    </header>
+    <LastUpdated locale={locale} date={modified} />
+
+    <nav aria-label={gl.jumpLabel}>
+      <h2>{gl.jumpLabel}</h2>
+      <ul class="glossary-index">
+        {gl.terms.map((t) => <li><a href={`#${t.id}`}>{t.term}</a></li>)}
+      </ul>
+    </nav>
+
+    <dl class="glossary">
+      {
+        gl.terms.map((t) => (
+          <div class="glossary__term" id={t.id}>
+            <dt><h2><a href={`#${t.id}`}>{t.term}</a></h2></dt>
+            <dd>
+              <p>{t.definition}</p>
+              {'link' in t && t.link && <p><a href={localePath(locale, t.link as string)}>{gl.readGuide}</a></p>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </article>
+</ContentPage>

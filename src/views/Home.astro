@@ -1,11 +1,13 @@
 ---
 import GamePage from '../components/GamePage.astro';
-import { getMessages } from '../i18n';
+import { getGuides, getMessages } from '../i18n';
 import { readPuzzle } from '../lib/puzzles-build';
 
 
 const { locale } = Astro.props;
 const copy = getMessages(locale).pages.home;
+const extra = getGuides(locale)?.home.faqExtra;
+const faq = extra ? [...copy.faq, extra] : copy.faq;
 ---
 
 <GamePage
@@ -16,7 +18,7 @@ const copy = getMessages(locale).pages.home;
   h1={copy.h1}
   lead={copy.lead}
   sections={copy.sections}
-  faq={copy.faq}
+  faq={faq}
   mode="practice"
   puzzle={readPuzzle('medium', 0)}
   level="medium"

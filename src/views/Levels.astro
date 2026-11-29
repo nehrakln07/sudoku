@@ -1,0 +1,69 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import DataTable from '../components/DataTable.astro';
+import Faq from '../components/Faq.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import { DIFFICULTIES } from '../engine/types';
+import { getGuides, getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatNumber } from '../i18n/intl';
+import { localePath } from '../i18n/utils';
+import { articleLd, faqLd } from '../lib/jsonld';
+import { modifiedFor, publishedFor } from '../lib/modified';
+import { puzzlesAt, technique_stats } from '../lib/stats';
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const g = getGuides(locale)!;
+const lv = g.levels;
+const modified = modifiedFor(locale, 'Levels');
+const jsonLd = [
+  articleLd({ locale, path: '/difficulty-levels/', headline: lv.title, description: lv.description, published: publishedFor(locale, 'Levels'), modified }),
+  faqLd(lv.faq),
+];
+---
+
+<ContentPage view="Levels" customUpdated ogImage="guide" locale={locale} path="/difficulty-levels/" title={lv.title} description={lv.description} jsonLd={jsonLd}>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{lv.h1}</h1>
+      <p class="lead definition">{lv.definition}</p>
+    </header>
+    <LastUpdated locale={locale} date={modified} />
+
+    <section>
+      <h2 id="how">{lv.howHeading}</h2>
+      <ol>{lv.how.map((x) => <li>{x}</li>)}</ol>
+    </section>
+
+    <section>
+      <h2 id="levels">{lv.tableHeading}</h2>
+      <DataTable
+        head={[lv.table.level, lv.table.techniques, lv.table.givens, lv.table.puzzles]}
+        rows={DIFFICULTIES.map((d) => [
+          <a href={localePath(locale, `/${d}/`)}>{messages.game.difficulties[d]}</a>,
+          lv.perLevel[d],
+          format(lv.givensRange, { min: technique_stats.givens[d].min, max: technique_stats.givens[d].max }),
+          formatNumber(puzzlesAt(d), locale),
+        ])}
+      />
+    </section>
+
+    <section>
+      <h2 id="who">{lv.whoHeading}</h2>
+      <ul>{lv.who.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2 id="not">{lv.notHeading}</h2>
+      <ul>{lv.not.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <Faq heading={lv.faqHeading} items={lv.faq} open />
+
+    <p>
+      <a class="btn btn--primary" href={localePath(locale, '/strategy/')}>{lv.strategyLink}</a>
+      <a class="btn" href={localePath(locale, '/glossary/')}>{g.labels.glossaryLink}</a>
+    </p>
+  </article>
+</ContentPage>

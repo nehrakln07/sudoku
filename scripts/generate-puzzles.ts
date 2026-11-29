@@ -28,6 +28,7 @@ import {
   type TechniqueId,
 } from '../src/engine/types';
 import { generateDrills } from './drills';
+import { generateStats } from './technique-stats';
 import { generateKids } from './generate-kids';
 import type { ShardResult, ShardTask } from './generate-worker';
 
@@ -153,6 +154,7 @@ if (process.argv.includes('--validate')) {
       if (!validate()) process.exit(1);
       generateDrills();
       generateKids();
+      generateStats();
       process.exit(0);
     })
     .catch((err) => {

@@ -20,6 +20,8 @@ export const slugs = {
     kids: 'ninos',
     widget: 'widget',
     embed: 'incrustar',
+    glossary: 'glosario',
+    'difficulty-levels': 'niveles-de-dificultad',
   },
   techniques: {
     'naked-single': 'candidato-unico',

@@ -18,7 +18,7 @@ describe('hint text', () => {
   });
 
   it('lists cells as row and column, sorted and de-duplicated', () => {
-    expect(cellList(labels, 'en', [40, 0, 40])).toBe('r1c1 and r5c5');
+    expect(cellList(labels, 'en', [40, 0, 40])).toBe('R1C1 and R5C5');
   });
 
   it('fills every placeholder for each technique with no braces left over', () => {

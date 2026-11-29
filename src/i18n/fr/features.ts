@@ -143,7 +143,7 @@ export const features: Messages['features'] = {
       description:
         'Apprenez le Sudoku technique par technique : dix leçons interactives avec de vraies grilles et des exercices, du singleton nu à l’espadon.',
       h1: 'Apprendre le Sudoku, une technique à la fois',
-      lead: 'Dix courtes leçons, chacune avec une vraie grille à explorer et cinq positions pour s’exercer.',
+      lead: 'Apprenez le sudoku technique par technique : dix courtes leçons, chacune avec une vraie grille à explorer et cinq positions pour s’exercer.',
       intro: [
         'Chaque leçon suit le même rythme. D’abord, vous voyez la technique à l’œuvre sur une vraie position, indice après indice. Ensuite, vous la repérez vous-même dans cinq nouvelles positions, avec un retour immédiat et une explication claire de son fonctionnement.',
         'L’ordre compte : chaque technique s’appuie sur la précédente. Suivez-les depuis le début, et vous n’aurez jamais besoin de deviner.',
@@ -154,9 +154,9 @@ export const features: Messages['features'] = {
       drillsText: 'Vous connaissez déjà une technique ? Perfectionnez-la avec des positions à volonté, une technique à la fois.',
     },
     lesson: {
-      title: 'Leçon {n} : {technique} – Cours de Sudoku | Sudoku Haven',
+      title: 'Leçon {n} : {technique} – Sudoku | Sudoku Haven',
       description:
-        'Leçon {n} sur {total} : {technique}. Exemple interactif et cinq exercices. {summary}',
+        'Leçon {n} sur {total} : {technique}. {summary} Exemple interactif.',
       h1: 'Leçon {n} : {technique}',
       howToHeading: 'Comment la repérer',
       howToName: 'Comment repérer cette technique de Sudoku : {technique}',
@@ -167,7 +167,7 @@ export const features: Messages['features'] = {
       strategyGuide: 'Lire le guide de stratégie complet',
     },
     practice: {
-      title: 'S’entraîner : {technique} – Exercices | Sudoku Haven',
+      title: 'Exercices : {technique} – Sudoku | Sudoku Haven',
       description:
         'Exercices illimités sur cette technique : {technique}. Des vraies grilles, un retour immédiat, sans jamais deviner.',
       h1: 'Entraînement : {technique}',
@@ -308,11 +308,11 @@ export const features: Messages['features'] = {
     intro: 'Résolue comme le ferait une personne, en choisissant toujours la technique la plus simple qui fait avancer la grille.',
   },
   printPack: {
-    title: 'Sudoku à imprimer, niveau {difficulty} – {count} grilles | Sudoku Haven',
+    title: 'Sudoku {difficulty} à imprimer – {count} grilles | Sudoku Haven',
     description:
-      'Imprimez {count} grilles de Sudoku gratuites de niveau {difficulty} sur des feuilles nettes, avec les solutions sur une page à part. Gros caractères en option.',
-    h1: 'Sudoku à imprimer : niveau {difficulty}',
-    lead: '{count} grilles de niveau {difficulty} prêtes à imprimer, avec les solutions sur une page à part.',
+      'Imprimez {count} grilles de sudoku {difficulty} gratuites sur des feuilles nettes, avec les solutions sur une page à part. Gros caractères en option.',
+    h1: 'Sudoku {difficulty} à imprimer',
+    lead: '{count} grilles de Sudoku {difficulty} à imprimer, prêtes à l’emploi, avec les solutions sur une page à part.',
     packLabel: 'Le lot de la semaine : {count} grilles, publiées pour la semaine du {date}.',
     refresh: 'Un nouveau lot paraît chaque semaine. Envie d’autres grilles tout de suite ? Utilisez le créateur de feuille personnalisée.',
     customSheet: 'Créer une feuille personnalisée',
@@ -370,11 +370,11 @@ export const features: Messages['features'] = {
     iframeTitle: 'Grille de Sudoku',
   },
   kids: {
-    title: 'Sudoku pour enfants – Grilles faciles 4×4 et 6×6 | Sudoku Haven',
+    title: 'Sudoku enfant – Grilles faciles 4×4 et 6×6 | Sudoku Haven',
     description:
-      'Sudoku gratuit pour enfants : petites grilles 4×4 et 6×6, encouragements et aucun chronomètre. Un premier pas tout en douceur vers les jeux de logique.',
+      'Sudoku enfant gratuit : petites grilles 4×4 et 6×6, encouragements et aucun chronomètre. Un premier pas tout en douceur vers les jeux de logique.',
     h1: 'Sudoku pour enfants',
-    lead: 'Petites grilles, gros boutons et pas de chronomètre. Remplissez toutes les cases sans répéter de chiffre.',
+    lead: 'Sudoku enfant sur de petites grilles, avec de gros boutons et sans chronomètre. Remplissez toutes les cases sans répéter de chiffre.',
     rulesHeading: 'Comment jouer',
     rules: [
       'Chaque ligne, chaque colonne et chaque boîte doit contenir chaque chiffre une seule fois.',

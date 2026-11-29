@@ -28,7 +28,7 @@ const puzzles = Array.from({ length: PACK_SIZE }, (_, i) => readPuzzle(difficult
 const weekLabel = formatDate(monday, locale, { dateStyle: 'long' });
 ---
 
-<ContentPage locale={locale} path={`/printable/${difficulty}/`} title={format(copy.title, vars)} description={format(copy.description, vars)}>
+<ContentPage view="PrintPack" ogImage="print" locale={locale} path={`/printable/${difficulty}/`} title={format(copy.title, vars)} description={format(copy.description, vars)}>
   <header class="page-head no-print">
     <h1>{format(copy.h1, vars)}</h1>
     <p class="lead">{format(copy.lead, vars)}</p>
