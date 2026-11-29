@@ -25,3 +25,34 @@ For a native reviewer, most important first.
 9. **About page** lists Italian among the available languages (the English text lists four); the list should be updated if the
    set of live languages changes.
 10. **Kids page** speaks to the child ("Tocca", "Bravo!"), using masculine "Bravo!" as a default. Consider a neutral alternative.
+
+## Added with the live switch
+
+Italian went live without a native review of the long-form guides (`guides.ts`, `guides-techniques.ts`) or of the keyword edits.
+Most important first:
+
+1. **Technique names in the ten guides.** The guides reuse the existing names and nothing new. Please confirm "Singolo nudo/nascosto",
+   "Coppia nuda/nascosta/puntante", "Tripletta nuda" and "Riduzione riquadro-linea". The extra aliases ("candidato unico", "claiming",
+   "ala a X", "pesce spada") each appear once, in the definition or in one FAQ answer.
+2. **Glossary terms chosen without an established Italian source.** "Cella bivalore" (bivalue cell; "cella a due candidati" is the
+   plainer alternative), "Perno" and "Pinza" (pivot, pincer), "Linea di base" and "Linea di copertura" (base/cover line),
+   "Regione" for house, "Candidati bloccati" for locked candidates, "Celle collegate" for peers, "Risolutore in stile umano",
+   "Tirare a indovinare" for guessing, "Inserimento" for placement, "Fish" kept in English. All of these are my guesses; a native
+   solver should check them against what Italian puzzle sites actually say.
+3. **Search phrases.** Home title/h1 now use "Sudoku online gratis" and "Giocare a Sudoku online gratis"; levels use "Sudoku facile/medio/difficile/esperto";
+   the rules guide uses "Regole del Sudoku"; the learn page "Imparare il Sudoku". Check that these are the phrases players really type,
+   and whether "Sudoku esperto" should rather be "Sudoku difficilissimo".
+4. **Misspelling in the home FAQ.** `guides.home.faqExtra` uses "sodoku" as the example typo. Another common one is "sudocu"; pick whichever is more frequent.
+5. **Daily archive title.** The title is now "Sudoku del {date}" (the long date made "Sudoku del giorno del {date}" too long). It reads
+   slightly short; a native reviewer may prefer "Sudoku di {date}".
+6. **Frames around generated pieces.** Technique names appear after "la tecnica ..." (for example "Esercizi sulla tecnica {technique}")
+   or at the start of a heading ("{technique} a confronto con {other}"), and cells after "la cella ...". Gender-neutral wording
+   ("Quando usare questa tecnica", "Consigli per trovarla") was chosen to survive masculine and feminine names; "trovarla" is feminine
+   and refers to "tecnica", so please check it reads right on the masculine names (Singolo, X-wing).
+7. **Wording from the guides.** "Tirare a indovinare" is used for guessing everywhere; "schema" for puzzle and for pattern (as in the existing
+   copy), which can be ambiguous in a few sentences (for example "schema" as pattern in the technique guides versus "schema" as puzzle in the
+   data tables). "Quota" is used for share. "A confronto con" in headings. The register is informal "tu" as elsewhere.
+8. **Shortened titles.** Titles over 60 characters were shortened by value only: Facile ("Sudoku facile – Gratis, per principianti"),
+   solver ("Risolutore Sudoku – Passo dopo passo"), the hidden single/pointing pair/hidden pair/naked triple technique pages
+   ("La tecnica del Sudoku" without "spiegata"), the play page and the widget page. Several descriptions were trimmed to 155 characters.
+9. **About page language list.** It still names the five original languages; update it to match the live set.

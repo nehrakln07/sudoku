@@ -63,3 +63,21 @@ x-yi, xy-yi, jianyu.
 - Friendly 你 (not 您) as on Taiwanese game and puzzle sites; short sentences; 「」 for quoted button names.
 - Cell reference short form: R{row}C{col} (common in the sudoku community, language neutral).
 - No space between Chinese text and ASCII digits or Latin words except where reading would suffer.
+
+## Added for the long-form guides (`guides.ts`, `guides-techniques.ts`)
+
+| English | 繁體中文 | Note |
+| --- | --- | --- |
+| unit | 範圍 | same word `techniques.ts` already uses; "house" is explained as 區域 in the glossary page |
+| peers | 相關格 | "the 20 cells that share a row, column or box" |
+| singles (both kinds) | 唯一數 | collective word, as in `techniques.ts`; the two names stay 唯一候選數 / 隱性唯一數 |
+| locked candidates | 鎖定候選數 | also called 交集技巧 |
+| fish / jellyfish | 魚形／水母 | |
+| bivalue cell | 雙候選數格 | |
+| pivot / pincer | 樞紐格／鉗格 | as in `techniques.ts` |
+| base line / cover line | 基準線／覆蓋線 | 基準線 is used in `techniques.ts`; 覆蓋線 is new |
+| naked quad | 裸四鏈數 | mentioned once in the hidden-pair guide |
+| clue count | 提示數字數量 | |
+| backtracking | 回溯法 | |
+| human-style solver | 真人式解題器 | |
+| unique solution | 唯一解 | |

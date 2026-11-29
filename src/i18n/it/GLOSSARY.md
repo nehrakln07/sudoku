@@ -47,3 +47,23 @@ Digits stay Western (1-9). Difficulty names are capitalised on buttons and may a
 
 Technique names are inserted into sentences as `{technique}`. To avoid articles that would break with some names, frames use
 "la tecnica {technique}" or a colon ("Tecnica: {technique}").
+
+## Added for the long-form guides
+
+| English | Italian | Note |
+| --- | --- | --- |
+| unit | unità | (with accent; the table above lost it) |
+| peers | celle collegate | |
+| given | cifra data | |
+| placement / elimination | inserimento / eliminazione | |
+| locked candidates | candidati bloccati | |
+| fish | fish | English kept |
+| bivalue cell | cella bivalore | "cella a due candidati" used in prose |
+| pivot / pincer | perno / pinza | |
+| base line / cover line | linea di base / linea di copertura | |
+| house | regione | "house" also named once |
+| unique solution | soluzione unica | |
+| guessing | tirare a indovinare | |
+| human-style solver | risolutore in stile umano | |
+| difficulty rating | valutazione della difficoltà | |
+| clue count | numero di cifre date | |

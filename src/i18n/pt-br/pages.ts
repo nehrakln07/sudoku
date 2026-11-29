@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku Haven – Sudoku Online Grátis, do Fácil ao Especialista',
+    title: 'Sudoku Online Grátis – Jogue sem Cadastro | Sudoku Haven',
     description:
       'Jogue sudoku online grátis, com um jogo novo a cada partida. Anotações, dicas, sudoku diário e quatro níveis. Sem cadastro e funciona offline.',
-    h1: 'Sudoku Online Grátis',
-    lead: 'Um sudoku de nível médio já está pronto. Escolha uma célula, digite um número e veja até onde a lógica leva você.',
+    h1: 'Jogar Sudoku Online Grátis',
+    lead: 'Jogue sudoku online grátis: um jogo de nível médio já está pronto. Escolha uma célula, digite um número e veja até onde a lógica leva você.',
     sections: [
       {
         heading: 'Um cantinho tranquilo para jogar sudoku',
@@ -53,7 +53,7 @@ export const pages = {
       description:
         'Jogue sudoku fácil online grátis. Jogos para iniciantes que usam só técnicas básicas, com anotações, dicas e salvamento automático.',
       h1: 'Sudoku Fácil',
-      lead: 'Jogos tranquilos, que só pedem as duas técnicas básicas. Um ótimo ponto de partida.',
+      lead: 'Sudoku fácil para iniciantes: jogos tranquilos que só pedem as duas técnicas básicas, único nu e único oculto. Um ótimo ponto de partida.',
       sections: [
         {
           heading: 'O que torna um sudoku fácil?',
@@ -89,7 +89,7 @@ export const pages = {
       description:
         'Jogue sudoku médio online grátis. Jogos que pedem pares nus, pares apontadores e redução bloco-linha, com anotações, dicas e progresso salvo.',
       h1: 'Sudoku Médio',
-      lead: 'Um degrau acima do básico. Só os únicos já não bastam, e as anotações começam a valer a pena.',
+      lead: 'Sudoku médio: um degrau acima do básico. Só os únicos já não bastam, e as anotações começam a valer a pena.',
       sections: [
         {
           heading: 'O que esperar',
@@ -126,7 +126,7 @@ export const pages = {
       description:
         'Jogue sudoku difícil online grátis. Jogos que exigem pares ocultos, trios nus e X-Wing. Com anotações, desfazer, dicas e salvamento automático.',
       h1: 'Sudoku Difícil',
-      lead: 'Jogos sérios para quem já domina o básico. Prepare-se para pares ocultos, trios e X-Wings.',
+      lead: 'Sudoku difícil para quem já domina o básico. Prepare-se para pares ocultos, trios nus e X-Wings.',
       sections: [
         {
           heading: 'As técnicas de que você vai precisar',
@@ -163,7 +163,7 @@ export const pages = {
       description:
         'Jogue sudoku especialista online grátis. Os jogos mais difíceis, com Swordfish, XY-Wing e lógica mais profunda. Dicas, anotações e progresso salvo.',
       h1: 'Sudoku Especialista',
-      lead: 'Os jogos mais difíceis do site. Swordfish, XY-Wing e uma lógica que vai ainda mais longe.',
+      lead: 'Sudoku especialista: os jogos mais difíceis do site, com Swordfish, XY-Wing e uma lógica que vai ainda mais longe.',
       sections: [
         {
           heading: 'Feito para quem tem paciência',
@@ -201,7 +201,7 @@ export const pages = {
     description:
       'O sudoku diário grátis de hoje, o mesmo jogo para todos. Mantenha sua sequência e explore o arquivo dos desafios anteriores.',
     h1: 'Sudoku Diário',
-    lead: 'Um sudoku por dia, igual para todo mundo. Vença no mesmo dia para aumentar a sua sequência.',
+    lead: 'O sudoku diário de hoje é um jogo por dia, igual para todo mundo. Vença no mesmo dia para aumentar a sua sequência.',
     sections: [
       {
         heading: 'Como funciona o sudoku diário',
@@ -234,8 +234,8 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Sudoku Diário de {date} | Sudoku Haven',
-    description: 'Jogue o sudoku diário de nível {difficulty} de {date}. Grátis, com anotações, dicas e progresso salvo, na mesma grade que todos receberam naquele dia.',
+    title: 'Sudoku Diário de {date}',
+    description: 'Jogue o sudoku diário de {date} (nível {difficulty}) grátis, com anotações, dicas e progresso salvo, na grade de todos.',
     h1: 'Sudoku Diário, {date}',
     lead: 'O sudoku de nível {difficulty} de {weekday}. Os jogos do arquivo nunca mudam.',
     previous: '← Dia anterior',
@@ -292,7 +292,7 @@ export const pages = {
   solver: {
     title: 'Resolver Sudoku – Passo a Passo Online | Sudoku Haven',
     description:
-      'Digite qualquer sudoku e veja a solução com a explicação passo a passo de cada técnica usada. Grátis, instantâneo e privado.',
+      'Resolver sudoku passo a passo: digite qualquer jogo e veja a solução com a explicação de cada técnica usada. Grátis, instantâneo e privado.',
     h1: 'Resolvedor de Sudoku',
     lead: 'Digite qualquer sudoku e veja como ele é resolvido, uma técnica de cada vez.',
     intro: [
@@ -328,9 +328,9 @@ export const pages = {
   printable: {
     title: 'Sudoku para Imprimir – Jogos Grátis | Sudoku Haven',
     description:
-      'Imprima sudokus grátis de qualquer nível. Escolha o nível e quantos jogos por página, com as respostas em uma página separada.',
+      'Sudoku para imprimir grátis, de qualquer nível. Escolha o nível e quantos jogos por página, com as respostas em uma página separada.',
     h1: 'Sudoku para Imprimir',
-    lead: 'Escolha o nível, defina quantos jogos quer e imprima uma folha limpa.',
+    lead: 'Sudoku para imprimir em quatro níveis: escolha o nível, defina quantos jogos quer e imprima uma folha limpa.',
     intro: [
       'Cada folha é montada para papel A4 e Carta, com grades grandes e de alto contraste. Ative a opção de respostas para imprimir uma página de gabarito depois dos jogos.',
     ],

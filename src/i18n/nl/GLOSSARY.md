@@ -73,3 +73,20 @@ Opmerking: "single" en "paar/drietal" wisselen we niet af. In de lopende tekst g
 
 sudoku online spelen, gratis sudoku, sudoku makkelijk, sudoku moeilijk, sudoku expert, hoe speel je sudoku, sudoku printen,
 sudoku oplossen, dagelijkse sudoku, sudoku voor kinderen, sudoku leren.
+
+## Extra termen voor de uitgebreide gidsen
+
+| English | Nederlands | Opmerking |
+| --- | --- | --- |
+| unit / house | eenheid (rij, kolom of blok) | "house" wordt als "Huis (house)" in de woordenlijst genoemd |
+| peers | buren | de 20 vakjes die rij, kolom of blok delen |
+| placement / elimination | plaatsen / schrappen | |
+| locked candidates | vergrendelde kandidaten | Engelse term "locked candidates" tussen haakjes |
+| bivalue cell | vakje met twee kandidaten | "bivalue" eenmaal genoemd |
+| pivot / pincer | draaipunt / tang | |
+| base line / cover line | basislijn / dekkingslijn | |
+| fish | fish-patroon | X-wing, Swordfish en jellyfish blijven Engels |
+| human-style solver | menselijke oplosser | |
+| difficulty rating | moeilijkheidsbeoordeling | |
+| clue count | aantal gegeven cijfers | |
+| backtracking | backtracking-methode | |

@@ -24,3 +24,22 @@ Written by an AI translator; a native speaker should check these points, most im
 11. **Date phrases**: "Sudoku diario del {date}" and "del {weekday}" assume Intl produces "29 de noviembre de 2026" and "lunes".
 12. **About page** now lists Spanish among the languages ("inglés, japonés, alemán, francés y español"); update if other languages are added.
 13. **Kids page**: "cuadro" is used for the small squares (casilla elsewhere) to sound friendlier for children.
+
+## Added with the live switch
+
+Spanish went live without a native review. The new long-form guides (`guides.ts`, `guides-techniques.ts`) were written by an AI translator. Most important first:
+
+1. **"Región" for unit and "Unidad" for house** (glossary ids `unit` and `house`). `techniques.ts` already used "región" for "fila, columna o caja", so the glossary does the same; "unidad" is offered as the second word. Check that "región" is not confused with "caja" (some Spanish sites call the 3×3 box "región"; the glossary calls it "caja" and "bloque").
+2. **Glossary terms I chose myself**: "Casillas vinculadas" (peers; alternatives "casillas relacionadas" or "casillas que ve"), "Casilla bivalente" (bivalue cell; also "casilla de dos candidatos"), "Candidatos bloqueados" (locked candidates), "Peces (fish)", "Línea base" and "Línea de cobertura" (base/cover line), "Retroceso (backtracking)", "Resolutor de estilo humano", "Valoración de dificultad", "Número de dígitos iniciales" (clue count), "Colocación"/"Eliminación". Confirm they match what Spanish-speaking solvers actually say.
+3. **Names for the fish family**: the jellyfish is called "medusa (jellyfish)" in the X-Wing and swordfish guides and in the glossary; the X-Wing definition glosses the name as "ala en X". Check "medusa", "ala en X" and "pez espada" against what players use.
+4. **"Resolutor"** (not "solucionador") for the solver, matching `GLOSSARY.md`; the page titles still use the search phrase "resolver sudoku". Check that "resolutor" does not sound odd in Latin America.
+5. **Technique names mid-sentence**: in running text the guides write them in lowercase ("un candidato único", "la pareja apuntadora") and only the generated pieces ("{technique}", "{other}") are capitalised. Frames such as "{technique} frente a {other}" and "usan «{technique}» al menos una vez" were chosen so any of the ten names fits; read the generated data sentences once on the built pages.
+6. **Gender of generic references to a technique**: headings such as "Cuándo usarla", "Cómo reconocerla", "Con qué frecuencia la necesitan nuestros sudokus" and "Técnicas que combinan bien con ella" use feminine pronouns because "técnica" is feminine, even for "Candidato único" or "Único oculto". Confirm this reads naturally on every guide.
+7. **"Dígito inicial"** for given (and "dato o pista inicial" once in the glossary). "Pista" is otherwise reserved for hints, as in `GLOSSARY.md`.
+8. **Cell notation**: the glossary definition of "Casilla" uses "f4c7" (the `cellShort` notation), as the hints do. Confirm that players recognise it.
+9. **Common misspelling** in `guides.home.faqExtra`: "sudoko". Check it is the misspelling Spanish speakers actually type (alternatives: "sudocu", "sodoku").
+10. **Register**: informal "tú" imperatives as in the rest of the site. The "Contact" sentence ends in "abrir una incidencia" (GitHub issue); check "incidencia" against "abrir un issue".
+11. **Rules page**: `guides.rules.title` ("Reglas del sudoku: cómo jugar para principiantes") and the older `howTo.title` ("Cómo jugar al sudoku – Reglas y ejemplos") both target the same page; see `KEYWORDS.md`. Check whether "reglas del sudoku" or "cómo jugar al sudoku" is the stronger primary term.
+12. **Levels table text**: "de {min} a {max}" is the whole cell for the given digits; make sure it reads well with the numbers substituted.
+13. **Shortened titles and descriptions** for the live limits (title at most 60, description 70-155): the home, expert, printable, kids, play, pointing-pair, lesson and practice texts were trimmed, and `archive.description` is short enough for the longest full date. Check none of them lost meaning, and that "Sudoku online gratis – Juega sin registro" is the title you want.
+14. **Numbers and claims**: no figure is written by hand; every count, percentage and example board is a placeholder filled at build time. The XYZ-wing answer says, as in English, that the site's hints and ratings use the XY-wing only.

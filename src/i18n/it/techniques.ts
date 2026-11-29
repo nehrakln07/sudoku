@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Singolo nascosto',
     summary: 'Una cifra che in una riga, colonna o riquadro ha una sola cella possibile.',
-    title: 'Singolo nascosto – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Singolo nascosto – La tecnica del Sudoku | Sudoku Haven',
     description: 'Scopri il singolo nascosto: come trovare l’unica cella in cui una cifra può andare in una riga, colonna o riquadro, con diagramma e consigli.',
     intro: [
       'Un singolo nascosto è una cifra che entra in una sola cella di una riga, colonna o riquadro, anche se quella cella può avere ancora vari candidati. La cifra è nascosta tra le altre note.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Coppia puntante',
     summary: 'Una cifra confinata in una riga o colonna dentro un riquadro.',
-    title: 'Coppia puntante – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Coppia puntante – La tecnica del Sudoku | Sudoku Haven',
     description: 'Scopri coppie e triplette puntanti: se in un riquadro una cifra è limitata a una linea, puoi eliminarla dal resto di quella linea.',
     intro: [
       'Una coppia puntante compare quando i candidati di una cifra dentro un riquadro stanno tutti su una riga o su una colonna. La cifra deve cadere su quella linea dentro il riquadro, quindi non può comparire nella stessa linea fuori dal riquadro.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Coppia nascosta',
     summary: 'Due cifre che entrano solo nelle stesse due celle di un’unità.',
-    title: 'Coppia nascosta – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Coppia nascosta – La tecnica del Sudoku | Sudoku Haven',
     description: 'Scopri la coppia nascosta: due cifre presenti in sole due celle di un’unità permettono di eliminare tutti gli altri candidati da quelle celle.',
     intro: [
       'Una coppia nascosta sono due cifre che, in una stessa unità, possono andare solo nelle stesse due celle. Quelle celle devono contenere quelle due cifre, quindi ogni altro candidato al loro interno si può eliminare.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Tripletta nuda',
     summary: 'Tre celle di un’unità i cui candidati vengono da sole tre cifre.',
-    title: 'Tripletta nuda – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Tripletta nuda – La tecnica del Sudoku | Sudoku Haven',
     description: 'Scopri la tripletta nuda: tre celle che condividono tre candidati permettono di eliminare quelle cifre dal resto dell’unità.',
     intro: [
       'Una tripletta nuda sono tre celle di una stessa unità i cui candidati, messi insieme, sono solo tre cifre. Non serve che ogni cella le abbia tutte e tre: per esempio le celle potrebbero contenere 1/5, 5/9 e 1/9.',

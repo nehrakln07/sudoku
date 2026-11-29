@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Único nu',
     summary: 'Uma célula em que só um número ainda cabe.',
-    title: 'Único Nu (Candidato Único) – Técnica de Sudoku | Sudoku Haven',
+    title: 'Único Nu (Candidato Único): Técnica de Sudoku | Sudoku Haven',
     description: 'Aprenda o único nu, a primeira técnica de sudoku: como achar uma célula com um só número possível, com diagrama e dicas.',
     intro: [
       'Um único nu, também chamado de candidato único, é uma célula vazia que tem só um candidato sobrando. Todos os outros números já aparecem na linha, na coluna ou no bloco da célula, então o que resta tem de ir ali.',

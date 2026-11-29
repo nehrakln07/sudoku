@@ -139,9 +139,9 @@ export const features = {
     index: {
       title: 'Aprender Sudoku – Lições Passo a Passo | Sudoku Haven',
       description:
-        'Aprenda sudoku técnica por técnica. Dez lições interativas e curtas, com tabuleiros reais e posições de treino, do único nu ao Swordfish.',
+        'Aprender sudoku técnica por técnica: dez lições interativas e curtas, com tabuleiros reais e posições de treino, do único nu ao Swordfish.',
       h1: 'Aprenda sudoku, uma técnica de cada vez',
-      lead: 'Dez lições curtas, cada uma com um tabuleiro real para explorar e cinco posições para praticar.',
+      lead: 'Aprender sudoku é mais fácil uma técnica de cada vez: são dez lições curtas, cada uma com um tabuleiro real para explorar e cinco posições para praticar.',
       intro: [
         'Todas as lições seguem o mesmo ritmo. Primeiro você vê a técnica funcionando em uma posição real, uma etapa de dica por vez. Depois você a encontra sozinho em cinco posições novas, com resposta imediata e uma explicação simples de por que ela funciona.',
         'A ordem importa: cada técnica se apoia na anterior. Siga de cima para baixo e você nunca vai precisar chutar.',
@@ -152,7 +152,7 @@ export const features = {
       drillsText: 'Já conhece uma técnica? Afie-a com posições sem fim, uma técnica de cada vez.',
     },
     lesson: {
-      title: 'Lição {n}: {technique} – Aula de Sudoku | Sudoku Haven',
+      title: 'Lição {n}: {technique} – Aula de Sudoku',
       description:
         'Lição {n} de {total}: aprenda {technique} com exemplo e cinco posições de treino. {summary}',
       h1: 'Lição {n}: {technique}',
@@ -165,7 +165,7 @@ export const features = {
       strategyGuide: 'Ler o guia de estratégia completo',
     },
     practice: {
-      title: 'Treino: {technique} – Exercícios de Sudoku | Sudoku Haven',
+      title: 'Treino: {technique} – Exercícios de Sudoku',
       description:
         'Exercícios ilimitados da técnica {technique}, criados a partir de sudokus reais. Encontre a jogada, receba resposta na hora e nunca chute.',
       h1: 'Treino: {technique}',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: 'Dicas: {hints} · Erros: {mistakes} · Sequência: {streak}',
   },
   play: {
-    title: 'Jogar Qualquer Sudoku – Importar, Colar ou Foto | Sudoku Haven',
+    title: 'Jogar Qualquer Sudoku – Colar, Importar, Foto | Sudoku Haven',
     description:
       'Jogue qualquer sudoku: digite ou cole 81 números, importe de uma foto de um sudoku impresso ou abra um link compartilhado. Dicas e revisão incluídas.',
     h1: 'Jogue qualquer sudoku',
@@ -310,7 +310,7 @@ export const features = {
     description:
       'Imprima {count} sudokus {difficulty} grátis em folhas limpas, com as respostas em uma página separada. Escolha letras grandes e jogos por página.',
     h1: 'Sudoku {difficulty} para Imprimir',
-    lead: '{count} sudokus de nível {difficulty} prontos para imprimir, com as respostas em uma página própria.',
+    lead: 'Sudoku {difficulty} para imprimir: {count} jogos prontos para a impressora, com as respostas em uma página própria.',
     packLabel: 'Pacote desta semana: {count} jogos, publicados para a semana de {date}.',
     refresh: 'Um novo pacote aparece toda semana. Quer jogos diferentes agora? Use o criador de folha personalizada.',
     customSheet: 'Criar uma folha personalizada',
@@ -372,7 +372,7 @@ export const features = {
     description:
       'Sudoku grátis para crianças: tabuleiros pequenos de 4×4 e 6×6, respostas amigáveis e sem cronômetro. Um primeiro passo tranquilo nos jogos de lógica.',
     h1: 'Sudoku para crianças',
-    lead: 'Tabuleiros pequenos, botões grandes e sem cronômetro. Preencha todos os quadrados sem repetir nenhum número.',
+    lead: 'Sudoku para crianças em tabuleiros pequenos, com botões grandes e sem cronômetro. Preencha todos os quadrados sem repetir nenhum número.',
     rulesHeading: 'Como jogar',
     rules: [
       'Cada linha, cada coluna e cada bloco deve ter cada número uma só vez.',

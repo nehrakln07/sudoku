@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Pareja apuntadora',
     summary: 'Un dígito limitado a una fila o columna dentro de una caja.',
-    title: 'Pareja apuntadora – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Pareja apuntadora – Técnica de sudoku | Sudoku Haven',
     description: 'Aprende las parejas y tríos apuntadores: cuando un dígito de una caja se limita a una línea, puedes eliminarlo del resto de esa línea.',
     intro: [
       'Una pareja apuntadora (pointing pair) aparece cuando todos los candidatos de un dígito dentro de una caja están en una misma fila o columna. El dígito tiene que caer en esa línea dentro de la caja, así que no puede estar en la misma línea fuera de la caja.',

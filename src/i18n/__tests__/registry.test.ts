@@ -30,7 +30,7 @@ describe('locale registry', () => {
       expect(isLive(l.code)).toBe(l.status === 'live');
     }
     expect(BUILT.length).toBeGreaterThanOrEqual(LIVE.length);
-    expect(REGISTRY.filter((l) => l.status === 'live').map((l) => l.code)).toEqual(['en', 'ja', 'de', 'fr']);
+    expect(REGISTRY.filter((l) => l.status === 'live').map((l) => l.code)).toEqual(['en', 'ja', 'de', 'fr', 'es', 'pt-BR', 'it', 'nl', 'pl', 'ko', 'zh-Hant']);
   });
 
   it('has messages for every built language', () => {

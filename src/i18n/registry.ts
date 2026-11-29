@@ -62,17 +62,17 @@ export const REGISTRY: readonly LocaleInfo[] = [
   make({ code: 'fr', nativeName: 'Français', prefix: 'fr', dir: 'ltr', script: 'Latn', wave: 0, status: 'live', og: 'fr_FR', meta: LIVE_LATIN_META }),
 
   // Wave 1
-  make({ code: 'es', nativeName: 'Español', prefix: 'es', dir: 'ltr', script: 'Latn', wave: 1, status: 'review', og: 'es_ES' }),
-  make({ code: 'pt-BR', nativeName: 'Português (Brasil)', prefix: 'pt-br', dir: 'ltr', script: 'Latn', wave: 1, status: 'review', og: 'pt_BR' }),
-  make({ code: 'it', nativeName: 'Italiano', prefix: 'it', dir: 'ltr', script: 'Latn', wave: 1, status: 'review', og: 'it_IT' }),
-  make({ code: 'nl', nativeName: 'Nederlands', prefix: 'nl', dir: 'ltr', script: 'Latn', wave: 1, status: 'review', og: 'nl_NL' }),
-  make({ code: 'pl', nativeName: 'Polski', prefix: 'pl', dir: 'ltr', script: 'Latn', wave: 1, status: 'review', og: 'pl_PL' }),
+  make({ code: 'es', nativeName: 'Español', prefix: 'es', dir: 'ltr', script: 'Latn', wave: 1, status: 'live', og: 'es_ES', meta: LIVE_LATIN_META }),
+  make({ code: 'pt-BR', nativeName: 'Português (Brasil)', prefix: 'pt-br', dir: 'ltr', script: 'Latn', wave: 1, status: 'live', og: 'pt_BR', meta: LIVE_LATIN_META }),
+  make({ code: 'it', nativeName: 'Italiano', prefix: 'it', dir: 'ltr', script: 'Latn', wave: 1, status: 'live', og: 'it_IT', meta: LIVE_LATIN_META }),
+  make({ code: 'nl', nativeName: 'Nederlands', prefix: 'nl', dir: 'ltr', script: 'Latn', wave: 1, status: 'live', og: 'nl_NL', meta: LIVE_LATIN_META }),
+  make({ code: 'pl', nativeName: 'Polski', prefix: 'pl', dir: 'ltr', script: 'Latn', wave: 1, status: 'live', og: 'pl_PL', meta: LIVE_LATIN_META }),
   make({
-    code: 'ko', nativeName: '한국어', prefix: 'ko', dir: 'ltr', script: 'Kore', wave: 1, status: 'review', og: 'ko_KR',
+    code: 'ko', nativeName: '한국어', prefix: 'ko', dir: 'ltr', script: 'Kore', wave: 1, status: 'live', og: 'ko_KR',
     bodyLength: { unit: 'chars', min: 420, max: 900 }, meta: CJK_META,
   }),
   make({
-    code: 'zh-Hant', nativeName: '繁體中文', prefix: 'zh-hant', dir: 'ltr', script: 'Hant', wave: 1, status: 'review', og: 'zh_TW',
+    code: 'zh-Hant', nativeName: '繁體中文', prefix: 'zh-hant', dir: 'ltr', script: 'Hant', wave: 1, status: 'live', og: 'zh_TW',
     bodyLength: { unit: 'chars', min: 320, max: 800 }, meta: CJK_META,
   }),
 

@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku online za darmo – od łatwego do eksperta | Sudoku Haven',
+    title: 'Sudoku online za darmo – graj bez rejestracji | Sudoku Haven',
     description:
-      'Graj w sudoku online za darmo, za każdym razem na nowej planszy. Notatki, podpowiedzi, sudoku dnia i cztery poziomy trudności. Bez rejestracji, działa offline.',
-    h1: 'Sudoku online za darmo',
-    lead: 'Średnie sudoku już czeka. Wybierz pole, wpisz cyfrę i sprawdź, jak daleko zaprowadzi Cię logika.',
+      'Graj w sudoku online za darmo: za każdym razem nowa plansza, notatki, podpowiedzi, sudoku dnia i cztery poziomy. Bez rejestracji, działa offline.',
+    h1: 'Graj w sudoku online za darmo',
+    lead: 'Graj w sudoku online za darmo: średnia łamigłówka już czeka. Wybierz pole, wpisz cyfrę i sprawdź, jak daleko zaprowadzi Cię logika.',
     sections: [
       {
         heading: 'Spokojne miejsce do gry w sudoku',
@@ -49,11 +49,11 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku łatwe online – darmowe dla początkujących | Sudoku Haven',
+      title: 'Sudoku łatwe – darmowe dla początkujących | Sudoku Haven',
       description:
-        'Graj w łatwe sudoku online za darmo. Łamigłówki dla początkujących, do których wystarczą podstawowe techniki, z notatkami, podpowiedziami i zapisem gry.',
+        'Sudoku łatwe za darmo: łamigłówki dla początkujących, do których wystarczą podstawowe techniki, z notatkami, podpowiedziami i zapisem gry.',
       h1: 'Sudoku łatwe',
-      lead: 'Łagodne łamigłówki, do których wystarczą dwie podstawowe techniki. Świetny początek.',
+      lead: 'Sudoku łatwe to łagodne łamigłówki, do których wystarczą dwie podstawowe techniki: pojedynczy kandydat i ukryta jedynka. Świetny początek.',
       sections: [
         {
           heading: 'Co sprawia, że sudoku jest łatwe?',
@@ -87,9 +87,9 @@ export const pages = {
     medium: {
       title: 'Sudoku średnie – darmowe łamigłówki online | Sudoku Haven',
       description:
-        'Graj w średnie sudoku online za darmo. Łamigłówki z nagą parą, wskazującą parą i redukcją blok-linia, z notatkami, podpowiedziami i zapisem postępu.',
+        'Sudoku średnie online za darmo: łamigłówki z nagą parą, wskazującą parą i redukcją blok-linia, z notatkami, podpowiedziami i zapisem postępu.',
       h1: 'Sudoku średnie',
-      lead: 'Krok wyżej niż podstawy. Same pojedyncze cyfry już nie wystarczą, więc notatki zaczynają się opłacać.',
+      lead: 'Sudoku średnie to krok wyżej niż podstawy. Same pojedyncze cyfry już nie wystarczą, więc notatki zaczynają się opłacać.',
       sections: [
         {
           heading: 'Czego się spodziewać',
@@ -124,9 +124,9 @@ export const pages = {
     hard: {
       title: 'Sudoku trudne – wymagające darmowe łamigłówki | Sudoku Haven',
       description:
-        'Graj w trudne sudoku online za darmo. Łamigłówki z ukrytymi parami, nagimi trójkami i X-Wing. Notatki, cofanie, podpowiedzi i automatyczny zapis gry.',
+        'Sudoku trudne online za darmo: łamigłówki z ukrytymi parami, nagimi trójkami i X-Wing. Notatki, cofanie, podpowiedzi i automatyczny zapis gry.',
       h1: 'Sudoku trudne',
-      lead: 'Poważne łamigłówki dla graczy, którzy znają podstawy. Czekają ukryte pary, trójki i X-Wing.',
+      lead: 'Sudoku trudne to poważne łamigłówki dla graczy, którzy znają podstawy. Czekają ukryte pary, nagie trójki i X-Wing.',
       sections: [
         {
           heading: 'Techniki, które będą Ci potrzebne',
@@ -159,11 +159,11 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku ekspert – najtrudniejsze darmowe łamigłówki | Sudoku Haven',
+      title: 'Sudoku ekspert – najtrudniejsze łamigłówki | Sudoku Haven',
       description:
-        'Graj w sudoku na poziomie ekspert online za darmo. Najtrudniejsze łamigłówki ze Swordfishem, XY-Wingiem i głębszą logiką. Podpowiedzi, notatki i zapis postępu.',
+        'Sudoku ekspert online za darmo: najtrudniejsze łamigłówki ze Swordfishem, XY-Wingiem i głębszą logiką. Podpowiedzi, notatki i zapis postępu.',
       h1: 'Sudoku ekspert',
-      lead: 'Najtrudniejsze łamigłówki na stronie. Swordfish, XY-Wing i logika, która sięga jeszcze dalej.',
+      lead: 'Sudoku ekspert to najtrudniejsze łamigłówki na stronie: Swordfish, XY-Wing i logika, która sięga jeszcze dalej.',
       sections: [
         {
           heading: 'Dla cierpliwych rozwiązujących',
@@ -197,11 +197,11 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Sudoku dnia – dzisiejsze sudoku online | Sudoku Haven',
+    title: 'Sudoku dnia – dzisiejsza łamigłówka | Sudoku Haven',
     description:
       'Dzisiejsze darmowe sudoku dnia, to samo dla wszystkich graczy. Podtrzymuj serię zwycięstw i przeglądaj archiwum dawnych sudoku dnia.',
     h1: 'Sudoku dnia',
-    lead: 'Jedna łamigłówka dziennie, taka sama dla wszystkich. Wygraj w danym dniu, aby przedłużyć serię.',
+    lead: 'Sudoku dnia to jedna łamigłówka dziennie, taka sama dla wszystkich. Wygraj w danym dniu, aby przedłużyć serię.',
     sections: [
       {
         heading: 'Jak działa sudoku dnia',
@@ -236,7 +236,7 @@ export const pages = {
   archive: {
     title: 'Sudoku dnia – {date} | Sudoku Haven',
     description:
-      'Zagraj w sudoku dnia z {date}. Poziom: {difficulty}. Za darmo, z notatkami, podpowiedziami i zapisem postępu, na tej samej planszy co wszyscy gracze tego dnia.',
+      'Sudoku dnia, {date}. Poziom: {difficulty}. Za darmo, z notatkami i podpowiedziami, na tej samej planszy co u wszystkich graczy.',
     h1: 'Sudoku dnia, {date}',
     lead: 'Poziom: {difficulty}. Dzień tygodnia: {weekday}. Archiwalne sudoku nigdy się nie zmienia.',
     previous: '← Poprzedni dzień',
@@ -291,7 +291,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Rozwiązywanie sudoku – rozwiązanie krok po kroku | Sudoku Haven',
+    title: 'Rozwiązywanie sudoku – krok po kroku | Sudoku Haven',
     description:
       'Wpisz dowolne sudoku i zobacz rozwiązanie z wyjaśnieniem każdej użytej techniki. Za darmo, błyskawicznie i prywatnie.',
     h1: 'Rozwiązywanie sudoku',
@@ -328,11 +328,11 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku do druku – darmowe łamigłówki do wydruku | Sudoku Haven',
+    title: 'Sudoku do druku – darmowe łamigłówki | Sudoku Haven',
     description:
       'Wydrukuj darmowe sudoku na dowolnym poziomie. Wybierz poziom i liczbę łamigłówek na stronie, z rozwiązaniami na osobnej kartce.',
     h1: 'Sudoku do druku',
-    lead: 'Wybierz poziom, zdecyduj, ile łamigłówek chcesz, i wydrukuj czytelną kartkę.',
+    lead: 'Sudoku do druku w czterech poziomach: wybierz poziom, zdecyduj, ile łamigłówek chcesz, i wydrukuj czytelną kartkę.',
     intro: [
       'Każda kartka jest przygotowana na standardowy papier A4 i US Letter, z dużymi, wyraźnymi planszami. Włącz opcję rozwiązań, aby po łamigłówkach wydrukować stronę z odpowiedziami.',
     ],
@@ -419,7 +419,7 @@ export const pages = {
     link: 'Zagraj w sudoku',
   },
   strategyIndex: {
-    title: 'Strategie sudoku – wszystkie techniki wyjaśnione | Sudoku Haven',
+    title: 'Strategie sudoku – wszystkie techniki | Sudoku Haven',
     description:
       'Poznaj wszystkie techniki rozwiązywania sudoku, od pojedynczego kandydata po Swordfisha. Poradniki krok po kroku z rysunkami, od łatwych do eksperckich.',
     h1: 'Strategie sudoku',

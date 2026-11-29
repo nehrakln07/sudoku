@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku Haven – Sudoku online gratis, da facile a esperto',
+    title: 'Sudoku online gratis – Senza registrazione | Sudoku Haven',
     description:
-      'Gioca a Sudoku online gratis, con un nuovo schema ogni volta. Note, suggerimenti, Sudoku del giorno e quattro livelli. Senza registrazione, anche offline.',
-    h1: 'Sudoku online gratis',
-    lead: 'Uno schema di livello medio è pronto per te. Scegli una cella, inserisci una cifra e scopri fin dove ti porta la logica.',
+      'Sudoku online gratis, con un nuovo schema ogni volta. Note, suggerimenti, Sudoku del giorno e quattro livelli. Senza registrazione, anche offline.',
+    h1: 'Giocare a Sudoku online gratis',
+    lead: 'Gioca a Sudoku online gratis: uno schema di livello medio è pronto per te. Scegli una cella, inserisci una cifra e scopri fin dove ti porta la logica.',
     sections: [
       {
         heading: 'Un posto tranquillo per giocare a Sudoku',
@@ -49,11 +49,11 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku facile gratis – Schemi per principianti | Sudoku Haven',
+      title: 'Sudoku facile – Gratis, per principianti | Sudoku Haven',
       description:
-        'Gioca a Sudoku facile online gratis. Schemi per principianti che richiedono solo i singoli di base, con note, suggerimenti e salvataggio automatico.',
+        'Sudoku facile online e gratis: schemi per principianti che richiedono solo i singoli di base, con note, suggerimenti e salvataggio automatico.',
       h1: 'Sudoku facile',
-      lead: 'Schemi tranquilli che richiedono solo le due tecniche di base. Il punto di partenza ideale.',
+      lead: 'Sudoku facile: schemi tranquilli che richiedono solo le due tecniche di base, singoli nudi e nascosti. Il punto di partenza ideale.',
       sections: [
         {
           heading: 'Cosa rende facile un Sudoku?',
@@ -85,11 +85,11 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Sudoku medio gratis – Schemi online | Sudoku Haven',
+      title: 'Sudoku medio – Schemi online gratis | Sudoku Haven',
       description:
-        'Gioca a Sudoku medio online gratis. Schemi che richiedono coppie nude, coppie puntanti e riduzione riquadro-linea, con note, suggerimenti e progressi salvati.',
+        'Sudoku medio online e gratis: schemi con coppie nude, coppie puntanti e riduzione riquadro-linea, con note, suggerimenti e progressi salvati.',
       h1: 'Sudoku medio',
-      lead: 'Un passo oltre le basi. I singoli non bastano più, quindi le note a matita iniziano a ripagare.',
+      lead: 'Sudoku medio: un passo oltre le basi. I singoli non bastano più, quindi le note a matita iniziano a ripagare.',
       sections: [
         {
           heading: 'Cosa aspettarsi',
@@ -122,11 +122,11 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku difficile gratis – Schemi impegnativi | Sudoku Haven',
+      title: 'Sudoku difficile – Schemi impegnativi gratis | Sudoku Haven',
       description:
-        'Gioca a Sudoku difficile online gratis. Schemi che richiedono coppie nascoste, triplette nude e X-wing. Note, annulla, suggerimenti e salvataggio automatico.',
+        'Sudoku difficile online e gratis: schemi con coppie nascoste, triplette nude e X-wing. Note, annulla, suggerimenti e salvataggio automatico.',
       h1: 'Sudoku difficile',
-      lead: 'Schemi seri per chi conosce già le basi. Aspettati coppie nascoste, triplette e X-wing.',
+      lead: 'Sudoku difficile: schemi seri per chi conosce già le basi. Aspettati coppie nascoste, triplette e X-wing.',
       sections: [
         {
           heading: 'Le tecniche che ti serviranno',
@@ -159,11 +159,11 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku esperto gratis – Gli schemi più difficili | Sudoku Haven',
+      title: 'Sudoku esperto – Gli schemi più duri gratis | Sudoku Haven',
       description:
-        'Gioca a Sudoku esperto online gratis. Gli schemi più duri, costruiti su Swordfish, XY-wing e logica avanzata. Suggerimenti, note e progressi salvati.',
+        'Sudoku esperto online e gratis: gli schemi più duri, costruiti su Swordfish, XY-wing e logica avanzata. Suggerimenti, note e progressi salvati.',
       h1: 'Sudoku esperto',
-      lead: 'Gli schemi più duri del sito. Swordfish, XY-wing e una logica che va ancora oltre.',
+      lead: 'Sudoku esperto: gli schemi più duri del sito. Swordfish, XY-wing e una logica che va ancora oltre.',
       sections: [
         {
           heading: 'Fatti per solutori pazienti',
@@ -201,7 +201,7 @@ export const pages = {
     description:
       'Il Sudoku del giorno gratis, lo stesso schema per tutti i giocatori. Mantieni la tua serie e sfoglia l’archivio dei Sudoku del giorno passati.',
     h1: 'Sudoku del giorno',
-    lead: 'Uno schema al giorno, uguale per tutti. Risolvilo entro la giornata per allungare la tua serie.',
+    lead: 'Il Sudoku del giorno è uno schema al giorno, uguale per tutti. Risolvilo entro la giornata per allungare la tua serie.',
     sections: [
       {
         heading: 'Come funziona il Sudoku del giorno',
@@ -234,8 +234,8 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Sudoku del giorno del {date} | Sudoku Haven',
-    description: 'Gioca il Sudoku del giorno di livello {difficulty} del {date}. Gratis, con note, suggerimenti e progressi salvati, e la stessa griglia che ebbero tutti quel giorno.',
+    title: 'Sudoku del {date} | Sudoku Haven',
+    description: 'Gioca il Sudoku del giorno di livello {difficulty}, {date}. Gratis, con note, suggerimenti e progressi salvati.',
     h1: 'Sudoku del giorno, {date}',
     lead: 'Lo schema di livello {difficulty} di {weekday}. Gli schemi d’archivio non cambiano mai.',
     previous: '← Giorno precedente',
@@ -290,11 +290,11 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Risolutore di Sudoku – Soluzione passo dopo passo | Sudoku Haven',
+    title: 'Risolutore Sudoku – Passo dopo passo | Sudoku Haven',
     description:
       'Inserisci qualsiasi Sudoku e ottieni la soluzione con la spiegazione passo dopo passo di ogni tecnica usata. Gratis, immediato e privato.',
     h1: 'Risolutore di Sudoku',
-    lead: 'Inserisci un Sudoku qualsiasi e scopri come si risolve, una tecnica alla volta.',
+    lead: 'Risolutore Sudoku: inserisci uno schema qualsiasi e scopri come si risolve, una tecnica alla volta.',
     intro: [
       'Inserisci le cifre che conosci, poi premi Risolvi. Il risolutore prima dimostra che il tuo schema ha una sola soluzione, poi la percorre come farebbe una persona, indicando ogni tecnica che usa.',
       'Se lo schema richiede una logica oltre le nostre dieci tecniche, le celle rimaste vengono completate con una ricerca e indicate chiaramente come tali.',
@@ -330,7 +330,7 @@ export const pages = {
     description:
       'Stampa Sudoku gratis di ogni difficoltà. Scegli il livello e quanti schemi per pagina, con le soluzioni su una pagina separata.',
     h1: 'Sudoku da stampare',
-    lead: 'Scegli un livello, decidi quanti schemi vuoi e stampa un foglio pulito.',
+    lead: 'Sudoku da stampare in quattro livelli: scegli un livello, decidi quanti schemi vuoi e stampa un foglio pulito.',
     intro: [
       'Ogni foglio è impaginato per carta A4 e US Letter, con griglie grandi e ad alto contrasto. Attiva l’opzione soluzioni per stampare una pagina di risposte dopo gli schemi.',
     ],

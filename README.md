@@ -1,6 +1,6 @@
 # Sudoku Haven
 
-A fast, static, four-language Sudoku site (English, Japanese, German, French). There is no backend: everything is static files plus client-side code.
+A fast, static, eleven-language Sudoku site (English, Japanese, German, French, Spanish, Brazilian Portuguese, Italian, Dutch, Polish, Korean, Traditional Chinese). There is no backend: everything is static files plus client-side code.
 
 - **Astro** (static output, TypeScript strict) with **Preact** for the single interactive game island
 - Plain CSS with custom properties, light/dark themes, system font stack
@@ -154,7 +154,7 @@ The site is built to scale to 28 languages. Everything about a language comes fr
 | Wave | Languages | Status now |
 | --- | --- | --- |
 | original | en, ja, de, fr | live |
-| 1 | es, pt-BR, it, nl, pl, ko, zh-Hant | review |
+| 1 | es, pt-BR, it, nl, pl, ko, zh-Hant | live (switched on without native review: see each folder's `REVIEW.md`) |
 | 2 | sv, da, nb, fi, cs, hu, ro, el, tr | draft |
 | 3 | ru, uk, zh-Hans, id, vi, th, ar, he | draft |
 

@@ -1,3 +1,3 @@
 import type { Messages } from '..';
-import { features } from './features'; import { game } from './game'; import { howTo } from './howto'; import { pages } from './pages'; import { slugs } from './slugs'; import { techniques } from './techniques'; import { ui } from './ui';
-export const it: Messages = { ui, game, pages, howTo, techniques, features, slugs };
+import { features } from './features'; import { game } from './game'; import { guides } from './guides'; import { howTo } from './howto'; import { pages } from './pages'; import { slugs } from './slugs'; import { techniques } from './techniques'; import { ui } from './ui';
+export const it: Messages = { ui, game, pages, howTo, techniques, features, slugs, guides };

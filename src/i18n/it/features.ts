@@ -139,11 +139,11 @@ export const features: Messages['features'] = {
   },
   learn: {
     index: {
-      title: 'Impara il Sudoku – Lezioni passo dopo passo | Sudoku Haven',
+      title: 'Imparare il Sudoku – Lezioni passo dopo passo | Sudoku Haven',
       description:
-        'Impara il Sudoku tecnica per tecnica. Dieci brevi lezioni interattive con griglie reali e posizioni di esercizio, dal singolo nudo allo Swordfish.',
-      h1: 'Impara il Sudoku, una tecnica alla volta',
-      lead: 'Dieci brevi lezioni, ciascuna con una griglia reale da esplorare e cinque posizioni su cui esercitarti.',
+        'Imparare il Sudoku tecnica per tecnica. Dieci brevi lezioni interattive con griglie reali e posizioni di esercizio, dal singolo nudo allo Swordfish.',
+      h1: 'Imparare il Sudoku, una tecnica alla volta',
+      lead: 'Imparare il Sudoku una tecnica alla volta: dieci brevi lezioni, ciascuna con una griglia reale da esplorare e cinque posizioni su cui esercitarti.',
       intro: [
         'Ogni lezione segue lo stesso ritmo. Prima guardi la tecnica all’opera su una posizione reale, un suggerimento alla volta. Poi la trovi tu in cinque posizioni nuove, con riscontro immediato e una spiegazione semplice del perché funziona.',
         'L’ordine conta: ogni tecnica si appoggia su quella prima. Procedi dall’alto e non dovrai mai tirare a indovinare.',
@@ -169,7 +169,7 @@ export const features: Messages['features'] = {
     practice: {
       title: 'Esercizi: {technique} – Sudoku | Sudoku Haven',
       description:
-        'Esercizi illimitati sulla tecnica {technique}, costruiti su Sudoku reali. Trova la mossa, ricevi un riscontro immediato, senza tirare a indovinare.',
+        'Esercizi illimitati sulla tecnica {technique} su Sudoku reali. Trova la mossa e ricevi un riscontro immediato, senza tirare a indovinare.',
       h1: 'Esercizi: {technique}',
       lead: 'Posizioni senza fine in cui questa tecnica è il passo successivo. Trovala, applicala e vai avanti.',
       lessonLink: 'Segui la lezione',
@@ -234,9 +234,9 @@ export const features: Messages['features'] = {
     dailyCounts: 'Suggerimenti: {hints} · Errori: {mistakes} · Serie: {streak}',
   },
   play: {
-    title: 'Gioca a qualsiasi Sudoku – Importa, incolla o foto | Sudoku Haven',
+    title: 'Gioca a qualsiasi Sudoku – Importa o foto | Sudoku Haven',
     description:
-      'Gioca a qualsiasi Sudoku: scrivi o incolla 81 cifre, importa da una foto di uno schema stampato o apri un link condiviso. Suggerimenti didattici e revisione inclusi.',
+      'Gioca a qualsiasi Sudoku: incolla 81 cifre, importa la foto di uno schema stampato o apri un link condiviso. Suggerimenti didattici e revisione inclusi.',
     h1: 'Gioca a qualsiasi Sudoku',
     lead: 'Incolla uno schema, fotografane uno da un libro o da un giornale, oppure apri il link di un amico.',
     intro: [
@@ -312,7 +312,7 @@ export const features: Messages['features'] = {
     description:
       'Stampa {count} Sudoku gratis di livello {difficulty} su fogli puliti, con le soluzioni su una pagina separata. Scegli caratteri grandi e schemi per pagina.',
     h1: 'Sudoku {difficulty} da stampare',
-    lead: '{count} schemi di livello {difficulty} pronti da stampare, con le soluzioni su una pagina a parte.',
+    lead: '{count} Sudoku {difficulty} da stampare: schemi pronti per la stampa, con le soluzioni su una pagina a parte.',
     packLabel: 'Il pacchetto di questa settimana: {count} schemi, pubblicati per la settimana del {date}.',
     refresh: 'Ogni settimana arriva un nuovo pacchetto. Vuoi schemi diversi subito? Usa il generatore di fogli personalizzati.',
     customSheet: 'Crea un foglio personalizzato',
@@ -346,7 +346,7 @@ export const features: Messages['features'] = {
     h1: 'Sudoku del giorno',
   },
   widget: {
-    title: 'Widget Sudoku – Incorpora il Sudoku nel tuo sito | Sudoku Haven',
+    title: 'Widget Sudoku – Incorpora il gioco nel sito | Sudoku Haven',
     description:
       'Aggiungi un Sudoku giocabile al tuo sito con una riga di HTML. Scegli dimensione, tema, difficoltà e lingua, poi copia il codice da incorporare.',
     h1: 'Incorpora il Sudoku nel tuo sito',
@@ -374,7 +374,7 @@ export const features: Messages['features'] = {
     description:
       'Sudoku gratis per bambini: griglie piccole 4×4 e 6×6, risposte amichevoli e nessun cronometro. Un primo passo gentile nei giochi di logica.',
     h1: 'Sudoku per bambini',
-    lead: 'Griglie piccole, pulsanti grandi e nessun cronometro. Riempi ogni quadratino senza ripetere nessun numero.',
+    lead: 'Sudoku per bambini su griglie piccole, con pulsanti grandi e nessun cronometro. Riempi ogni quadratino senza ripetere nessun numero.',
     rulesHeading: 'Come si gioca',
     rules: [
       'Ogni riga, ogni colonna e ogni riquadro deve avere ogni numero una volta sola.',

@@ -369,14 +369,20 @@ for (const p of pages.values()) {
 }
 
 // ---------------------------------------------------------------- guide pages
+// Technique guides, found through each language's own slugs, must be long enough to be useful and not padded.
+const GUIDE_WORDS: Record<string, [number, number]> = { en: [900, 1500], ja: [1800, 4200], ko: [1800, 4200], 'zh-Hant': [1800, 4200] };
 for (const l of LIVE) {
   const prefix = l.prefix ? `/${l.prefix}` : '';
-  for (const p of indexable.filter((x) => x.code === l.code)) {
-    const m = p.rel.slice(prefix.length).match(/^\/strategy\/([a-z0-9-]+)\/$/);
-    if (!m) continue;
-    // word-count window for a technique guide; scripts without spaces are counted in characters
-    const [lo, hi] = cjk.has(l.code) ? [1800, 4200] : l.code === 'en' ? [900, 1500] : [800, 1500];
-    if (p.words < lo || p.words > hi) err(p.rel, `technique guide has ${p.words} ${cjk.has(l.code) ? 'characters' : 'words'}, expected ${lo}-${hi}`);
+  const { slugs } = (await import(`../src/i18n/${l.prefix || 'en'}/slugs.ts`)) as { slugs: { pages: Record<string, string>; techniques: Record<string, string> } };
+  const [lo, hi] = GUIDE_WORDS[l.code] ?? [800, 1500];
+  for (const slug of Object.values(slugs.techniques)) {
+    const rel = `${prefix}/${slugs.pages.strategy}/${slug}/`;
+    const p = pages.get(rel);
+    if (!p) {
+      err(rel, 'technique guide page missing');
+      continue;
+    }
+    if (p.words < lo || p.words > hi) err(rel, `technique guide has ${p.words} ${cjk.has(l.code) ? 'characters' : 'words'}, expected ${lo}-${hi}`);
   }
 }
 

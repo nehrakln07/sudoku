@@ -141,7 +141,7 @@ export const features = {
       description:
         'Leer sudoku techniek voor techniek. Tien korte interactieve lessen met echte borden en oefenposities, van naakte singles tot Swordfish.',
       h1: 'Sudoku leren, techniek voor techniek',
-      lead: 'Tien korte lessen, elk met een echt bord om te verkennen en vijf posities om op te oefenen.',
+      lead: 'Sudoku leren, techniek voor techniek: tien korte lessen, elk met een echt bord om te verkennen en vijf posities om op te oefenen.',
       intro: [
         'Elke les volgt hetzelfde ritme. Eerst zie je de techniek werken op een echte stand, hintfase voor hintfase. Daarna vind je hem zelf in vijf nieuwe posities, met direct feedback en een heldere uitleg waarom het werkt.',
         'De volgorde doet ertoe: elke techniek bouwt voort op de vorige. Werk van boven naar beneden, en je hoeft nooit te gokken.',
@@ -154,7 +154,7 @@ export const features = {
     lesson: {
       title: 'Les {n}: {technique} – Sudoku-les | Sudoku Haven',
       description:
-        'Les {n} van {total}: {technique} met een interactief voorbeeld en vijf oefenposities. {summary}',
+        'Les {n} van {total}: {technique}. Interactief voorbeeld, vijf oefenposities. {summary}',
       h1: 'Les {n}: {technique}',
       howToHeading: 'Zo vind je hem',
       howToName: 'Hoe vind je de techniek {technique} in sudoku',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: 'Hints: {hints} · Fouten: {mistakes} · Reeks: {streak}',
   },
   play: {
-    title: 'Elke Sudoku Spelen – Importeren, Plakken of Foto | Sudoku Haven',
+    title: 'Elke Sudoku Spelen – Plakken, Link of Foto | Sudoku Haven',
     description:
       'Speel elke sudoku: typ of plak 81 cijfers, importeer een foto van een gedrukte puzzel of open een gedeelde link. Met leerzame hints en terugblik.',
     h1: 'Speel elke sudokupuzzel',
@@ -310,7 +310,7 @@ export const features = {
     description:
       'Print {count} gratis sudoku-puzzels op niveau {difficulty} op nette bladen, met de oplossingen op een aparte pagina. Kies grote letters en puzzels per pagina.',
     h1: 'Sudoku Printen: {difficulty}',
-    lead: '{count} puzzels op niveau {difficulty}, klaar om te printen, met de oplossingen op een eigen pagina.',
+    lead: 'Sudoku printen, niveau {difficulty}: {count} puzzels, klaar om te printen, met de oplossingen op een eigen pagina.',
     packLabel: 'Pakket van deze week: {count} puzzels, gepubliceerd voor de week van {date}.',
     refresh: 'Elke week komt er een nieuw pakket. Wil je nu andere puzzels? Gebruik dan de maker voor eigen bladen.',
     customSheet: 'Maak een eigen blad',
@@ -372,7 +372,7 @@ export const features = {
     description:
       'Gratis sudoku voor kinderen: kleine borden van 4×4 en 6×6, vriendelijke feedback en geen timer. Een rustige eerste stap in logicapuzzels.',
     h1: 'Sudoku voor kinderen',
-    lead: 'Kleine borden, grote knoppen en geen timer. Vul elk vakje zo in dat geen cijfer dubbel staat.',
+    lead: 'Sudoku voor kinderen op kleine borden, met grote knoppen en zonder timer. Vul elk vakje zo in dat geen cijfer dubbel staat.',
     rulesHeading: 'Zo speel je',
     rules: [
       'In elke rij, elke kolom en elk blok staat elk cijfer één keer.',

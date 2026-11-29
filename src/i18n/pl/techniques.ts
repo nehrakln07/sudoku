@@ -226,7 +226,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'X-Wing rozszerzony na trzy wiersze i trzy kolumny.',
-    title: 'Swordfish (miecznik) – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'Swordfish (miecznik) – technika sudoku | Sudoku Haven',
     description:
       'Poznaj technikę Swordfish (miecznik): układ jednej cyfry w trzech wierszach, który usuwa ją z reszty trzech kolumn.',
     intro: [

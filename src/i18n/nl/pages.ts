@@ -1,10 +1,10 @@
 export const pages = {
   home: {
-    title: 'Sudoku Haven – Gratis Sudoku Online Spelen, Makkelijk tot Expert',
+    title: 'Sudoku Online – Gratis Sudoku Spelen | Sudoku Haven',
     description:
-      'Speel gratis sudoku online met elke keer een nieuwe puzzel. Met notities, hints, een dagelijkse sudoku en vier niveaus. Zonder account, ook offline.',
+      'Speel gratis sudoku online met elke keer een verse puzzel. Met notities, hints, een dagelijkse sudoku en vier niveaus. Zonder account, ook offline.',
     h1: 'Gratis Sudoku Online Spelen',
-    lead: 'Er staat een gemiddelde sudoku voor je klaar. Kies een vakje, vul een cijfer in en ontdek hoe ver logica je brengt.',
+    lead: 'Speel gratis sudoku online: er staat een gemiddelde puzzel voor je klaar. Kies een vakje, vul een cijfer in en ontdek hoe ver logica je brengt.',
     sections: [
       {
         heading: 'Een rustige plek om sudoku te spelen',
@@ -49,11 +49,11 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Makkelijke Sudoku – Gratis Puzzels voor Beginners | Sudoku Haven',
+      title: 'Sudoku Makkelijk – Gratis Beginnerspuzzels | Sudoku Haven',
       description:
-        'Speel makkelijke sudoku online en gratis. Puzzels voor beginners met alleen basis-singles, met notities, hints en automatisch opslaan.',
+        'Sudoku makkelijk en gratis online spelen: puzzels voor beginners met alleen basis-singles, met notities, hints en automatisch opslaan.',
       h1: 'Makkelijke Sudoku',
-      lead: 'Rustige puzzels waarvoor je alleen de twee basistechnieken nodig hebt. Een mooie plek om te beginnen.',
+      lead: 'Sudoku makkelijk: rustige puzzels waarvoor je alleen de twee basistechnieken nodig hebt, naakte en verborgen singles. Een mooie plek om te beginnen.',
       sections: [
         {
           heading: 'Wat maakt een puzzel makkelijk?',
@@ -85,11 +85,11 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Gemiddelde Sudoku – Gratis Online Puzzels | Sudoku Haven',
+      title: 'Sudoku Gemiddeld – Gratis Online Puzzels | Sudoku Haven',
       description:
-        'Speel gemiddelde sudoku online en gratis. Puzzels met naakte paren, wijzende paren en blok-lijnreductie, met notities, hints en opgeslagen voortgang.',
+        'Sudoku gemiddeld online en gratis spelen. Puzzels met naakte paren, wijzende paren en blok-lijnreductie, met notities, hints en opgeslagen voortgang.',
       h1: 'Gemiddelde Sudoku',
-      lead: 'Een stap verder dan de basis. Singles zijn niet meer genoeg, dus notities gaan zich uitbetalen.',
+      lead: 'Sudoku gemiddeld is een stap verder dan de basis. Singles zijn niet meer genoeg, dus notities gaan zich uitbetalen.',
       sections: [
         {
           heading: 'Wat kun je verwachten?',
@@ -122,11 +122,11 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Moeilijke Sudoku – Uitdagende Gratis Puzzels | Sudoku Haven',
+      title: 'Sudoku Moeilijk – Uitdagende Gratis Puzzels | Sudoku Haven',
       description:
-        'Speel moeilijke sudoku online en gratis. Puzzels met verborgen paren, naakte drietallen en X-wing, inclusief notities, ongedaan maken, hints en opslaan.',
+        'Sudoku moeilijk online en gratis spelen. Puzzels met verborgen paren, naakte drietallen en X-wing, inclusief notities, ongedaan maken, hints en opslaan.',
       h1: 'Moeilijke Sudoku',
-      lead: 'Serieuze puzzels voor spelers die de basis al kennen. Verwacht verborgen paren, drietallen en X-wings.',
+      lead: 'Sudoku moeilijk: serieuze puzzels voor spelers die de basis al kennen. Verwacht verborgen paren, drietallen en X-wings.',
       sections: [
         {
           heading: 'De technieken die je nodig hebt',
@@ -159,11 +159,11 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Expert Sudoku – De Moeilijkste Gratis Puzzels | Sudoku Haven',
+      title: 'Sudoku Expert – De Zwaarste Gratis Puzzels | Sudoku Haven',
       description:
-        'Speel expert sudoku online en gratis. De zwaarste puzzels, gebouwd rond Swordfish, XY-wing en diepere logica. Met hints, notities en opgeslagen voortgang.',
-      h1: 'Expert Sudoku',
-      lead: 'De zwaarste puzzels van de site. Swordfish, XY-wing en logica die nog verder gaat.',
+        'Sudoku expert online en gratis spelen. De zwaarste puzzels, gebouwd rond Swordfish, XY-wing en diepere logica. Met hints, notities en opgeslagen voortgang.',
+      h1: 'Sudoku Expert',
+      lead: 'Sudoku expert: de zwaarste puzzels van de site. Swordfish, XY-wing en logica die nog verder gaat.',
       sections: [
         {
           heading: 'Gemaakt voor geduldige puzzelaars',
@@ -201,7 +201,7 @@ export const pages = {
     description:
       'De gratis dagelijkse sudoku van vandaag, voor alle spelers dezelfde puzzel. Houd je reeks vol en blader door het archief met eerdere dagpuzzels.',
     h1: 'Dagelijkse Sudoku',
-    lead: 'Eén puzzel per dag, voor iedereen dezelfde. Win op de dag zelf om je reeks te verlengen.',
+    lead: 'De dagelijkse sudoku van vandaag: één puzzel per dag, voor iedereen dezelfde. Win op de dag zelf om je reeks te verlengen.',
     sections: [
       {
         heading: 'Zo werkt de dagelijkse puzzel',
@@ -234,8 +234,8 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Dagelijkse Sudoku van {date} | Sudoku Haven',
-    description: 'Speel de dagelijkse sudoku van {date}, niveau {difficulty}. Gratis, met notities, hints en opslaan, en hetzelfde raster als alle spelers die dag.',
+    title: 'Dagelijkse Sudoku {date} | Sudoku Haven',
+    description: 'Speel de dagelijkse sudoku van {date}, niveau {difficulty}. Gratis, met notities en hints, op hetzelfde raster als alle spelers die dag.',
     h1: 'Dagelijkse Sudoku, {date}',
     lead: 'De puzzel van {weekday} met niveau {difficulty}. Archiefpuzzels veranderen nooit.',
     previous: '← Vorige dag',
@@ -290,11 +290,11 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Sudoku Oplosser – Oplossing met Uitleg per Stap | Sudoku Haven',
+    title: 'Sudoku Oplossen – Oplosser met Uitleg | Sudoku Haven',
     description:
       'Voer een sudoku in en krijg de oplossing met uitleg per stap van elke gebruikte techniek. Gratis, direct en privé: sudoku oplossen zonder gokken.',
     h1: 'Sudoku Oplosser',
-    lead: 'Voer een puzzel in en zie hoe hij wordt opgelost, techniek voor techniek.',
+    lead: 'Sudoku oplossen met uitleg: voer een puzzel in en zie hoe hij wordt opgelost, techniek voor techniek.',
     intro: [
       'Vul de cijfers in die je kent en druk op Oplossen. De oplosser bewijst eerst dat je puzzel precies één oplossing heeft en loopt hem daarna door zoals een mens dat zou doen, met de naam van elke techniek die hij gebruikt.',
       'Heeft de puzzel logica nodig die verder gaat dan onze tien technieken, dan worden de overige vakjes met zoeken ingevuld en duidelijk als zodanig aangegeven.',
@@ -326,11 +326,11 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku Printen – Gratis Puzzels om Af te Drukken | Sudoku Haven',
+    title: 'Sudoku Printen – Gratis Afdrukbare Puzzels | Sudoku Haven',
     description:
       'Print gratis sudoku-puzzels op elk niveau. Kies een niveau en het aantal puzzels per pagina, met de oplossingen op een aparte pagina.',
     h1: 'Sudoku Printen',
-    lead: 'Kies een niveau, bepaal hoeveel puzzels je wilt en print een nette pagina.',
+    lead: 'Sudoku printen in vier niveaus: kies een niveau, bepaal hoeveel puzzels je wilt en print een nette pagina.',
     intro: [
       'Elk blad is opgemaakt voor gewoon A4- en US Letter-papier, met grote rasters en veel contrast. Zet de optie voor oplossingen aan om na de puzzels een antwoordpagina te printen.',
     ],

@@ -140,9 +140,9 @@ export const features = {
     index: {
       title: 'Nauka sudoku – lekcje krok po kroku | Sudoku Haven',
       description:
-        'Naucz się sudoku technika po technice. Dziesięć krótkich, interaktywnych lekcji z prawdziwymi planszami i ćwiczeniami, od pojedynczego kandydata po Swordfisha.',
+        'Nauka sudoku technika po technice: dziesięć krótkich, interaktywnych lekcji z prawdziwymi planszami i ćwiczeniami, od pojedynczego kandydata po Swordfisha.',
       h1: 'Nauka sudoku, jedna technika po drugiej',
-      lead: 'Dziesięć krótkich lekcji, każda z prawdziwą planszą do zbadania i pięcioma pozycjami do ćwiczeń.',
+      lead: 'Nauka sudoku technika po technice: dziesięć krótkich lekcji, każda z prawdziwą planszą do zbadania i pięcioma pozycjami do ćwiczeń.',
       intro: [
         'Każda lekcja ma ten sam rytm. Najpierw oglądasz technikę w działaniu na prawdziwej pozycji, podpowiedź po podpowiedzi. Potem sam znajdujesz ją w pięciu nowych pozycjach, z natychmiastową informacją zwrotną i prostym wyjaśnieniem, dlaczego to działa.',
         'Kolejność ma znaczenie: każda technika opiera się na poprzedniej. Idź od góry, a nigdy nie będziesz musiał zgadywać.',
@@ -166,7 +166,7 @@ export const features = {
       strategyGuide: 'Przeczytaj pełny poradnik',
     },
     practice: {
-      title: 'Ćwiczenia: {technique} – trening sudoku | Sudoku Haven',
+      title: 'Ćwiczenia sudoku: {technique} | Sudoku Haven',
       description:
         'Nieograniczone ćwiczenia techniki „{technique}” na prawdziwych sudoku. Znajdź ruch, dostań natychmiastową informację zwrotną i nigdy nie zgaduj.',
       h1: 'Ćwiczenia: {technique}',
@@ -233,7 +233,7 @@ export const features = {
     dailyCounts: 'Podpowiedzi: {hints} · Błędy: {mistakes} · Seria: {streak}',
   },
   play: {
-    title: 'Dowolne sudoku – import, wklejanie lub zdjęcie | Sudoku Haven',
+    title: 'Dowolne sudoku – import, wklejanie, zdjęcie | Sudoku Haven',
     description:
       'Zagraj w dowolne sudoku: wpisz lub wklej 81 cyfr, zaimportuj je ze zdjęcia albo otwórz link. Z podpowiedziami uczącymi i przeglądem rozwiązania.',
     h1: 'Zagraj w dowolne sudoku',
@@ -312,7 +312,7 @@ export const features = {
     description:
       'Wydrukuj darmowe sudoku, poziom: {difficulty}. W zestawie {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}}, rozwiązania na osobnej stronie i opcja dużego druku.',
     h1: 'Sudoku do druku: {difficulty}',
-    lead: 'Gotowe do druku: {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}}, poziom: {difficulty}. Rozwiązania są na osobnej stronie.',
+    lead: 'Sudoku do druku, poziom: {difficulty}. Gotowe do wydrukowania: {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}}. Rozwiązania są na osobnej stronie.',
     packLabel:
       'Zestaw tygodnia: {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}}, opublikowany na tydzień od {date}.',
     refresh: 'Nowy zestaw pojawia się co tydzień. Chcesz inne łamigłówki od razu? Użyj kreatora własnej kartki.',
@@ -347,7 +347,7 @@ export const features = {
     h1: 'Sudoku dnia',
   },
   widget: {
-    title: 'Widget sudoku – osadź sudoku dnia na swojej stronie | Sudoku Haven',
+    title: 'Widget sudoku – osadź sudoku dnia na stronie | Sudoku Haven',
     description:
       'Dodaj grywalne sudoku do swojej strony jedną linijką HTML. Wybierz rozmiar, motyw, poziom i język, a potem skopiuj kod do osadzenia.',
     h1: 'Osadź sudoku na swojej stronie',
@@ -375,7 +375,7 @@ export const features = {
     description:
       'Darmowe sudoku dla dzieci: małe plansze 4×4 i 6×6, przyjazne komunikaty i brak zegara. Łagodny pierwszy krok w świat łamigłówek logicznych.',
     h1: 'Sudoku dla dzieci',
-    lead: 'Małe plansze, duże przyciski i brak zegara. Wypełnij wszystkie kratki tak, by żadna liczba się nie powtórzyła.',
+    lead: 'Sudoku dla dzieci na małych planszach, z dużymi przyciskami i bez zegara. Wypełnij wszystkie kratki tak, by żadna liczba się nie powtórzyła.',
     rulesHeading: 'Jak grać',
     rules: [
       'W każdym wierszu, każdej kolumnie i każdym bloku każda liczba musi wystąpić raz.',

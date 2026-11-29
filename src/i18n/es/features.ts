@@ -143,7 +143,7 @@ export const features: Messages['features'] = {
       description:
         'Aprende sudoku técnica a técnica. Diez lecciones interactivas y cortas con tableros reales y posiciones de práctica, del candidato único al pez espada.',
       h1: 'Aprende sudoku, una técnica cada vez',
-      lead: 'Diez lecciones cortas, cada una con un tablero real para explorar y cinco posiciones para practicar.',
+      lead: 'Aprende sudoku una técnica cada vez con diez lecciones cortas, cada una con un tablero real para explorar y cinco posiciones para practicar.',
       intro: [
         'Todas las lecciones siguen el mismo ritmo. Primero ves cómo funciona la técnica en una posición real, etapa a etapa de la pista. Después la encuentras tú mismo en cinco posiciones nuevas, con respuesta inmediata y una explicación clara de por qué funciona.',
         'El orden importa: cada técnica se apoya en la anterior. Avanza desde el principio y nunca tendrás que adivinar.',
@@ -156,7 +156,7 @@ export const features: Messages['features'] = {
     lesson: {
       title: 'Lección {n}: {technique} – Sudoku | Sudoku Haven',
       description:
-        'Lección {n} de {total}: {technique}. Ejemplo interactivo y cinco posiciones de práctica. {summary}',
+        'Lección {n} de {total}: {technique}. Ejemplo interactivo y cinco posiciones. {summary}',
       h1: 'Lección {n}: {technique}',
       howToHeading: 'Cómo encontrarla',
       howToName: 'Cómo encontrar la técnica {technique} en el sudoku',
@@ -169,7 +169,7 @@ export const features: Messages['features'] = {
     practice: {
       title: 'Practicar {technique} – Ejercicios | Sudoku Haven',
       description:
-        'Ejercicios sin límite de la técnica {technique} creados a partir de sudokus reales. Encuentra la jugada, recibe respuesta al instante y sin adivinar.',
+        'Ejercicios sin límite de la técnica {technique} con sudokus reales. Encuentra la jugada, recibe respuesta al instante y sin adivinar.',
       h1: 'Practicar: {technique}',
       lead: 'Posiciones sin fin donde esta técnica es el siguiente paso. Encuéntrala, aplícala y sigue.',
       lessonLink: 'Hacer la lección',
@@ -234,7 +234,7 @@ export const features: Messages['features'] = {
     dailyCounts: 'Pistas: {hints} · Errores: {mistakes} · Racha: {streak}',
   },
   play: {
-    title: 'Jugar a cualquier sudoku – Pega, importa o foto | Sudoku Haven',
+    title: 'Jugar a cualquier sudoku – Pega o usa foto | Sudoku Haven',
     description:
       'Juega a cualquier sudoku: escribe o pega 81 dígitos, importa una foto de un sudoku impreso o abre un enlace compartido. Con pistas didácticas y revisión.',
     h1: 'Juega a cualquier sudoku',
@@ -312,7 +312,7 @@ export const features: Messages['features'] = {
     description:
       'Imprime {count} sudokus de nivel {difficulty} gratis en hojas limpias, con las soluciones en una página aparte. Elige letra grande y sudokus por página.',
     h1: 'Sudoku {difficulty} para imprimir',
-    lead: '{count} sudokus de nivel {difficulty} listos para imprimir, con las soluciones en su propia página.',
+    lead: 'Sudoku para imprimir de nivel {difficulty}: {count} sudokus listos para imprimir, con las soluciones en su propia página.',
     packLabel: 'Pack de esta semana: {count} sudokus, publicados para la semana del {date}.',
     refresh: 'Cada semana aparece un pack nuevo. ¿Quieres otros sudokus ahora mismo? Usa el creador de hojas personalizadas.',
     customSheet: 'Crear una hoja personalizada',
@@ -370,11 +370,11 @@ export const features: Messages['features'] = {
     iframeTitle: 'Sudoku',
   },
   kids: {
-    title: 'Sudoku para niños – Sudokus fáciles de 4×4 y 6×6 | Sudoku Haven',
+    title: 'Sudoku para niños – Tableros de 4×4 y 6×6 | Sudoku Haven',
     description:
       'Sudoku gratis para niños: tableros pequeños de 4×4 y 6×6, respuestas amables y sin cronómetro. Un primer paso tranquilo hacia los puzles de lógica.',
     h1: 'Sudoku para niños',
-    lead: 'Tableros pequeños, botones grandes y sin cronómetro. Rellena todos los cuadros sin repetir ningún número.',
+    lead: 'Sudoku para niños en tableros pequeños, con botones grandes y sin cronómetro. Rellena todos los cuadros sin repetir ningún número.',
     rulesHeading: 'Cómo se juega',
     rules: [
       'Cada fila, cada columna y cada caja debe tener cada número una vez.',

@@ -24,3 +24,31 @@ Please look at these first, most important first. Everything was written by an A
    please check this still matches the final language list when the site goes live. Daily weekday difficulty text keeps 週一／週二 and 週六.
 10. **Date format** and weekday names come from Intl in code, not written here. The privacy page date is written as 2026 年 11 月 29 日.
 11. **Terms**: 提示 (hint) vs 提示數字 (given digits) share a word; 筆記 (notes) and "鉛筆標記" (pencil marks) are explained once in the how-to FAQ.
+
+## Added with the live switch
+
+The language went live without a native review of the long-form guides (`guides.ts`, `guides-techniques.ts`), written by an AI model.
+Please check these first, most important first:
+
+1. **Technique names inside long sentences.** 唯一候選數, 隱性唯一數, 裸數對, 指向數對, 區塊行列摒除, 隱數對, 裸三鏈數, X翼, XY翼, 劍魚
+   are used unchanged from `techniques.ts`. Do Taiwanese players actually say 裸數對 / 隱數對 / 裸三鏈數 / 區塊行列摒除, or do they prefer
+   裸對／隱對／三數組／區塊摒除, or the English names? If any name changes, search every guide file, since the names are repeated in prose.
+2. **Terms I had to choose myself** (no established term was in the glossary): 範圍 for "unit" (橫列、直行或宮), 相關格 for "peers",
+   雙候選數格 (bivalue cell), 鎖定候選數 (locked candidates), 魚形／水母 (fish / jellyfish), 覆蓋線 (cover line; 基準線 already existed),
+   裸四鏈數 (naked quad, mentioned once), 回溯法 (backtracking), 真人式解題器 (human-style solver), 區域 (house), 分支法 (bifurcation).
+3. **「唯一數」as the collective word for "singles".** The guides say 唯一數 for naked and hidden singles together; older copy in `pages.ts`
+   still says 單一數 in a few places (簡單／中等 level text). Please pick one word and make them match.
+4. **Wing and fish explanations.** The XY翼 (樞紐格／鉗格, "看得到") and X翼／劍魚 (基準線／覆蓋線, 矩形對角線) text is the most technical.
+   Check that 看得到 reads as "shares a row, column or box with" and that the base/cover line wording is clear to a reader who has never seen it.
+5. **Keyword choices** (see `KEYWORDS.md`): home 免費線上數獨／數獨線上玩, rules 數獨規則, strategy hub 數獨技巧, solver 數獨解題器, printing 數獨列印,
+   kids 兒童數獨, learn 學數獨, glossary 數獨詞彙表, levels 數獨難度. Are these what people in Taiwan type? Is 解法 or 技巧 more common for the hub?
+6. **Misspelling FAQ** (`guides.home.faqExtra`): it names the simplified 「数独」 and the typo 「數讀」 once, on purpose, for search. Check that this
+   is natural, and whether another common typo or variant should replace 「數讀」.
+7. **Register of the long guides.** Friendly 你, plain explanations, 「」 for quoted labels. Some sentences about the logic ("推理鏈", "每一個分支都成立什麼")
+   may read stiff; the FAQ answers repeat definitions on purpose so each works on its own as an answer.
+8. **Measure words and frames.** `labels.lessonLink` is 「開始{technique}課程」, `practiceLink` 「練習{technique}」, `compareHeading` 「{technique}和{other}有什麼不同」,
+   `eliminated` 「{cell}（排除 {digits}）」. Technique names and cells are inserted raw; check they read well for all ten names and for lists.
+9. **Cell references** use `R4C7` as in the game (`features.hint.cellShort`); the glossary explains it as 第 4 橫列、第 7 直行.
+10. **Titles and descriptions.** All guide titles are at most 42 characters and descriptions 40-125. The old `techniques.ts` page titles are kept but are
+    no longer shown on live pages (the guide titles replace them). The printable pack title is now 「{difficulty}數獨列印｜{count} 題」.
+11. **Contact link text** 「提交議題」 stands for "open an issue" on the project page; check it is understood (GitHub users may say "開 issue").
