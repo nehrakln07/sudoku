@@ -1,0 +1,31 @@
+---
+import type { Locale } from '../config';
+import { BUILT, info } from '../i18n/registry';
+import { localePath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  label: string;
+}
+const { locale, path, label } = Astro.props;
+const here = info(locale);
+---
+
+<details class="lang">
+  <summary aria-label={`${label}: ${here.nativeName}`}>
+    <span aria-hidden="true">{here.nativeName}</span>
+  </summary>
+  <ul>
+    {
+      // Every built language, in one plain list, each linking to the same page.
+      BUILT.map((l) => (
+        <li>
+          <a href={localePath(l.code, path)} hreflang={l.code} lang={l.code} dir={l.dir} aria-current={l.code === locale ? 'true' : undefined}>
+            {l.nativeName}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

@@ -1,0 +1,35 @@
+---
+import { SITE_NAME, SITE_URL } from '../config';
+import { techniqueSummaries } from '../components/techniqueProps';
+import EmbedGame from '../game/EmbedGame';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { absoluteUrl, localePath } from '../i18n/utils';
+import { siteLinks } from '../components/links';
+import EmbedLayout from '../layouts/EmbedLayout.astro';
+import { buildDate, readDailyPuzzle } from '../lib/puzzles-build';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.features.embed;
+const date = buildDate();
+const { puzzle } = readDailyPuzzle(date);
+---
+
+<EmbedLayout locale={locale} title={format(copy.title, { site: SITE_NAME })} description={copy.description}>
+  <h1 class="visually-hidden">{copy.h1}</h1>
+  <EmbedGame
+    client:load
+    lang={locale}
+    siteName={SITE_NAME}
+    siteHref={`${SITE_URL}${localePath(locale, '/')}`}
+    dailyUrl={absoluteUrl(locale, '/daily/')}
+    puzzle={puzzle}
+    date={date}
+    labels={messages.game}
+    features={messages.features}
+    techniqueSummaries={techniqueSummaries(messages)}
+    links={siteLinks(locale)}
+  />
+</EmbedLayout>

@@ -1,0 +1,154 @@
+.print-grids {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+}
+.print-grids figure {
+  margin: 0;
+}
+.print-grids figcaption {
+  margin-top: 0.3rem;
+  font-weight: 600;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .ad-slot,
+  .no-print,
+  .page-head,
+  .prose,
+  .breadcrumb {
+    display: none !important;
+  }
+  .container,
+  .page {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .print-sheet h2 {
+    margin: 0 0 4mm;
+    font-size: 14pt;
+    color: #000;
+  }
+  .print-grids {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10mm 8mm;
+  }
+  .print-grids figure {
+    margin: 0;
+    break-inside: avoid;
+  }
+  .print-grids figcaption {
+    margin-top: 2mm;
+    font-size: 10pt;
+    color: #000;
+  }
+  .print-sheet .dgm {
+    width: 100%;
+    border-color: #000;
+    background: #fff;
+  }
+  .print-sheet .dgm__c {
+    border-color: #777;
+  }
+  .print-sheet .dgm__c--er {
+    border-inline-end-color: #000;
+  }
+  .print-sheet .dgm__c--eb {
+    border-bottom-color: #000;
+  }
+  .print-sheet .dgm__v {
+    color: #000;
+    font-size: 15pt;
+  }
+  .print-break {
+    break-before: page;
+  }
+}
+
+/* Printable packs: puzzles per page, large print and the solutions page are driven by data attributes. */
+.pack__title {
+  margin-top: 0;
+}
+.pack[data-solutions='off'] .pack__solutions {
+  display: none;
+}
+.pack[data-large] .dgm {
+  border-width: 3px;
+}
+.pack[data-large] .dgm__c--er {
+  border-inline-end-width: 3px;
+}
+.pack[data-large] .dgm__c--eb {
+  border-bottom-width: 3px;
+}
+.pack[data-large] .dgm__v {
+  font-size: clamp(1.1rem, 8cqw, 2.6rem);
+  font-weight: 800;
+}
+
+@media print {
+  .pack .dgm {
+    margin-inline: auto;
+  }
+  .pack .dgm__v {
+    font-size: 7cqw;
+  }
+  .pack[data-large] .dgm__v {
+    font-size: 8.6cqw;
+    font-weight: 800;
+  }
+  .pack__grids {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pack[data-per='1'] .pack__grids,
+  .pack[data-per='2'] .pack__grids {
+    grid-template-columns: 1fr;
+  }
+  .pack[data-per='1'] .pack__grids--solutions,
+  .pack[data-per='2'] .pack__grids--solutions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pack[data-per='1'] .pack__grids:not(.pack__grids--solutions) .dgm {
+    width: 165mm;
+  }
+  .pack[data-per='2'] .pack__grids:not(.pack__grids--solutions) .dgm {
+    width: 112mm;
+  }
+  .pack[data-per='4'] .pack__grids:not(.pack__grids--solutions) .dgm {
+    width: 82mm;
+  }
+  .pack[data-per='6'] .pack__grids:not(.pack__grids--solutions) .dgm {
+    width: 68mm;
+  }
+  .pack__grids--solutions .dgm {
+    width: 72mm;
+  }
+  .pack[data-per='1'] .pack__grids:not(.pack__grids--solutions) figure {
+    break-after: page;
+  }
+  .pack[data-per='2'] .pack__grids:not(.pack__grids--solutions) figure:nth-child(2n) {
+    break-after: page;
+  }
+  .pack[data-per='4'] .pack__grids:not(.pack__grids--solutions) figure:nth-child(4n) {
+    break-after: page;
+  }
+  .pack[data-per='6'] .pack__grids:not(.pack__grids--solutions) figure:nth-child(6n) {
+    break-after: page;
+  }
+  .pack__title {
+    display: none;
+  }
+}

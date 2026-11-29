@@ -1,0 +1,38 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import { TECHNIQUE_LEVEL, TECHNIQUE_ORDER, DIFFICULTIES } from '../engine/types';
+import { getMessages } from '../i18n';
+import { localePath } from '../i18n/utils';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.pages.strategyIndex;
+---
+
+<ContentPage locale={locale} path="/strategy/" title={copy.title} description={copy.description}>
+  <header class="page-head">
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  {
+    DIFFICULTIES.map((level) => {
+      const ids = TECHNIQUE_ORDER.filter((id) => TECHNIQUE_LEVEL[id] === level);
+      return (
+        <section>
+          <h2>{copy.levelHeadings[level]}</h2>
+          <ul class="card-grid">
+            {ids.map((id) => (
+              <li>
+                <a class="card" href={localePath(locale, `/strategy/${id}/`)}>
+                  <strong>{messages.techniques[id].name}</strong>
+                  <span class="muted">{messages.techniques[id].summary}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      );
+    })
+  }
+</ContentPage>

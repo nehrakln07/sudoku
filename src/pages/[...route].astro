@@ -1,0 +1,46 @@
+---
+import { LOCALES } from '../config';
+import { localePath } from '../i18n/utils';
+import { routeEntries } from '../routes';
+import About from '../views/About.astro';
+import Daily from '../views/Daily.astro';
+import DailyArchive from '../views/DailyArchive.astro';
+import Embed from '../views/Embed.astro';
+import Home from '../views/Home.astro';
+import HowToPlay from '../views/HowToPlay.astro';
+import Kids from '../views/Kids.astro';
+import LearnIndex from '../views/LearnIndex.astro';
+import Lesson from '../views/Lesson.astro';
+import Level from '../views/Level.astro';
+import Play from '../views/Play.astro';
+import Practice from '../views/Practice.astro';
+import PracticeIndex from '../views/PracticeIndex.astro';
+import PrintableIndex from '../views/PrintableIndex.astro';
+import PrintPack from '../views/PrintPack.astro';
+import Privacy from '../views/Privacy.astro';
+import Solver from '../views/Solver.astro';
+import StrategyIndex from '../views/StrategyIndex.astro';
+import Technique from '../views/Technique.astro';
+import Widget from '../views/Widget.astro';
+
+const VIEWS = {
+  About, Daily, DailyArchive, Embed, Home, HowToPlay, Kids, LearnIndex, Lesson, Level, Play, Practice,
+  PracticeIndex, PrintableIndex, PrintPack, Privacy, Solver, StrategyIndex, Technique, Widget,
+};
+
+/** One page per route entry and built language. Addresses come from each language's slugs. */
+export function getStaticPaths() {
+  const entries = routeEntries();
+  return LOCALES.flatMap((locale) =>
+    entries.map((entry) => ({
+      params: { route: localePath(locale, entry.path).replace(/^\/|\/$/g, '') || undefined },
+      props: { locale, view: entry.view, path: entry.path, ...entry.props },
+    })),
+  );
+}
+
+const { view, ...props } = Astro.props;
+const View = VIEWS[view as keyof typeof VIEWS];
+---
+
+<View {...props} />

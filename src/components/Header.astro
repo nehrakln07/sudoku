@@ -1,0 +1,59 @@
+---
+import { SITE_NAME, type Locale } from '../config';
+import { getMessages, type Messages } from '../i18n';
+import { localePath } from '../i18n/utils';
+import LangSwitcher from './LangSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  ui: Messages['ui'];
+}
+const { locale, path, ui } = Astro.props;
+const extra = getMessages(locale).features.nav;
+
+// The secondary links are hidden on small screens (they live in the footer there)
+// so the board starts higher on phones.
+const links = [
+  { href: '/easy/', label: ui.nav.easy, secondary: false },
+  { href: '/medium/', label: ui.nav.medium, secondary: false },
+  { href: '/hard/', label: ui.nav.hard, secondary: false },
+  { href: '/expert/', label: ui.nav.expert, secondary: false },
+  { href: '/daily/', label: ui.nav.daily, secondary: false },
+  { href: '/learn/', label: extra.learn, secondary: true },
+  { href: '/how-to-play/', label: ui.nav.howToPlay, secondary: true },
+  { href: '/strategy/', label: ui.nav.strategy, secondary: true },
+  { href: '/solver/', label: ui.nav.solver, secondary: true },
+  { href: '/printable/', label: ui.nav.printable, secondary: true },
+];
+const current = (href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(href.replace(/\/$/, '') + '/');
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="site-header__row">
+      <a class="brand" href={localePath(locale, '/')}>{SITE_NAME}</a>
+      <div class="header-tools">
+        <LangSwitcher locale={locale} path={path} label={ui.languageLabel} />
+        <ThemeToggle label={ui.themeToggle} />
+      </div>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label={ui.nav.label}>
+    <div class="container">
+      <ul>
+        {
+          links.map((l) => (
+            <li class={l.secondary ? 'nav-secondary' : undefined}>
+              <a href={localePath(locale, l.href)} aria-current={current(l.href) ? 'page' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>

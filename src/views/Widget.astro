@@ -1,0 +1,28 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import { SITE_URL } from '../config';
+import { LIVE } from '../i18n/registry';
+import WidgetBuilder from '../game/WidgetBuilder';
+import { getMessages } from '../i18n';
+import { localePath } from '../i18n/utils';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.features.widget;
+// Only public languages are offered in the generator.
+const languages = LIVE.map((l) => ({ code: l.code, name: l.nativeName, path: localePath(l.code, '/embed/') }));
+const defaultLang = LIVE.some((l) => l.code === locale) ? locale : 'en';
+---
+
+<ContentPage locale={locale} path="/widget/" title={copy.title} description={copy.description}>
+  <header class="page-head">
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  <div class="prose">
+    {copy.intro.map((p) => <p>{p}</p>)}
+  </div>
+  <WidgetBuilder client:load labels={copy} difficulties={messages.game.difficulties} siteUrl={SITE_URL} languages={languages} defaultLang={defaultLang} />
+  <noscript><p>{messages.ui.noscript}</p></noscript>
+</ContentPage>

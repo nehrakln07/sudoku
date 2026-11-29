@@ -1,0 +1,41 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import PrintableTool from '../game/PrintableTool';
+import { SITE_NAME } from '../config';
+import { getMessages } from '../i18n';
+import { localePath } from '../i18n/utils';
+import { DIFFICULTIES } from '../engine/types';
+import { format } from '../i18n/format';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.pages.printable;
+---
+
+<ContentPage locale={locale} path="/printable/" title={copy.title} description={copy.description}>
+  <header class="page-head">
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  <div class="prose">
+    {copy.intro.map((p) => <p>{p}</p>)}
+  </div>
+  <PrintableTool client:load labels={copy.labels} difficulties={messages.game.difficulties} siteName={SITE_NAME} />
+  <section class="no-print" aria-labelledby="packs-heading">
+    <h2 id="packs-heading">{messages.features.nav.printPacks}</h2>
+    <ul class="card-grid">
+      {
+        DIFFICULTIES.map((d) => (
+          <li>
+            <a class="card" href={localePath(locale, `/printable/${d}/`)}>
+              <strong>{format(messages.features.printPack.h1, { difficulty: messages.game.difficulties[d] })}</strong>
+              <span class="muted">{messages.features.printPack.levelNotes[d]}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <noscript><p>{messages.ui.noscript}</p></noscript>
+</ContentPage>

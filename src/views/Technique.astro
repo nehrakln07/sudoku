@@ -1,0 +1,63 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import GridDiagram from '../components/GridDiagram.astro';
+import { TECHNIQUE_DIAGRAMS } from '../data/diagrams';
+import { TECHNIQUE_LEVEL, TECHNIQUE_ORDER, type TechniqueId } from '../engine/types';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { localePath } from '../i18n/utils';
+import type { Locale } from '../config';
+
+
+const { locale, id } = Astro.props as { locale: Locale; id: TechniqueId };
+const messages = getMessages(locale);
+const ui = messages.ui;
+const t = messages.techniques[id];
+const level = TECHNIQUE_LEVEL[id];
+const index = TECHNIQUE_ORDER.indexOf(id);
+const related = [TECHNIQUE_ORDER[index - 1], TECHNIQUE_ORDER[index + 1]].filter(Boolean) as TechniqueId[];
+---
+
+<ContentPage locale={locale} path={`/strategy/${id}/`} title={t.title} description={t.description}>
+  <article class="prose">
+    <nav class="breadcrumb" aria-label={ui.breadcrumbs.label}>
+      <a href={localePath(locale, '/')}>{ui.breadcrumbs.home}</a> <span aria-hidden="true">›</span>
+      <a href={localePath(locale, '/strategy/')}>{ui.breadcrumbs.strategy}</a>
+    </nav>
+    <header class="page-head">
+      <h1>{t.name}</h1>
+      <p class="lead"><span class="badge">{ui.techniqueLevel[level]}</span> {t.summary}</p>
+    </header>
+
+    {t.intro.map((p) => <p>{p}</p>)}
+
+    <h2>{ui.exampleHeading}</h2>
+    <GridDiagram cells={TECHNIQUE_DIAGRAMS[id]} label={t.example.label} caption={t.example.caption} />
+
+    <h2>{ui.stepsHeading}</h2>
+    <ol>{t.steps.map((s) => <li>{s}</li>)}</ol>
+
+    <h2>{ui.tipsHeading}</h2>
+    <ul>{t.tips.map((s) => <li>{s}</li>)}</ul>
+
+    <h2>{ui.related}</h2>
+    <ul class="card-grid">
+      {
+        related.map((rid) => (
+          <li>
+            <a class="card" href={localePath(locale, `/strategy/${rid}/`)}>
+              <strong>{messages.techniques[rid].name}</strong>
+              <span class="muted">{messages.techniques[rid].summary}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      <a class="btn btn--primary" href={localePath(locale, `/${level}/`)}>
+        {format(ui.playLevel, { level: messages.game.difficulties[level] })}
+      </a>
+      <a class="btn" href={localePath(locale, '/strategy/')}>{ui.allTechniques}</a>
+    </p>
+  </article>
+</ContentPage>

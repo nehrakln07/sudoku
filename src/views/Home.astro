@@ -1,0 +1,24 @@
+---
+import GamePage from '../components/GamePage.astro';
+import { getMessages } from '../i18n';
+import { readPuzzle } from '../lib/puzzles-build';
+
+
+const { locale } = Astro.props;
+const copy = getMessages(locale).pages.home;
+---
+
+<GamePage
+  locale={locale}
+  path="/"
+  title={copy.title}
+  description={copy.description}
+  h1={copy.h1}
+  lead={copy.lead}
+  sections={copy.sections}
+  faq={copy.faq}
+  mode="practice"
+  puzzle={readPuzzle('medium', 0)}
+  level="medium"
+  home
+/>

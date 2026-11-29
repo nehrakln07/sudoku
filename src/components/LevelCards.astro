@@ -1,0 +1,40 @@
+---
+import { type Locale } from '../config';
+import type { Messages } from '../i18n';
+import { format } from '../i18n/format';
+import { localePath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  ui: Messages['ui'];
+  levels: Messages['game']['difficulties'];
+  summaries: Record<'easy' | 'medium' | 'hard' | 'expert' | 'daily', string>;
+  exclude?: string;
+}
+const { locale, ui, levels, summaries, exclude } = Astro.props;
+const items = [
+  { key: 'easy', href: '/easy/', label: levels.easy },
+  { key: 'medium', href: '/medium/', label: levels.medium },
+  { key: 'hard', href: '/hard/', label: levels.hard },
+  { key: 'expert', href: '/expert/', label: levels.expert },
+  { key: 'daily', href: '/daily/', label: ui.nav.daily },
+] as const;
+---
+
+<section aria-labelledby="levels-heading">
+  <h2 id="levels-heading">{ui.chooseLevel}</h2>
+  <ul class="card-grid">
+    {
+      items
+        .filter((i) => i.key !== exclude)
+        .map((i) => (
+          <li>
+            <a class="card" href={localePath(locale, i.href)}>
+              <strong>{format(ui.playLevel, { level: i.label })}</strong>
+              <span class="muted">{summaries[i.key]}</span>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+</section>

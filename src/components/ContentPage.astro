@@ -1,0 +1,18 @@
+---
+import type { Locale } from '../config';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  jsonLd?: object[];
+}
+const { locale, path, title, description, jsonLd } = Astro.props;
+---
+
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd}>
+  <slot name="head" slot="head" />
+  <slot />
+</Base>

@@ -1,0 +1,39 @@
+{
+  "name": "sudoku-haven",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "tsx scripts/verify-puzzles.ts && tsx scripts/check-content.ts",
+    "build": "astro build && node scripts/build-sw.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "puzzles": "tsx scripts/generate-puzzles.ts",
+    "puzzles:validate": "tsx scripts/generate-puzzles.ts --validate",
+    "assets": "node scripts/make-assets.mjs",
+    "check:content": "tsx scripts/check-content.ts",
+    "check:seo": "tsx scripts/check-seo.ts",
+    "verify:puzzles": "tsx scripts/verify-puzzles.ts",
+    "drills": "tsx scripts/drills.ts",
+    "kids": "tsx scripts/generate-kids.ts"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^6.1.6",
+    "astro": "^7.4.13",
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "playwright-core": "^1.65.1",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

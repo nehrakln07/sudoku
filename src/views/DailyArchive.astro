@@ -1,0 +1,86 @@
+---
+import { ARCHIVE_DAYS } from '../config';
+import GamePage from '../components/GamePage.astro';
+import { addDays, parseUtcDate } from '../engine/daily';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatDate } from '../i18n/intl';
+import { localePath } from '../i18n/utils';
+import { buildDate, countClues, readDailyPuzzle } from '../lib/puzzles-build';
+import { parseGrid } from '../engine/grid';
+import { solveHuman } from '../engine/human';
+import { describeStep } from '../game/stepText';
+
+
+const { locale, date, today } = Astro.props as { locale: import('../config').Locale; date: string; today: string };
+const messages = getMessages(locale);
+const copy = messages.pages.archive;
+const ui = messages.ui;
+const { puzzle } = readDailyPuzzle(date);
+const difficulty = messages.game.difficulties[puzzle.difficulty];
+const longDate = formatDate(parseUtcDate(date)!, locale, { dateStyle: 'long' });
+const weekday = formatDate(parseUtcDate(date)!, locale, { weekday: 'long' });
+const vars = {
+  date: longDate,
+  weekday,
+  difficulty,
+  clues: countClues(puzzle),
+  days: ARCHIVE_DAYS,
+  technique: copy.levelTechniques[puzzle.difficulty],
+  tip: copy.levelTips[puzzle.difficulty],
+};
+const sub = (text: string) => format(text, vars);
+
+const oldest = addDays(today, -ARCHIVE_DAYS);
+const previous = addDays(date, -1);
+const next = addDays(date, 1);
+const hasPrevious = previous > oldest;
+const nextHref = next >= today ? localePath(locale, '/daily/') : localePath(locale, `/daily/${next}/`);
+const nearby = [-3, -2, -1, 1, 2, 3]
+  .map((n) => addDays(date, n))
+  .filter((d) => d > oldest && d < today);
+const walk = messages.features.walkthrough;
+const steps = solveHuman(parseGrid(puzzle.givens)).steps.map((step) =>
+  describeStep(step, messages.pages.solver.labels, messages.game.techniques),
+);
+const short = { format: (d: Date) => formatDate(d, locale, { dateStyle: 'medium' }) };
+---
+
+<GamePage
+  locale={locale}
+  path={`/daily/${date}/`}
+  title={sub(copy.title)}
+  description={sub(copy.description)}
+  h1={sub(copy.h1)}
+  lead={sub(copy.lead)}
+  sections={copy.sections.map((s) => ({ heading: sub(s.heading), paragraphs: s.paragraphs.map(sub) }))}
+  faq={copy.faq.map((f) => ({ question: sub(f.question), answer: sub(f.answer) }))}
+  mode="daily"
+  puzzle={puzzle}
+  daily={{ date, live: false }}
+  level="daily"
+>
+  <nav slot="before-game" class="daily-nav" aria-label={ui.daily.navLabel}>
+    {hasPrevious ? <a class="btn" href={localePath(locale, `/daily/${previous}/`)} rel="prev">{copy.previous}</a> : <span></span>}
+    <a class="btn" href={nextHref} rel="next">{next >= today ? copy.backToToday : copy.next}</a>
+  </nav>
+  <section slot="walkthrough" aria-labelledby="walkthrough-heading">
+    <h2 id="walkthrough-heading">{walk.heading}</h2>
+    <p>{walk.intro}</p>
+    <details class="walkthrough">
+      <summary>{format(walk.summary, { count: steps.length }, locale)}</summary>
+      <p class="muted">{walk.warning}</p>
+      <ol class="steps-list">
+        {steps.map((text) => <li>{text}</li>)}
+      </ol>
+    </details>
+  </section>
+  <section slot="after-text" aria-labelledby="nearby-heading">
+    <h2 id="nearby-heading">{copy.nearbyHeading}</h2>
+    <ul class="card-grid">
+      {nearby.map((d) => (
+        <li><a class="card" href={localePath(locale, `/daily/${d}/`)}>{short.format(parseUtcDate(d)!)}</a></li>
+      ))}
+    </ul>
+  </section>
+</GamePage>

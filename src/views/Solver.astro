@@ -1,0 +1,22 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import SolverTool from '../game/SolverTool';
+import { getMessages } from '../i18n';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.pages.solver;
+---
+
+<ContentPage locale={locale} path="/solver/" title={copy.title} description={copy.description}>
+  <header class="page-head">
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  <div class="prose">
+    {copy.intro.map((p) => <p>{p}</p>)}
+  </div>
+  <SolverTool client:load labels={copy.labels} techniques={messages.game.techniques} boardLabel={messages.game.boardLabel} lang={locale} />
+  <noscript><p>{messages.ui.noscript}</p></noscript>
+</ContentPage>

@@ -1,0 +1,79 @@
+---
+import { SITE_NAME, type Locale } from '../config';
+import Game from '../game/Game';
+import type { Puzzle } from '../engine/types';
+import { getMessages } from '../i18n';
+import { absoluteUrl, localePath } from '../i18n/utils';
+import { TECHNIQUE_ORDER } from '../engine/types';
+import Base from '../layouts/Base.astro';
+import { faqLd, videoGameLd, websiteLd } from '../lib/jsonld';
+import { siteLinks } from './links';
+import AdSlot from './AdSlot.astro';
+import Faq from './Faq.astro';
+import LevelCards from './LevelCards.astro';
+import Sections from './Sections.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  sections: Array<{ heading: string; paragraphs: string[] }>;
+  faq: Array<{ question: string; answer: string }>;
+  mode: 'practice' | 'daily';
+  puzzle: Puzzle;
+  daily?: { date: string; live: boolean };
+  home?: boolean;
+  /** Level key used to leave the current level out of the "choose a level" cards. */
+  level?: string;
+}
+
+const { locale, path, title, description, h1, lead, sections, faq, mode, puzzle, daily, home = false, level } = Astro.props;
+const messages = getMessages(locale);
+const ui = messages.ui;
+const techniqueSummaries = Object.fromEntries(TECHNIQUE_ORDER.map((id) => [id, messages.techniques[id].summary]));
+
+const jsonLd: object[] = [videoGameLd(locale, path, `${SITE_NAME} – ${h1}`, description), faqLd(faq)];
+if (home) jsonLd.unshift(websiteLd(locale, description));
+---
+
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside>
+  <header class="page-head">
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+  </header>
+
+  <slot name="before-game" />
+
+  <Game
+    client:load
+    mode={mode}
+    puzzle={puzzle}
+    daily={daily}
+    lang={locale}
+    siteName={SITE_NAME}
+    pageUrl={absoluteUrl(locale, path)}
+    playUrl={absoluteUrl(locale, '/play/')}
+    labels={messages.game}
+    features={messages.features}
+    techniqueSummaries={techniqueSummaries as Record<(typeof TECHNIQUE_ORDER)[number], string>}
+    links={siteLinks(locale)}
+  />
+  <noscript><p>{ui.noscript}</p></noscript>
+
+  <AdSlot position="below" />
+
+  <div class="prose">
+    <Sections sections={sections} />
+    <Faq heading={ui.faqHeading} items={faq} />
+  </div>
+
+  <slot name="walkthrough" />
+  <slot name="after-text" />
+
+  <LevelCards locale={locale} ui={ui} levels={messages.game.difficulties} summaries={ui.levelSummaries} exclude={level} />
+
+  <AdSlot slot="aside" position="sidebar" />
+</Base>

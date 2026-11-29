@@ -1,0 +1,184 @@
+.dgm {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  background: var(--board-bg);
+  border: 2px solid var(--line-thick);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dgm__c {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-inline-end: 1px solid var(--line-thin);
+  border-bottom: 1px solid var(--line-thin);
+}
+.dgm__c:nth-child(9n) {
+  border-inline-end: 0;
+}
+.dgm__c:nth-child(n + 73) {
+  border-bottom: 0;
+}
+.dgm__c--er {
+  border-inline-end: 2px solid var(--line-thick);
+}
+.dgm__c--eb {
+  border-bottom: 2px solid var(--line-thick);
+}
+.dgm__c--tone-a {
+  background: var(--cell-selected);
+}
+.dgm__c--tone-b {
+  background: var(--cell-peer);
+}
+.dgm__c--tone-x {
+  background: var(--wrong-bg);
+}
+.dgm__c--tone-t {
+  background: var(--hint-target-bg);
+}
+.dgm__v {
+  font-size: clamp(0.8rem, 6.4cqw, 1.5rem);
+  color: var(--digit-given);
+}
+.dgm__n {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+  padding: 1px;
+  color: var(--text);
+}
+.dgm__n i {
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: clamp(0.5rem, 3.1cqw, 0.8rem);
+  line-height: 1;
+}
+.dgm__strike {
+  color: var(--wrong-text);
+  text-decoration: line-through;
+  font-weight: 800;
+}
+
+/* Tools (solver, printable) */
+.tool-panel {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.field {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+.field select,
+.field textarea,
+.field input[type='text'] {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+}
+.field textarea {
+  font-family: var(--font-mono);
+  min-height: 5rem;
+  width: 100%;
+}
+.cell--input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  font-size: clamp(1.1rem, 6.4cqw, 2.1rem);
+  font-weight: 700;
+  caret-color: var(--focus);
+  color: var(--digit-entry);
+  cursor: text;
+  border-radius: 0;
+}
+.cell--found {
+  color: var(--digit-entry);
+  font-weight: 600;
+}
+.message {
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  margin: 0;
+}
+.message--error {
+  background: var(--wrong-bg);
+  color: var(--wrong-text);
+  font-weight: 600;
+}
+.steps-list {
+  padding-inline-start: 1.4rem;
+}
+.tool-board {
+  width: min(100%, 520px);
+}
+
+.cell--check {
+  box-shadow: inset 0 0 0 3px var(--wrong-text);
+  background: var(--wrong-bg);
+}
+.photo-preview {
+  width: min(100%, 324px);
+  height: auto;
+  margin-top: 0.5rem;
+  border: 1px solid var(--border-soft);
+}
+.photo-pick {
+  width: fit-content;
+  cursor: pointer;
+}
+.photo-pick:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tabs [aria-selected='true'] {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+.dialog__challenge {
+  padding: 0.6rem 0.8rem;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+/* Long option labels (other languages) must never push the page wider than the screen. */
+.field,
+.tool-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.field select,
+.field input,
+.field textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+.field select {
+  text-overflow: ellipsis;
+}

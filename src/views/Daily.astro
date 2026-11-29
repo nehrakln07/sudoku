@@ -1,0 +1,45 @@
+---
+import { ARCHIVE_DAYS } from '../config';
+import GamePage from '../components/GamePage.astro';
+import { addDays } from '../engine/daily';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatDate } from '../i18n/intl';
+import { localePath } from '../i18n/utils';
+import { buildDate, readDailyPuzzle } from '../lib/puzzles-build';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.pages.daily;
+const ui = messages.ui;
+const today = buildDate();
+const { puzzle } = readDailyPuzzle(today);
+const days = Array.from({ length: ARCHIVE_DAYS }, (_, i) => addDays(today, -(i + 1)));
+const label = (d: string) => formatDate(new Date(`${d}T00:00:00Z`), locale, { dateStyle: 'medium' });
+---
+
+<GamePage
+  locale={locale}
+  path="/daily/"
+  title={copy.title}
+  description={copy.description}
+  h1={copy.h1}
+  lead={copy.lead}
+  sections={copy.sections}
+  faq={copy.faq}
+  mode="daily"
+  puzzle={puzzle}
+  daily={{ date: today, live: true }}
+  level="daily"
+>
+  <section slot="after-text" aria-labelledby="archive-heading">
+    <h2 id="archive-heading">{ui.daily.archiveHeading}</h2>
+    <p>{format(ui.daily.archiveIntro, { days: ARCHIVE_DAYS }, locale)}</p>
+    <ul class="card-grid">
+      {days.map((d) => (
+        <li><a class="card" href={localePath(locale, `/daily/${d}/`)}>{label(d)}</a></li>
+      ))}
+    </ul>
+  </section>
+</GamePage>

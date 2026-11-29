@@ -1,0 +1,89 @@
+/* Design tokens. light-dark() follows the system setting; [data-theme] overrides it. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f6f5f1, #13161e);
+  --surface: light-dark(#ffffff, #1c202b);
+  --surface-2: light-dark(#eceef4, #272c3a);
+  --text: light-dark(#1a1f2e, #eceff6);
+  --muted: light-dark(#555d70, #a6aec1);
+  --border: light-dark(#747c91, #6b7488);
+  --border-soft: light-dark(#d5d9e4, #333949);
+  --link: light-dark(#1d4bb8, #9dbdff);
+  --focus: light-dark(#1d4bb8, #ffd166);
+
+  --btn-bg: light-dark(#1f4fc2, #3f69d8);
+  --btn-text: #ffffff;
+  --btn-quiet-text: light-dark(#1d4bb8, #9dbdff);
+
+  /* Board */
+  --board-bg: light-dark(#ffffff, #1c202b);
+  --line-thin: light-dark(#c3c8d4, #3b4254);
+  --line-thick: light-dark(#1a1f2e, #aab2c6);
+  --cell-peer: light-dark(#eaeffb, #252c40);
+  --cell-same: light-dark(#cfdcfb, #2e4172);
+  --cell-selected: light-dark(#b5cdff, #2b4281);
+  --digit-given: light-dark(#1a1f2e, #eceff6);
+  --digit-entry: light-dark(#1b4ab8, #a9c4ff);
+  --note: light-dark(#4d5568, #aeb6c9);
+  --wrong-bg: light-dark(#fde0e0, #55232a);
+  --wrong-text: light-dark(#a8001d, #ffb3bd);
+  --hint-bg: light-dark(#fff0b8, #54471a);
+  --hint-target-bg: light-dark(#ffd75e, #5c4b12);
+
+  /* Kids' mode: soft colours that help tell numbers apart; the digit is always shown too. */
+  --kid-1: light-dark(#ffd9d9, #5c2e33);
+  --kid-2: light-dark(#ffe8c2, #5a4320);
+  --kid-3: light-dark(#fff6b8, #55521f);
+  --kid-4: light-dark(#d5f2d0, #285234);
+  --kid-5: light-dark(#cfe6ff, #2a4a78);
+  --kid-6: light-dark(#e6d6ff, #473469);
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 14px rgb(0 0 0 / 0.06);
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Colour-blind-safe palette: orange replaces red, blue stays, gold becomes a deeper amber. */
+:root[data-colorblind] {
+  --wrong-bg: light-dark(#ffdcb0, #6a3f12);
+  --wrong-text: light-dark(#7a3200, #ffc88f);
+  --hint-target-bg: light-dark(#ffe98a, #4d4310);
+}
+
+/* System font stacks per script. No web fonts are ever downloaded. */
+:root:lang(ja) {
+  --font: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', 'Noto Sans CJK JP', sans-serif;
+}
+:root:lang(zh-Hant) {
+  --font: system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', 'Heiti TC', sans-serif;
+}
+:root:lang(zh-Hans) {
+  --font: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Heiti SC', sans-serif;
+}
+:root:lang(ko) {
+  --font: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
+}
+:root:lang(th) {
+  --font: system-ui, -apple-system, 'Thonburi', 'Leelawadee UI', 'Noto Sans Thai', Tahoma, sans-serif;
+}
+:root:lang(ar) {
+  --font: system-ui, -apple-system, 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+:root:lang(he) {
+  --font: system-ui, -apple-system, 'Arial Hebrew', 'Segoe UI', 'Noto Sans Hebrew', Tahoma, sans-serif;
+}
+:root:lang(el),
+:root:lang(ru),
+:root:lang(uk) {
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+}

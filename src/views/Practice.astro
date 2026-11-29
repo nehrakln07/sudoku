@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../config';
+import { siteLinks } from '../components/links';
+import ContentPage from '../components/ContentPage.astro';
+import { techniqueSummaries } from '../components/techniqueProps';
+import Trainer from '../game/Trainer';
+import { TECHNIQUE_ORDER, type TechniqueId } from '../engine/types';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { localePath } from '../i18n/utils';
+
+
+const { locale, id } = Astro.props as { locale: Locale; id: TechniqueId };
+const messages = getMessages(locale);
+const copy = messages.features.learn.practice;
+const guide = messages.techniques[id];
+const vars = { technique: guide.name, summary: guide.summary };
+---
+
+<ContentPage locale={locale} path={`/practice/${id}/`} title={format(copy.title, vars)} description={format(copy.description, vars)}>
+  <link slot="head" rel="preload" href={`/drills/${id}.json`} as="fetch" crossorigin="anonymous" />
+  <header class="page-head">
+    <h1>{format(copy.h1, vars)}</h1>
+    <p class="lead">{copy.lead}</p>
+    <p>
+      <a href={localePath(locale, `/learn/${id}/`)}>{copy.lessonLink}</a> ·
+      <a href={localePath(locale, `/strategy/${id}/`)}>{copy.strategyGuide}</a>
+    </p>
+  </header>
+  <Trainer
+    client:load
+    technique={id}
+    mode="practice"
+    lang={locale}
+    links={siteLinks(locale)}
+    gameLabels={messages.game}
+    labels={messages.features}
+    techniqueSummaries={techniqueSummaries(messages)}
+  />
+</ContentPage>

@@ -1,0 +1,126 @@
+---
+import { SITE_NAME, type Locale } from '../config';
+import ContentPage from '../components/ContentPage.astro';
+import PrintGrid from '../components/PrintGrid.astro';
+import { dayNumber } from '../engine/daily';
+import { DIFFICULTIES, PUZZLES_PER_DIFFICULTY, type Difficulty } from '../engine/types';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatDate } from '../i18n/intl';
+import { localePath } from '../i18n/utils';
+import { buildDate, readPuzzle } from '../lib/puzzles-build';
+
+
+const PACK_SIZE = 12;
+const { locale, difficulty } = Astro.props as { locale: Locale; difficulty: Difficulty };
+const messages = getMessages(locale);
+const copy = messages.features.printPack;
+const level = messages.game.difficulties[difficulty];
+const vars = { difficulty: level, count: PACK_SIZE };
+
+// One pack per week: the same twelve puzzles all week, then the next twelve.
+const today = new Date(`${buildDate()}T00:00:00Z`);
+const day = dayNumber(today);
+const week = Math.floor(day / 7);
+const monday = new Date((day - ((day + 3) % 7)) * 86_400_000);
+const start = (week * PACK_SIZE) % PUZZLES_PER_DIFFICULTY;
+const puzzles = Array.from({ length: PACK_SIZE }, (_, i) => readPuzzle(difficulty, (start + i) % PUZZLES_PER_DIFFICULTY));
+const weekLabel = formatDate(monday, locale, { dateStyle: 'long' });
+---
+
+<ContentPage locale={locale} path={`/printable/${difficulty}/`} title={format(copy.title, vars)} description={format(copy.description, vars)}>
+  <header class="page-head no-print">
+    <h1>{format(copy.h1, vars)}</h1>
+    <p class="lead">{format(copy.lead, vars)}</p>
+  </header>
+
+  <div class="prose no-print">
+    <p>{copy.levelNotes[difficulty]}</p>
+    <p>{format(copy.packLabel, { count: PACK_SIZE, date: weekLabel })}</p>
+  </div>
+
+  <form class="pack-controls no-print tool-panel" aria-label={copy.controlsLabel} onsubmit="return false">
+    <div class="tool-row">
+      <div class="field">
+        <label for="per-page">{copy.perPage}</label>
+        <select id="per-page" data-control="per">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="4" selected>4</option>
+          <option value="6">6</option>
+        </select>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" data-control="large" /> <span>{copy.large}</span></label>
+    <label class="check"><input type="checkbox" data-control="solutions" checked /> <span>{copy.solutions}</span></label>
+    <div class="tool-row">
+      <button type="button" class="btn btn--primary" id="print-pack">{copy.print}</button>
+      <a class="btn" href={localePath(locale, '/printable/')}>{copy.customSheet}</a>
+    </div>
+  </form>
+
+  <div class="pack" data-per="4" data-solutions="on">
+    <h2 class="pack__title">{format(messages.pages.printable.labels.sheetHeading, { site: SITE_NAME, difficulty: level })}</h2>
+    <div class="print-grids pack__grids">
+      {
+        puzzles.map((p, i) => (
+          <figure>
+            <PrintGrid digits={p.givens} label={format(copy.gridLabel, { difficulty: level, n: i + 1 })} />
+            <figcaption>{format(copy.puzzle, { n: i + 1 })}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="pack__solutions print-break">
+      <h2>{copy.solutionsTitle}</h2>
+      <div class="print-grids pack__grids pack__grids--solutions">
+        {
+          puzzles.map((p, i) => (
+            <figure>
+              <PrintGrid digits={p.solution} label={format(copy.solutionLabel, { n: i + 1 })} />
+              <figcaption>{format(copy.puzzle, { n: i + 1 })}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="prose no-print">
+    <h2>{copy.tipsHeading}</h2>
+    <ul>{copy.tips.map((tip) => <li>{tip}</li>)}</ul>
+    <p class="muted">{copy.refresh}</p>
+  </div>
+
+  <section class="no-print" aria-labelledby="more-packs">
+    <h2 id="more-packs">{copy.moreHeading}</h2>
+    <ul class="card-grid">
+      {
+        DIFFICULTIES.filter((d) => d !== difficulty).map((d) => (
+          <li>
+            <a class="card" href={localePath(locale, `/printable/${d}/`)}>
+              <strong>{format(copy.h1, { difficulty: messages.game.difficulties[d] })}</strong>
+              <span class="muted">{format(copy.lead, { difficulty: messages.game.difficulties[d], count: PACK_SIZE })}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</ContentPage>
+
+<script>
+  const pack = document.querySelector<HTMLElement>('.pack');
+  const controls = document.querySelector('.pack-controls');
+  if (pack && controls) {
+    controls.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-control]').forEach((el) => {
+      el.addEventListener('change', () => {
+        const kind = el.dataset.control;
+        if (kind === 'per') pack.dataset.per = (el as HTMLSelectElement).value;
+        if (kind === 'large') (el as HTMLInputElement).checked ? pack.setAttribute('data-large', '') : pack.removeAttribute('data-large');
+        if (kind === 'solutions') pack.dataset.solutions = (el as HTMLInputElement).checked ? 'on' : 'off';
+      });
+    });
+    document.getElementById('print-pack')?.addEventListener('click', () => window.print());
+  }
+</script>

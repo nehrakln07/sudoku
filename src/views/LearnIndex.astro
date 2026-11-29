@@ -1,0 +1,31 @@
+---
+import { siteLinks } from '../components/links';
+import ContentPage from '../components/ContentPage.astro';
+import { techniqueSummaries } from '../components/techniqueProps';
+import SkillsOverview from '../game/SkillsOverview';
+import { getMessages } from '../i18n';
+import { localePath } from '../i18n/utils';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.features.learn.index;
+---
+
+<ContentPage locale={locale} path="/learn/" title={copy.title} description={copy.description}>
+  <header class="page-head">
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  <div class="prose">
+    {copy.intro.map((p) => <p>{p}</p>)}
+  </div>
+  <SkillsOverview
+    client:load
+    labels={messages.features}
+    techniqueNames={messages.game.techniques}
+    summaries={techniqueSummaries(messages)}
+    lang={locale}
+    links={siteLinks(locale)}
+  />
+</ContentPage>

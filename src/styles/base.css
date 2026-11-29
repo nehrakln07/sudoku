@@ -1,0 +1,591 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 0.6em;
+}
+h1 {
+  font-size: clamp(1.5rem, 1.2rem + 1.6vw, 2.1rem);
+}
+h2 {
+  font-size: 1.35rem;
+  margin-top: 1.8em;
+}
+h3 {
+  font-size: 1.1rem;
+  margin-top: 1.4em;
+}
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1em;
+}
+ul,
+ol {
+  padding-inline-start: 1.3em;
+}
+li {
+  margin-bottom: 0.35em;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Buttons */
+.btn,
+.icon-btn,
+.tool,
+.pad__key {
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn:hover {
+  background: var(--surface-2);
+}
+.btn--primary {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-text);
+}
+.btn--primary:hover {
+  background: var(--btn-bg);
+  filter: brightness(1.1);
+}
+.btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--btn-quiet-text);
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Layout */
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+}
+.site-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 52px;
+  flex-wrap: wrap;
+  padding-block: 0.4rem;
+}
+.brand {
+  font-weight: 800;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  text-decoration: none;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.main-nav {
+  border-top: 1px solid var(--border-soft);
+}
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+}
+.main-nav li {
+  margin: 0;
+}
+.nav-secondary {
+  display: none;
+}
+@media (min-width: 768px) {
+  .nav-secondary {
+    display: block;
+  }
+}
+.main-nav a {
+  display: inline-block;
+  padding: 0.5rem 0.5rem;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  min-height: 36px;
+}
+.main-nav a:hover {
+  background: var(--surface-2);
+}
+.main-nav a[aria-current='page'] {
+  background: var(--surface-2);
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--link);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.icon-btn:hover {
+  background: var(--surface-2);
+}
+
+.lang {
+  position: relative;
+}
+.lang summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.lang summary::-webkit-details-marker {
+  display: none;
+}
+.lang ul {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 20;
+  min-width: 10rem;
+  margin: 0.3rem 0 0;
+  padding: 0.3rem;
+  list-style: none;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.lang li {
+  margin: 0;
+}
+.lang a {
+  display: block;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.lang a:hover {
+  background: var(--surface-2);
+}
+.lang a[aria-current='true'] {
+  font-weight: 700;
+  background: var(--surface-2);
+}
+
+.page {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1rem 2.5rem;
+}
+@media (min-width: 1024px) {
+  .page--with-aside {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2rem;
+  }
+}
+.page__main {
+  min-width: 0;
+}
+
+/* Reserved ad space: fixed size, empty, so adding ads later cannot shift layout. */
+.ad-slot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  contain: layout size;
+}
+.ad-slot--below {
+  height: 100px;
+  margin-block: 1rem;
+}
+@media (min-width: 768px) {
+  .ad-slot--below {
+    height: 90px;
+  }
+}
+.ad-slot--sidebar {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ad-slot--sidebar {
+    display: block;
+    width: 300px;
+    height: 600px;
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+.page-head {
+  margin-bottom: 0.75rem;
+}
+.page-head .lead {
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.prose {
+  max-width: 70ch;
+}
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.daily-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+.daily-nav .btn {
+  min-width: 8rem;
+}
+
+.faq {
+  margin-top: 1.5rem;
+}
+.faq details {
+  border-top: 1px solid var(--border-soft);
+  padding: 0.7rem 0;
+}
+.faq details:last-child {
+  border-bottom: 1px solid var(--border-soft);
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.faq details p {
+  margin: 0.5rem 0 0;
+}
+
+.card-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  padding: 0;
+  list-style: none;
+}
+.card-grid li {
+  margin: 0;
+}
+.card {
+  display: block;
+  height: 100%;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+.card:hover {
+  border-color: var(--border);
+}
+.card strong {
+  display: block;
+  color: var(--link);
+  margin-bottom: 0.25rem;
+}
+
+.breadcrumb {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding-block: 1.5rem 2rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border-soft);
+  font-size: 0.95rem;
+}
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.75rem;
+}
+.site-footer li {
+  margin: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th,
+td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: start;
+}
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grid diagrams used in guides */
+.diagram {
+  margin: 1rem 0;
+}
+.diagram figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+.walkthrough {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0.25rem 0.9rem;
+}
+.walkthrough summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* ---------- Languages: direction, scripts, long text ---------- */
+
+/* Anything that is a puzzle, a digit row or a time axis reads left to right in every language. */
+.board,
+.pad,
+.dgm,
+.kids__board,
+.kids__pad,
+.tool-board,
+.timeline,
+.review__scrub,
+.timer {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Text can run 40% longer than English: let it wrap instead of overflowing. */
+/* (body keeps its plain wrapping; only controls hyphenate) */
+.btn,
+.tool,
+.tabs .btn,
+.card,
+.badge,
+.skill-badge,
+summary,
+label,
+.main-nav a {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.btn,
+.tool > span {
+  text-align: center;
+  line-height: 1.25;
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+.lang summary {
+  max-width: 60vw;
+}
+.lang summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Line breaking per script. */
+:lang(ja),
+:lang(zh) {
+  line-break: strict;
+  hyphens: none;
+  word-break: normal;
+}
+:lang(ko) {
+  word-break: keep-all;
+  hyphens: none;
+}
+:lang(th) {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hyphens: none;
+  line-height: 1.8;
+}
+:lang(ar),
+:lang(he) {
+  hyphens: none;
+  line-height: 1.7;
+}
+
+/* Right-to-left: mirror arrows that mean "back" and "forward". */
+[dir='rtl'] .icon--flip,
+[dir='rtl'] .breadcrumb [aria-hidden='true'] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+[dir='rtl'] .timeline__fill {
+  /* The time axis stays left to right. */
+  direction: ltr;
+}
+/* The left-handed tool-row mirror runs the other way in right-to-left languages. */
+[dir='rtl'][data-left] .controls {
+  direction: ltr;
+}
+
+.lang ul {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* "This page is available in ..." banner. Fixed, so it never shifts the page. */
+.lang-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--surface);
+  border-top: 2px solid var(--link);
+  box-shadow: 0 -2px 10px rgb(0 0 0 / 0.12);
+}
+.lang-banner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+.lang-banner__close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}

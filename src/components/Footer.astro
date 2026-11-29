@@ -1,0 +1,35 @@
+---
+import { SITE_NAME, type Locale } from '../config';
+import { getMessages, type Messages } from '../i18n';
+import { format } from '../i18n/format';
+import { localePath } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  ui: Messages['ui'];
+}
+const { locale, ui } = Astro.props;
+const extra = getMessages(locale).features.nav;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <nav aria-label={ui.footer.label}>
+      <ul>
+        <li><a href={localePath(locale, '/about/')}>{ui.footer.about}</a></li>
+        <li><a href={localePath(locale, '/privacy/')}>{ui.footer.privacy}</a></li>
+        <li><a href={localePath(locale, '/learn/')}>{extra.learn}</a></li>
+        <li><a href={localePath(locale, '/practice/')}>{extra.practice}</a></li>
+        <li><a href={localePath(locale, '/play/')}>{extra.play}</a></li>
+        <li><a href={localePath(locale, '/kids/')}>{extra.kids}</a></li>
+        <li><a href={localePath(locale, '/widget/')}>{extra.widget}</a></li>
+        <li><a href={localePath(locale, '/how-to-play/')}>{ui.nav.howToPlay}</a></li>
+        <li><a href={localePath(locale, '/strategy/')}>{ui.nav.strategy}</a></li>
+        <li><a href={localePath(locale, '/solver/')}>{ui.nav.solver}</a></li>
+        <li><a href={localePath(locale, '/printable/')}>{ui.nav.printable}</a></li>
+      </ul>
+    </nav>
+    <p class="muted">{ui.footer.note}</p>
+    <p class="muted">{format(ui.footer.copyright, { year: new Date().getUTCFullYear(), site: SITE_NAME })}</p>
+  </div>
+</footer>

@@ -1,0 +1,53 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/board.css';
+import { SITE_NAME, type Locale } from '../config';
+import { info } from '../i18n/registry';
+import { absoluteUrl } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+const { locale, title, description } = Astro.props;
+// The embed is never indexed; its canonical points at the real daily puzzle page.
+const canonical = absoluteUrl(locale, '/daily/');
+---
+
+<!doctype html>
+<html lang={info(locale).code} dir={info(locale).dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={canonical} />
+    <meta name="application-name" content={SITE_NAME} />
+    <base target="_blank" />
+    <script is:inline>
+      try {
+        var q = new URLSearchParams(location.search);
+        var t = q.get('theme');
+        var d = document.documentElement;
+        if (t === 'light' || t === 'dark') d.dataset.theme = t;
+        else {
+          var saved = localStorage.getItem('sh:theme');
+          if (saved === 'light' || saved === 'dark') d.dataset.theme = saved;
+        }
+        var o = JSON.parse(localStorage.getItem('sh:settings') || '{}');
+        if (o.largePrint) d.setAttribute('data-large', '');
+        if (o.colorBlind) d.setAttribute('data-colorblind', '');
+        if (o.leftHanded) d.setAttribute('data-left', '');
+        if (o.reduceMotion) d.setAttribute('data-reduce-motion', '');
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="embed">
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

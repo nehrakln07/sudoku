@@ -1,0 +1,68 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import Faq from '../components/Faq.astro';
+import GridDiagram from '../components/GridDiagram.astro';
+import Sections from '../components/Sections.astro';
+import { HOWTO_DIAGRAMS } from '../data/diagrams';
+import { getMessages } from '../i18n';
+import { localePath } from '../i18n/utils';
+import { faqLd, howToLd } from '../lib/jsonld';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const t = messages.howTo;
+const ui = messages.ui;
+const diagrams = [HOWTO_DIAGRAMS.row, HOWTO_DIAGRAMS.column, HOWTO_DIAGRAMS.box];
+---
+
+<ContentPage
+  locale={locale}
+  path="/how-to-play/"
+  title={t.title}
+  description={t.description}
+  jsonLd={[howToLd(locale, '/how-to-play/', t.howToName, t.description, t.steps), faqLd(t.faq)]}
+>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+    </header>
+
+    <Sections sections={t.sectionsBefore} />
+
+    <section>
+      <h2>{t.rulesHeading}</h2>
+      {
+        t.rules.map((rule, i) => (
+          <div>
+            <h3>{rule.heading}</h3>
+            <p>{rule.text}</p>
+            <GridDiagram cells={diagrams[i]} label={rule.label} />
+          </div>
+        ))
+      }
+    </section>
+
+    <Sections sections={t.sectionsAfter} />
+    <GridDiagram cells={HOWTO_DIAGRAMS.firstMove} label={t.firstMove.label} caption={t.firstMove.caption} />
+
+    <section>
+      <h2>{t.howToName}</h2>
+      <ol>
+        {
+          t.steps.map((step, i) => (
+            <li id={`step-${i + 1}`}>
+              <strong>{step.name}.</strong> {step.text}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <Sections sections={[t.tipsSection]} />
+    <Faq heading={ui.faqHeading} items={t.faq} />
+
+    <p><a class="btn btn--primary" href={localePath(locale, '/easy/')}>{ui.playLevel.replace('{level}', messages.game.difficulties.easy)}</a></p>
+  </article>
+</ContentPage>

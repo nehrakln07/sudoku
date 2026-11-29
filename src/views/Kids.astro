@@ -1,0 +1,28 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import ContentPage from '../components/ContentPage.astro';
+import Sections from '../components/Sections.astro';
+import KidsGame from '../game/KidsGame';
+import { getMessages } from '../i18n';
+
+
+const { locale } = Astro.props;
+const messages = getMessages(locale);
+const copy = messages.features.kids;
+const initial = (JSON.parse(readFileSync(join(process.cwd(), 'public', 'kids', '4x4.json'), 'utf8')) as Array<{ g: string; s: string }>)[0];
+---
+
+<ContentPage locale={locale} path="/kids/" title={copy.title} description={copy.description}>
+  <header class="page-head">
+    <h1>{copy.h1}</h1>
+    <p class="lead">{copy.lead}</p>
+  </header>
+  <KidsGame client:load labels={copy} initial={initial} />
+  <noscript><p>{messages.ui.noscript}</p></noscript>
+  <div class="prose">
+    <h2>{copy.rulesHeading}</h2>
+    <ol>{copy.rules.map((r) => <li>{r}</li>)}</ol>
+    <Sections sections={copy.sections} />
+  </div>
+</ContentPage>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  sections: Array<{ heading: string; paragraphs: string[] }>;
+}
+const { sections } = Astro.props;
+---
+
+{
+  sections.map((s) => (
+    <section>
+      <h2>{s.heading}</h2>
+      {s.paragraphs.map((p) => <p>{p}</p>)}
+    </section>
+  ))
+}

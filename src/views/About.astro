@@ -1,0 +1,19 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import Sections from '../components/Sections.astro';
+import { getMessages } from '../i18n';
+
+
+const { locale } = Astro.props;
+const copy = getMessages(locale).pages.about;
+---
+
+<ContentPage locale={locale} path="/about/" title={copy.title} description={copy.description}>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{copy.h1}</h1>
+
+    </header>
+    <Sections sections={copy.sections} />
+  </article>
+</ContentPage>

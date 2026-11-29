@@ -1,0 +1,39 @@
+---
+import { LOCALES, type Locale } from '../config';
+import { getMessages } from '../i18n';
+import { BUILT, info } from '../i18n/registry';
+import { localePath } from '../i18n/utils';
+import Base from '../layouts/Base.astro';
+
+const copies = LOCALES.map((locale) => ({ locale, ...getMessages(locale).pages.notFound }));
+const en = copies[0];
+// Cloudflare Pages serves one 404 for the whole site, so every built language is on the page.
+const prefixes = BUILT.filter((l) => l.prefix).map((l) => ({ prefix: l.prefix, code: l.code, dir: l.dir }));
+---
+
+<Base locale="en" path="/404/" title={en.title} description={en.description} noindex>
+  <article class="prose">
+    {
+      copies.map((c) => (
+        <section data-lang={c.locale} lang={info(c.locale as Locale).code} dir={info(c.locale as Locale).dir} hidden={c.locale !== 'en'}>
+          {c.locale === 'en' ? <h1>{c.h1}</h1> : <h2>{c.h1}</h2>}
+          <p>{c.text}</p>
+          <p><a class="btn btn--primary" href={localePath(c.locale as Locale, '/')}>{c.link}</a></p>
+        </section>
+      ))
+    }
+  </article>
+</Base>
+
+<script is:inline define:vars={{ prefixes }}>
+  // Show the language that matches the URL prefix.
+  (function () {
+    var first = location.pathname.split('/')[1] || '';
+    var match = prefixes.filter(function (p) { return p.prefix === first.toLowerCase(); })[0];
+    if (!match) return;
+    var sections = document.querySelectorAll('[data-lang]');
+    for (var i = 0; i < sections.length; i++) sections[i].hidden = sections[i].getAttribute('data-lang') !== match.code;
+    document.documentElement.lang = match.code;
+    document.documentElement.dir = match.dir;
+  })();
+</script>
