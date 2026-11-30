@@ -1,4 +1,4 @@
-# Sudoku Haven
+# Sudoku Toki
 
 A fast, static, eleven-language Sudoku site (English, Japanese, German, French, Spanish, Brazilian Portuguese, Italian, Dutch, Polish, Korean, Traditional Chinese). There is no backend: everything is static files plus client-side code.
 

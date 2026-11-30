@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: '唯一候選數',
     summary: '某個格子只剩下一個數字可以填。',
-    title: '唯一候選數 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '唯一候選數 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會唯一候選數（裸單），也就是最基本的數獨技巧：如何找出只剩一個可能數字的格子，附圖解與小撇步。',
     intro: [
       '唯一候選數（英文叫 naked single，也常稱為「裸單」），是指某個空格只剩下一個候選數。其他數字都已經出現在這格的橫列、直行或宮裡，所以剩下的那個數字就一定要填在這裡。',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: '隱性唯一數',
     summary: '某個數字在橫列、直行或宮裡，只有一個格子可以放。',
-    title: '隱性唯一數 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '隱性唯一數 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會隱性唯一數（隱單）：如何在橫列、直行或宮裡找出某個數字唯一能填的格子，附圖解與小撇步。',
     intro: [
       '隱性唯一數（英文叫 hidden single，也常稱為「隱單」），是指某個數字在一個橫列、直行或宮裡，只能填在其中一個格子，即使那個格子還有好幾個候選數。這個數字就藏在其他的筆記之中。',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: '裸數對',
     summary: '同一範圍內，兩個格子的候選數完全相同、都只有兩個。',
-    title: '裸數對 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '裸數對 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會裸數對：兩個格子擁有相同的兩個候選數時，如何把這兩個數字從同一範圍的其他格子中排除。',
     intro: [
       '裸數對（英文叫 naked pair），是指同一個橫列、直行或宮裡有兩個格子，候選數剛好都是同樣的兩個數字。這兩個數字一定會填進這兩格，所以不可能出現在這個範圍的其他地方。',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: '指向數對',
     summary: '某個數字在宮裡只能出現在同一橫列或同一直行。',
-    title: '指向數對 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '指向數對 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會指向數對（區塊摒除）：當宮裡的某個數字只能落在同一條線上，就能把它從這條線的其他位置排除。',
     intro: [
       '指向數對（英文叫 pointing pair，也屬於區塊摒除的一種）出現在某個數字在宮裡的候選位置，全都在同一個橫列或同一個直行上。這個數字一定會落在宮內的這條線上，所以不可能出現在宮外的同一條線上。',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: '區塊行列摒除',
     summary: '橫列或直行中的某個數字，只能落在同一個宮裡。',
-    title: '區塊行列摒除 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '區塊行列摒除 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會區塊行列摒除：當橫列或直行裡的某個數字只能落在同一個宮，就能把它從該宮的其他格子排除。',
     intro: [
       '區塊行列摒除（英文叫 box-line reduction，也稱為 claiming），和指向數對的方向剛好相反。如果某個數字在橫列或直行中的所有候選位置，都在同一個宮裡，這個數字就一定在這個宮內，所以可以從宮內其他格子中排除。',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: '隱數對',
     summary: '兩個數字在同一範圍內，只能出現在相同的兩個格子。',
-    title: '隱數對 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '隱數對 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會隱數對：兩個數字在範圍內只出現在兩個格子時，就能清掉這兩格的其他候選數，附圖解與小撇步。',
     intro: [
       '隱數對（英文叫 hidden pair），是指在同一個範圍內，有兩個數字只能填在相同的兩個格子。這兩格一定會放這兩個數字，所以它們的其他候選數都可以刪掉。',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: '裸三鏈數',
     summary: '同一範圍內三個格子的候選數，合起來只有三個數字。',
-    title: '裸三鏈數 – 數獨解題技巧教學 | Sudoku Haven',
+    title: '裸三鏈數 – 數獨解題技巧教學 | Sudoku Toki',
     description: '學會裸三鏈數：三個格子共用三個候選數時，如何把這些數字從同一範圍的其他格子中排除。',
     intro: [
       '裸三鏈數（英文叫 naked triple），是指同一個範圍內有三個格子，它們的候選數全部加起來只有三個數字。每個格子不一定要包含全部三個數字，例如這三格可能分別是 1/5、5/9 和 1/9。',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X翼',
     summary: '某個數字在兩個橫列、兩個直行上形成的矩形。',
-    title: 'X翼（X-Wing）– 數獨解題技巧教學 | Sudoku Haven',
+    title: 'X翼（X-Wing）– 數獨解題技巧教學 | Sudoku Toki',
     description: '學會 X翼（X-Wing）：某個數字在兩個橫列中只能落在相同的兩個直行時，如何把它從這兩個直行的其他格子排除。',
     intro: [
       'X翼（英文叫 X-Wing）牽涉一個數字和四個構成矩形的格子。如果在兩個橫列中，這個數字都只能填在相同的兩個直行，那它一定會佔據矩形的兩個對角。無論是哪一種排法，這兩個直行都會各自在其中一個橫列得到這個數字。',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY翼',
     summary: '一個樞紐格和兩個鉗格，讓共同的數字無處容身。',
-    title: 'XY翼（XY-Wing）– 數獨解題技巧教學 | Sudoku Haven',
+    title: 'XY翼（XY-Wing）– 數獨解題技巧教學 | Sudoku Toki',
     description: '學會 XY翼（XY-Wing）：由三個各有兩個候選數的格子組成，能排除同時被兩個鉗格看到的格子中的某個數字。',
     intro: [
       'XY翼（英文叫 XY-Wing）用到三個各自剛好有兩個候選數的格子。樞紐格有 X 和 Y；一個鉗格能看到樞紐格，有 X 和 Z；另一個鉗格同樣能看到樞紐格，有 Y 和 Z。',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: '劍魚',
     summary: '把 X翼延伸到三個橫列與三個直行。',
-    title: '劍魚（Swordfish）– 數獨解題技巧教學 | Sudoku Haven',
+    title: '劍魚（Swordfish）– 數獨解題技巧教學 | Sudoku Toki',
     description: '學會劍魚（Swordfish）：針對單一數字的三橫列模式，能把這個數字從三個直行的其他格子中排除。',
     intro: [
       '劍魚（英文叫 Swordfish）把 X翼延伸到三條線。針對同一個數字，找出三個橫列，這個數字在每列都有兩到三個候選格，而且全部落在相同的三個直行裡。這個數字在每個橫列各佔一格，所以會剛好用掉這三個直行。',

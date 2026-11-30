@@ -1,5 +1,5 @@
 export const howTo = {
-  title: '數獨玩法 – 規則教學與範例 | Sudoku Haven',
+  title: '數獨玩法 – 規則教學與範例 | Sudoku Toki',
   description:
     '幾分鐘學會數獨怎麼玩。包含規則說明、圖解範例，以及找出第一步的簡單方法，也附上給新手的實用小撇步。',
   h1: '數獨玩法',

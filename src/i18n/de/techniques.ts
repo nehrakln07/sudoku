@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Einzelkandidat',
     summary: 'Eine Zelle, in die nur noch eine Ziffer passt.',
-    title: 'Einzelkandidat – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Einzelkandidat – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Der Einzelkandidat (Naked Single) ist die erste Sudoku-Technik: So erkennst du eine Zelle mit nur einer möglichen Ziffer, mit Diagramm und Tipps.',
     intro: [
       'Ein Einzelkandidat ist eine leere Zelle, für die nur noch ein Kandidat übrig ist. Alle anderen Ziffern stehen schon in der Zeile, Spalte oder dem Block der Zelle, also muss die verbleibende Ziffer dort hin.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Versteckter Einzelkandidat',
     summary: 'Eine Ziffer, die in einer Zeile, Spalte oder einem Block nur eine mögliche Zelle hat.',
-    title: 'Versteckter Einzelkandidat – Sudoku-Technik | Sudoku Haven',
+    title: 'Versteckter Einzelkandidat – Sudoku-Technik | Sudoku Toki',
     description: 'Der Versteckte Einzelkandidat (Hidden Single): So findest du die eine Zelle, in die eine Ziffer in einer Zeile, Spalte oder einem Block passt.',
     intro: [
       'Ein Versteckter Einzelkandidat ist eine Ziffer, die in einer Zeile, Spalte oder einem Block nur in eine Zelle passt, auch wenn diese Zelle noch mehrere Kandidaten hat. Die Ziffer versteckt sich zwischen den anderen Notizen.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Nacktes Paar',
     summary: 'Zwei Zellen einer Einheit mit denselben zwei Kandidaten.',
-    title: 'Nacktes Paar – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Nacktes Paar – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Das Nackte Paar (Naked Pair): Zwei Zellen mit denselben zwei Kandidaten erlauben es, diese Ziffern im Rest der Einheit zu streichen.',
     intro: [
       'Ein Nacktes Paar sind zwei Zellen in derselben Zeile, Spalte oder demselben Block, die beide genau dieselben zwei Kandidaten enthalten. Diese zwei Ziffern müssen diese zwei Zellen füllen, also können sie nirgendwo sonst in der Einheit stehen.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Hinweisendes Paar',
     summary: 'Eine Ziffer, die in einem Block auf eine Zeile oder Spalte beschränkt ist.',
-    title: 'Hinweisendes Paar – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Hinweisendes Paar – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Hinweisende Paare und Tripel (Pointing Pair): Ist eine Ziffer in einem Block auf eine Linie beschränkt, streichst du sie im Rest dieser Linie.',
     intro: [
       'Ein Hinweisendes Paar entsteht, wenn alle Kandidaten einer Ziffer in einem Block auf einer Zeile oder einer Spalte liegen. Die Ziffer muss im Block auf diese Linie, also kann sie außerhalb des Blocks nicht in derselben Linie stehen.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Block-Linien-Reduktion',
     summary: 'Eine Ziffer in einer Zeile oder Spalte, die auf einen Block beschränkt ist.',
-    title: 'Block-Linien-Reduktion – Sudoku-Technik | Sudoku Haven',
+    title: 'Block-Linien-Reduktion – Sudoku-Technik | Sudoku Toki',
     description: 'Block-Linien-Reduktion: Ist eine Ziffer in einer Zeile oder Spalte auf einen Block beschränkt, streichst du sie im Rest dieses Blocks.',
     intro: [
       'Die Block-Linien-Reduktion, auch Claiming genannt, wirkt in die Gegenrichtung zum Hinweisenden Paar. Liegen alle Kandidaten einer Ziffer in einer Zeile oder Spalte in einem einzigen Block, muss die Ziffer in diesem Block stehen, also kannst du sie aus den anderen Zellen des Blocks streichen.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Verstecktes Paar',
     summary: 'Zwei Ziffern, die in einer Einheit nur in dieselben zwei Zellen passen.',
-    title: 'Verstecktes Paar – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Verstecktes Paar – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Das Versteckte Paar (Hidden Pair): Passen zwei Ziffern nur in zwei Zellen einer Einheit, streichst du alle anderen Kandidaten dieser Zellen.',
     intro: [
       'Ein Verstecktes Paar sind zwei Ziffern, die in einer Einheit nur in dieselben zwei Zellen passen. Diese Zellen müssen die zwei Ziffern aufnehmen, also kannst du alle anderen Kandidaten in ihnen streichen.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Nacktes Tripel',
     summary: 'Drei Zellen einer Einheit, deren Kandidaten aus nur drei Ziffern stammen.',
-    title: 'Nacktes Tripel – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Nacktes Tripel – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Das Nackte Tripel (Naked Triple): Drei Zellen, die zusammen nur drei Kandidaten haben, erlauben es, diese Ziffern im Rest der Einheit zu streichen.',
     intro: [
       'Ein Nacktes Tripel sind drei Zellen einer Einheit, deren Kandidaten zusammengenommen nur drei Ziffern ergeben. Nicht jede Zelle muss alle drei enthalten. Die Zellen könnten zum Beispiel 1/5, 5/9 und 1/9 enthalten.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-Wing',
     summary: 'Ein Rechteck aus einer Ziffer über zwei Zeilen und zwei Spalten.',
-    title: 'X-Wing – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'X-Wing – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Das X-Wing: Wie eine Ziffer, die in zwei Zeilen auf dieselben zwei Spalten beschränkt ist, im Rest dieser Spalten gestrichen werden kann.',
     intro: [
       'Ein X-Wing betrifft eine Ziffer und vier Zellen, die ein Rechteck bilden. Wenn die Ziffer in zwei Zeilen nur in dieselben zwei Spalten passt, muss sie zwei gegenüberliegende Ecken des Rechtecks besetzen. So oder so bekommt jede dieser Spalten die Ziffer in einer der beiden Zeilen.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-Wing',
     summary: 'Eine Pivot-Zelle und zwei Zangen-Zellen, die eine gemeinsame Ziffer aus dem Spiel nehmen.',
-    title: 'XY-Wing – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'XY-Wing – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Das XY-Wing: ein Dreizellen-Muster mit je zwei Kandidaten, mit dem du eine Ziffer aus Zellen streichst, die beide Zangen sehen.',
     intro: [
       'Ein XY-Wing nutzt drei Zellen mit je genau zwei Kandidaten. Die Pivot-Zelle enthält X und Y. Eine Zange, die den Pivot sieht, enthält X und Z. Die andere Zange, die den Pivot ebenfalls sieht, enthält Y und Z.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'Ein X-Wing, erweitert auf drei Zeilen und drei Spalten.',
-    title: 'Swordfish – Sudoku-Technik erklärt | Sudoku Haven',
+    title: 'Swordfish – Sudoku-Technik erklärt | Sudoku Toki',
     description: 'Der Swordfish: ein Muster über drei Zeilen für eine Ziffer, mit dem du diese Ziffer im Rest von drei Spalten streichst.',
     intro: [
       'Ein Swordfish erweitert das X-Wing auf drei Linien. Nimm für eine Ziffer drei Zeilen, in denen sie zwei oder drei Kandidaten hat, alle in denselben drei Spalten. Die Ziffer muss in jeder Zeile eine Zelle besetzen und verbraucht damit alle drei Spalten.',

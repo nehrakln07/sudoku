@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Sudoku online – Kostenlos und ohne Anmeldung | Sudoku Haven',
+    title: 'Sudoku online – Kostenlos und ohne Anmeldung | Sudoku Toki',
     description:
       'Sudoku online kostenlos spielen: immer neue Rätsel, Notizen, Tipps, ein Tagesrätsel und vier Stufen. Ohne Anmeldung, auch offline spielbar.',
     h1: 'Sudoku kostenlos online spielen',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: 'Ein ruhiger Ort für dein Sudoku',
         paragraphs: [
-          'Sudoku Haven bietet dir ein aufgeräumtes Brett, einen schnellen Start und nichts, was dich stört. Das Rätsel oben hat die Stufe Mittel, ein guter Mittelweg, wenn du die Regeln kennst, aber noch ein bisschen knobeln möchtest. Bist du fertig, startest du mit „Neues Rätsel“ das nächste. Auf jeder Stufe warten Tausende.',
+          'Sudoku Toki bietet dir ein aufgeräumtes Brett, einen schnellen Start und nichts, was dich stört. Das Rätsel oben hat die Stufe Mittel, ein guter Mittelweg, wenn du die Regeln kennst, aber noch ein bisschen knobeln möchtest. Bist du fertig, startest du mit „Neues Rätsel“ das nächste. Auf jeder Stufe warten Tausende.',
           'Jedes Rätsel hat genau eine Lösung und lässt sich allein mit Logik lösen, du musst also nie raten. Wenn du nicht weiterkommst, trägt der Tipp-Button eine richtige Zahl ein und nennt dir die Technik, mit der man sie findet. So wird aus dem Tipp eine kleine Lehrstunde statt eines Spoilers.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Ist Sudoku Haven wirklich kostenlos?',
+        question: 'Ist Sudoku Toki wirklich kostenlos?',
         answer: 'Ja. Es gibt keine Konten, keine Bezahlschranken und keine Begrenzung, wie viele Rätsel du spielen darfst.',
       },
       {
@@ -49,7 +49,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku leicht – Kostenlose Anfänger-Rätsel | Sudoku Haven',
+      title: 'Sudoku leicht – Kostenlose Anfänger-Rätsel | Sudoku Toki',
       description:
         'Sudoku leicht und kostenlos online spielen. Einsteigerfreundliche Rätsel, die nur Einzelkandidaten brauchen, mit Notizen, Tipps und Autospeicherung.',
       h1: 'Leichtes Sudoku',
@@ -85,7 +85,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Sudoku mittel – Kostenlose Rätsel online | Sudoku Haven',
+      title: 'Sudoku mittel – Kostenlose Rätsel online | Sudoku Toki',
       description:
         'Sudoku mittel kostenlos online spielen. Rätsel, die Nackte Paare, Hinweisende Paare und Block-Linien-Reduktion brauchen, mit Notizen und Tipps.',
       h1: 'Mittleres Sudoku',
@@ -122,7 +122,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku schwer – Knifflige kostenlose Rätsel | Sudoku Haven',
+      title: 'Sudoku schwer – Knifflige kostenlose Rätsel | Sudoku Toki',
       description:
         'Sudoku schwer kostenlos online spielen. Rätsel mit Versteckten Paaren, Nackten Tripeln und X-Wing, mit Notizen, Tipps und Autospeicherung.',
       h1: 'Schweres Sudoku',
@@ -159,7 +159,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku extrem schwer – Experten-Rätsel | Sudoku Haven',
+      title: 'Sudoku extrem schwer – Experten-Rätsel | Sudoku Toki',
       description:
         'Sudoku extrem schwer kostenlos online spielen: die härtesten Rätsel rund um Swordfish, XY-Wing und tiefere Logik, mit Tipps und Notizen.',
       h1: 'Experten-Sudoku',
@@ -197,7 +197,7 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Tägliches Sudoku – Das heutige Rätsel | Sudoku Haven',
+    title: 'Tägliches Sudoku – Das heutige Rätsel | Sudoku Toki',
     description:
       'Das kostenlose Tagesrätsel: Sudoku für alle Spieler gleich. Halte deine Serie am Laufen und stöbere im Archiv vergangener Tagesrätsel.',
     h1: 'Tägliches Sudoku',
@@ -234,7 +234,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Sudoku vom {date} | Sudoku Haven',
+    title: 'Sudoku vom {date} | Sudoku Toki',
     description: 'Spiele das tägliche Sudoku vom {date} ({difficulty}): kostenlos, mit Notizen, Tipps und Autospeicherung, im selben Raster wie damals.',
     h1: 'Tägliches Sudoku, {date}',
     lead: 'Das Rätsel der Stufe {difficulty} vom {weekday}. Archiv-Rätsel ändern sich nie.',
@@ -290,7 +290,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Sudoku-Löser – Lösung Schritt für Schritt | Sudoku Haven',
+    title: 'Sudoku-Löser – Lösung Schritt für Schritt | Sudoku Toki',
     description:
       'Gib ein beliebiges Sudoku ein und erhalte die Lösung mit Schritt-für-Schritt-Erklärungen aller genutzten Techniken. Kostenlos, sofort und privat.',
     h1: 'Sudoku-Löser',
@@ -326,7 +326,7 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku zum Ausdrucken – Kostenlose Rätsel | Sudoku Haven',
+    title: 'Sudoku zum Ausdrucken – Kostenlose Rätsel | Sudoku Toki',
     description:
       'Kostenlose Sudoku-Rätsel in jeder Stufe ausdrucken. Wähle Stufe und Anzahl der Rätsel pro Seite, die Lösungen kommen auf eine eigene Seite.',
     h1: 'Sudoku zum Ausdrucken',
@@ -349,14 +349,14 @@ export const pages = {
     },
   },
   about: {
-    title: 'Über Sudoku Haven | Sudoku Haven',
-    description: 'Warum es Sudoku Haven gibt, wie die Rätsel entstehen und eingestuft werden und was die Seite mit deinen Daten tut und was nicht.',
-    h1: 'Über Sudoku Haven',
+    title: 'Über Sudoku Toki | Sudoku Toki',
+    description: 'Warum es Sudoku Toki gibt, wie die Rätsel entstehen und eingestuft werden und was die Seite mit deinen Daten tut und was nicht.',
+    h1: 'Über Sudoku Toki',
     sections: [
       {
         heading: 'Worum es hier geht',
         paragraphs: [
-          'Sudoku Haven ist eine schnelle, kostenlose Sudoku-Seite. Es gibt keine Konten, keine Pop-ups und keine Wartezeit, bis ein Rätsel lädt. Alles läuft in deinem Browser, und die Seiten sind schlichte statische Dateien.',
+          'Sudoku Toki ist eine schnelle, kostenlose Sudoku-Seite. Es gibt keine Konten, keine Pop-ups und keine Wartezeit, bis ein Rätsel lädt. Alles läuft in deinem Browser, und die Seiten sind schlichte statische Dateien.',
         ],
       },
       {
@@ -375,15 +375,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: 'Datenschutzerklärung | Sudoku Haven',
-    description: 'Sudoku Haven erhebt keine personenbezogenen Daten. Erfahre, was auf deinem Gerät gespeichert wird und warum es keine Tracker oder Konten gibt.',
+    title: 'Datenschutzerklärung | Sudoku Toki',
+    description: 'Sudoku Toki erhebt keine personenbezogenen Daten. Erfahre, was auf deinem Gerät gespeichert wird und warum es keine Tracker oder Konten gibt.',
     h1: 'Datenschutzerklärung',
     updated: 'Zuletzt aktualisiert: 29. November 2026',
     sections: [
       {
         heading: 'Kurz gesagt',
         paragraphs: [
-          'Sudoku Haven erhebt, verkauft oder teilt keine personenbezogenen Daten. Es gibt keine Konten, keine Analyse-Skripte, keine Werbe-Skripte und keine Cookies von dieser Seite.',
+          'Sudoku Toki erhebt, verkauft oder teilt keine personenbezogenen Daten. Es gibt keine Konten, keine Analyse-Skripte, keine Werbe-Skripte und keine Cookies von dieser Seite.',
         ],
       },
       {
@@ -408,14 +408,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: 'Seite nicht gefunden | Sudoku Haven',
+    title: 'Seite nicht gefunden | Sudoku Toki',
     description: 'Die gesuchte Seite existiert nicht.',
     h1: 'Seite nicht gefunden',
     text: 'Wir konnten diese Seite nicht finden. Vielleicht wurde sie verschoben, oder die Adresse enthält einen Tippfehler.',
     link: 'Stattdessen Sudoku spielen',
   },
   strategyIndex: {
-    title: 'Sudoku-Strategien – Alle Techniken erklärt | Sudoku Haven',
+    title: 'Sudoku-Strategien – Alle Techniken erklärt | Sudoku Toki',
     description:
       'Lerne alle Sudoku-Techniken vom Einzelkandidaten bis zum Swordfish. Schritt-für-Schritt-Anleitungen mit Diagrammen, von leicht bis Experte.',
     h1: 'Sudoku-Strategien',

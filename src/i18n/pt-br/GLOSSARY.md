@@ -4,7 +4,7 @@ Game name: Sudoku
 
 Tratamento: "você" (nunca "tu"/"vós"), tom amigável e direto, como nos sites e apps de passatempos brasileiros.
 Vocabulário brasileiro: tela, arquivo, baixar, toque/tocar (no celular), celular, clicar, imprimir, compartilhar.
-Dígitos sempre ocidentais (1-9). "Sudoku Haven" é o nome do site e nunca é traduzido.
+Dígitos sempre ocidentais (1-9). "Sudoku Toki" é o nome do site e nunca é traduzido.
 
 | English | pt-BR | Observações |
 | --- | --- | --- |

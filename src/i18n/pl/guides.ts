@@ -301,7 +301,7 @@ export const guides = {
   levels: {
     title: 'Poziomy trudności sudoku: jak oceniamy łamigłówki',
     description:
-      'Jak Sudoku Haven ocenia łamigłówki: poziomy łatwe, średnie, trudne i ekspert wynikają z wymaganych technik, a nie z liczby podanych cyfr.',
+      'Jak Sudoku Toki ocenia łamigłówki: poziomy łatwe, średnie, trudne i ekspert wynikają z wymaganych technik, a nie z liczby podanych cyfr.',
     h1: 'Poziomy trudności sudoku wyjaśnione',
     definition:
       'Poziomy trudności sudoku opisują, jak trudno rozwiązać łamigłówkę samą logiką. Na tej stronie poziom łamigłówki to najtrudniejsza technika, jakiej wymaga: łatwe potrzebują tylko pojedynczych cyfr, średnie dodają pary i triki z liniami, trudne dodają ukryte pary, trójki i X-Wing, a ekspert dodaje XY-Wing i Swordfish. Poziom nigdy nie wynika z liczby cyfr danych.',
@@ -342,7 +342,7 @@ export const guides = {
     faqHeading: 'Najczęstsze pytania',
     faq: [
       {
-        question: 'Jak Sudoku Haven decyduje, czy łamigłówka jest łatwa, czy trudna?',
+        question: 'Jak Sudoku Toki decyduje, czy łamigłówka jest łatwa, czy trudna?',
         answer:
           'Solver, który zachowuje się jak człowiek, rozwiązuje każdą łamigłówkę i zapisuje najtrudniejszą technikę, jakiej potrzebuje. Ta technika decyduje o poziomie, więc ocena łamigłówki mówi, co trzeba będzie umieć, a nie ile liczb jest wydrukowanych.',
       },
@@ -368,7 +368,7 @@ export const guides = {
   about: {
     whoHeading: 'Kto tworzy tę stronę',
     who: [
-      'Sudoku Haven to niezależny projekt. Nie prowadzi go wydawca ani sieć reklamowa, a poradniki, generator łamigłówek i sama strona powstają razem w jednym projekcie.',
+      'Sudoku Toki to niezależny projekt. Nie prowadzi go wydawca ani sieć reklamowa, a poradniki, generator łamigłówek i sama strona powstają razem w jednym projekcie.',
       'Strona nie ma kont, analityki ani skryptów reklamowych. Wszystko działa w Twojej przeglądarce, a strony to zwykłe pliki statyczne.',
     ],
     guaranteeHeading: 'Gwarancja bez zgadywania',

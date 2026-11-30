@@ -137,7 +137,7 @@ export const features = {
   },
   learn: {
     index: {
-      title: 'Sudoku Leren – Lessen Stap voor Stap | Sudoku Haven',
+      title: 'Sudoku Leren – Lessen Stap voor Stap | Sudoku Toki',
       description:
         'Leer sudoku techniek voor techniek. Tien korte interactieve lessen met echte borden en oefenposities, van naakte singles tot Swordfish.',
       h1: 'Sudoku leren, techniek voor techniek',
@@ -152,7 +152,7 @@ export const features = {
       drillsText: 'Ken je een techniek al? Scherp hem aan met eindeloos veel posities, één techniek tegelijk.',
     },
     lesson: {
-      title: 'Les {n}: {technique} – Sudoku-les | Sudoku Haven',
+      title: 'Les {n}: {technique} – Sudoku-les | Sudoku Toki',
       description:
         'Les {n} van {total}: {technique}. Interactief voorbeeld, vijf oefenposities. {summary}',
       h1: 'Les {n}: {technique}',
@@ -165,7 +165,7 @@ export const features = {
       strategyGuide: 'Lees de volledige strategiegids',
     },
     practice: {
-      title: 'Oefen {technique} – Sudoku-oefeningen | Sudoku Haven',
+      title: 'Oefen {technique} – Sudoku-oefeningen | Sudoku Toki',
       description:
         'Onbeperkt oefenen met {technique}, gebouwd op echte puzzels. Vind de zet, krijg direct feedback en gok nooit.',
       h1: 'Oefenen: {technique}',
@@ -173,7 +173,7 @@ export const features = {
       lessonLink: 'Volg de les',
       strategyGuide: 'Lees de strategiegids',
       index: {
-        title: 'Sudoku Oefenen – Oefeningen per Techniek | Sudoku Haven',
+        title: 'Sudoku Oefenen – Oefeningen per Techniek | Sudoku Toki',
         description:
           'Oefen sudoku techniek voor techniek met onbeperkte oefeningen op basis van echte puzzels, van naakte singles tot Swordfish.',
         h1: 'Oefeningen per techniek',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: 'Hints: {hints} · Fouten: {mistakes} · Reeks: {streak}',
   },
   play: {
-    title: 'Elke Sudoku Spelen – Plakken, Link of Foto | Sudoku Haven',
+    title: 'Elke Sudoku Spelen – Plakken, Link of Foto | Sudoku Toki',
     description:
       'Speel elke sudoku: typ of plak 81 cijfers, importeer een foto van een gedrukte puzzel of open een gedeelde link. Met leerzame hints en terugblik.',
     h1: 'Speel elke sudokupuzzel',
@@ -306,7 +306,7 @@ export const features = {
     intro: 'Opgelost zoals een mens dat doet, steeds met de eenvoudigste techniek die vooruitgang oplevert.',
   },
   printPack: {
-    title: 'Sudoku Printen – {difficulty}, {count} Puzzels | Sudoku Haven',
+    title: 'Sudoku Printen – {difficulty}, {count} Puzzels | Sudoku Toki',
     description:
       'Print {count} gratis sudoku-puzzels op niveau {difficulty} op nette bladen, met de oplossingen op een aparte pagina. Kies grote letters en puzzels per pagina.',
     h1: 'Sudoku Printen: {difficulty}',
@@ -344,7 +344,7 @@ export const features = {
     h1: 'Dagelijkse Sudoku',
   },
   widget: {
-    title: 'Sudoku Widget – Puzzel op Je Site Insluiten | Sudoku Haven',
+    title: 'Sudoku Widget – Puzzel op Je Site Insluiten | Sudoku Toki',
     description:
       'Voeg een speelbare sudoku toe aan je website met één regel HTML. Kies formaat, thema, niveau en taal en kopieer dan de insluitcode.',
     h1: 'Sudoku op je site insluiten',
@@ -368,7 +368,7 @@ export const features = {
     iframeTitle: 'Sudokupuzzel',
   },
   kids: {
-    title: 'Sudoku voor Kinderen – Makkelijk 4×4 en 6×6 | Sudoku Haven',
+    title: 'Sudoku voor Kinderen – Makkelijk 4×4 en 6×6 | Sudoku Toki',
     description:
       'Gratis sudoku voor kinderen: kleine borden van 4×4 en 6×6, vriendelijke feedback en geen timer. Een rustige eerste stap in logicapuzzels.',
     h1: 'Sudoku voor kinderen',

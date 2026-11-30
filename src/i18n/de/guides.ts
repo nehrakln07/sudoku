@@ -301,7 +301,7 @@ export const guides = {
   levels: {
     title: 'Sudoku Schwierigkeitsgrade: So bewerten wir Rätsel',
     description:
-      'So bewertet Sudoku Haven Rätsel: Leicht, Mittel, Schwer und Experte richten sich nach den nötigen Techniken, nicht nach der Zahl der Vorgaben.',
+      'So bewertet Sudoku Toki Rätsel: Leicht, Mittel, Schwer und Experte richten sich nach den nötigen Techniken, nicht nach der Zahl der Vorgaben.',
     h1: 'Sudoku Schwierigkeitsgrade erklärt',
     definition:
       'Sudoku-Schwierigkeitsgrade beschreiben, wie schwer ein Rätsel mit Logik zu lösen ist. Auf dieser Seite ist die Stufe eines Rätsels die schwerste Technik, die es verlangt: Leicht braucht nur Einzeltechniken, Mittel ergänzt Paare und Linientricks, Schwer ergänzt Versteckte Paare, Tripel und das X-Wing, Experte ergänzt das XY-Wing und den Swordfish. Die Stufe hängt nie von der Zahl der Vorgaben ab.',
@@ -342,7 +342,7 @@ export const guides = {
     faqHeading: 'Häufig gestellte Fragen',
     faq: [
       {
-        question: 'Wie entscheidet Sudoku Haven, ob ein Rätsel leicht oder schwer ist?',
+        question: 'Wie entscheidet Sudoku Toki, ob ein Rätsel leicht oder schwer ist?',
         answer:
           'Ein Löser, der sich wie ein Mensch verhält, löst jedes Rätsel und hält die schwerste nötige Technik fest. Diese Technik bestimmt die Stufe, die Einstufung sagt dir also, was du wissen musst, nicht wie viele Zahlen vorgedruckt sind.',
       },
@@ -368,7 +368,7 @@ export const guides = {
   about: {
     whoHeading: 'Wer diese Seite macht',
     who: [
-      'Sudoku Haven ist ein unabhängiges Projekt. Es wird nicht von einem Verlag oder einem Werbenetzwerk betrieben, und die Anleitungen, der Rätselgenerator und die Seite selbst entstehen gemeinsam in einem Projekt.',
+      'Sudoku Toki ist ein unabhängiges Projekt. Es wird nicht von einem Verlag oder einem Werbenetzwerk betrieben, und die Anleitungen, der Rätselgenerator und die Seite selbst entstehen gemeinsam in einem Projekt.',
       'Die Seite hat keine Konten, keine Analyse-Skripte und keine Werbe-Skripte. Alles läuft in deinem Browser, und die Seiten sind schlichte statische Dateien.',
     ],
     guaranteeHeading: 'Das Versprechen: nie raten',

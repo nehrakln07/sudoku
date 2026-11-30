@@ -139,7 +139,7 @@ export const features: Messages['features'] = {
   },
   learn: {
     index: {
-      title: 'Aprender sudoku – Lecciones paso a paso | Sudoku Haven',
+      title: 'Aprender sudoku – Lecciones paso a paso | Sudoku Toki',
       description:
         'Aprende sudoku técnica a técnica. Diez lecciones interactivas y cortas con tableros reales y posiciones de práctica, del candidato único al pez espada.',
       h1: 'Aprende sudoku, una técnica cada vez',
@@ -154,7 +154,7 @@ export const features: Messages['features'] = {
       drillsText: '¿Ya conoces una técnica? Afínala con posiciones sin fin, una técnica cada vez.',
     },
     lesson: {
-      title: 'Lección {n}: {technique} – Sudoku | Sudoku Haven',
+      title: 'Lección {n}: {technique} – Sudoku | Sudoku Toki',
       description:
         'Lección {n} de {total}: {technique}. Ejemplo interactivo y cinco posiciones. {summary}',
       h1: 'Lección {n}: {technique}',
@@ -167,7 +167,7 @@ export const features: Messages['features'] = {
       strategyGuide: 'Leer la guía de estrategia completa',
     },
     practice: {
-      title: 'Practicar {technique} – Ejercicios | Sudoku Haven',
+      title: 'Practicar {technique} – Ejercicios | Sudoku Toki',
       description:
         'Ejercicios sin límite de la técnica {technique} con sudokus reales. Encuentra la jugada, recibe respuesta al instante y sin adivinar.',
       h1: 'Practicar: {technique}',
@@ -175,7 +175,7 @@ export const features: Messages['features'] = {
       lessonLink: 'Hacer la lección',
       strategyGuide: 'Leer la guía de estrategia',
       index: {
-        title: 'Practicar sudoku – Ejercicios por técnica | Sudoku Haven',
+        title: 'Practicar sudoku – Ejercicios por técnica | Sudoku Toki',
         description:
           'Practica una técnica de sudoku cada vez con ejercicios sin límite creados a partir de sudokus reales, del candidato único al pez espada.',
         h1: 'Ejercicios por técnica',
@@ -234,7 +234,7 @@ export const features: Messages['features'] = {
     dailyCounts: 'Pistas: {hints} · Errores: {mistakes} · Racha: {streak}',
   },
   play: {
-    title: 'Jugar a cualquier sudoku – Pega o usa foto | Sudoku Haven',
+    title: 'Jugar a cualquier sudoku – Pega o usa foto | Sudoku Toki',
     description:
       'Juega a cualquier sudoku: escribe o pega 81 dígitos, importa una foto de un sudoku impreso o abre un enlace compartido. Con pistas didácticas y revisión.',
     h1: 'Juega a cualquier sudoku',
@@ -308,7 +308,7 @@ export const features: Messages['features'] = {
     intro: 'Resuelto como lo haría una persona, eligiendo siempre la técnica más sencilla que avance.',
   },
   printPack: {
-    title: 'Sudoku {difficulty} para imprimir – {count} sudokus | Sudoku Haven',
+    title: 'Sudoku {difficulty} para imprimir – {count} sudokus | Sudoku Toki',
     description:
       'Imprime {count} sudokus de nivel {difficulty} gratis en hojas limpias, con las soluciones en una página aparte. Elige letra grande y sudokus por página.',
     h1: 'Sudoku {difficulty} para imprimir',
@@ -346,7 +346,7 @@ export const features: Messages['features'] = {
     h1: 'Sudoku diario',
   },
   widget: {
-    title: 'Widget de sudoku – Incrusta el sudoku diario | Sudoku Haven',
+    title: 'Widget de sudoku – Incrusta el sudoku diario | Sudoku Toki',
     description:
       'Añade un sudoku jugable a tu web con una línea de HTML. Elige tamaño, tema, dificultad e idioma y copia el código para incrustarlo.',
     h1: 'Incrusta Sudoku en tu web',
@@ -370,7 +370,7 @@ export const features: Messages['features'] = {
     iframeTitle: 'Sudoku',
   },
   kids: {
-    title: 'Sudoku para niños – Tableros de 4×4 y 6×6 | Sudoku Haven',
+    title: 'Sudoku para niños – Tableros de 4×4 y 6×6 | Sudoku Toki',
     description:
       'Sudoku gratis para niños: tableros pequeños de 4×4 y 6×6, respuestas amables y sin cronómetro. Un primer paso tranquilo hacia los puzles de lógica.',
     h1: 'Sudoku para niños',

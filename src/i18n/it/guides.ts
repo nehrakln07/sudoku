@@ -301,7 +301,7 @@ export const guides = {
   levels: {
     title: 'Livelli di difficoltà del Sudoku: come li valutiamo',
     description:
-      'Come Sudoku Haven valuta gli schemi: facile, medio, difficile ed esperto dipendono dalle tecniche richieste, non da quante cifre sono date.',
+      'Come Sudoku Toki valuta gli schemi: facile, medio, difficile ed esperto dipendono dalle tecniche richieste, non da quante cifre sono date.',
     h1: 'Livelli di difficoltà del Sudoku',
     definition:
       'I livelli di difficoltà del Sudoku descrivono quanto è difficile risolvere uno schema con la logica. Su questo sito il livello è la tecnica più difficile che lo schema richiede: il facile solo singoli, il medio aggiunge coppie e trucchi sulle linee, il difficile coppie nascoste, triplette e X-wing, l’esperto XY-wing e Swordfish. Mai dal numero di cifre date.',
@@ -342,7 +342,7 @@ export const guides = {
     faqHeading: 'Domande frequenti',
     faq: [
       {
-        question: 'Come decide Sudoku Haven se uno schema è facile o difficile?',
+        question: 'Come decide Sudoku Toki se uno schema è facile o difficile?',
         answer:
           'Un risolutore che si comporta come una persona risolve ogni schema e registra la tecnica più difficile di cui ha bisogno. Quella tecnica decide il livello, quindi la valutazione di uno schema ti dice cosa dovrai saper fare, non quanti numeri sono stampati.',
       },
@@ -368,7 +368,7 @@ export const guides = {
   about: {
     whoHeading: 'Chi realizza questo sito',
     who: [
-      'Sudoku Haven è un progetto indipendente. Non è gestito da un editore né da una rete pubblicitaria, e le guide, il generatore di schemi e il sito stesso sono costruiti insieme in un unico progetto.',
+      'Sudoku Toki è un progetto indipendente. Non è gestito da un editore né da una rete pubblicitaria, e le guide, il generatore di schemi e il sito stesso sono costruiti insieme in un unico progetto.',
       'Il sito non ha account, analisi né script pubblicitari. Tutto gira nel tuo browser e le pagine sono semplici file statici.',
     ],
     guaranteeHeading: 'La nostra garanzia: niente tentativi a caso',

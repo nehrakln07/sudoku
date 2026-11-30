@@ -137,7 +137,7 @@ export const features = {
   },
   learn: {
     index: {
-      title: 'Learn Sudoku – Step-by-Step Lessons | Sudoku Haven',
+      title: 'Learn Sudoku – Step-by-Step Lessons | Sudoku Toki',
       description:
         'Learn Sudoku technique by technique. Ten short interactive lessons with real boards and practice positions, from naked singles to swordfish.',
       h1: 'Learn Sudoku, one technique at a time',
@@ -152,7 +152,7 @@ export const features = {
       drillsText: 'Already know a technique? Sharpen it with endless positions, one technique at a time.',
     },
     lesson: {
-      title: 'Lesson {n}: {technique} – Sudoku Lesson | Sudoku Haven',
+      title: 'Lesson {n}: {technique} – Sudoku Lesson | Sudoku Toki',
       description:
         'Lesson {n} of {total}: learn the {technique} on a real board, then practise it. {summary}',
       h1: 'Lesson {n}: {technique}',
@@ -165,7 +165,7 @@ export const features = {
       strategyGuide: 'Read the full strategy guide',
     },
     practice: {
-      title: 'Practice {technique} – Sudoku Drills | Sudoku Haven',
+      title: 'Practice {technique} – Sudoku Drills | Sudoku Toki',
       description:
         'Unlimited {technique} drills built from real puzzles. Find the move, get instant feedback, never guess.',
       h1: 'Practice: {technique}',
@@ -173,7 +173,7 @@ export const features = {
       lessonLink: 'Take the lesson',
       strategyGuide: 'Read the strategy guide',
       index: {
-        title: 'Sudoku Practice – Technique Drills | Sudoku Haven',
+        title: 'Sudoku Practice – Technique Drills | Sudoku Toki',
         description:
           'Practise one Sudoku technique at a time with unlimited drills built from real puzzles, from naked singles to swordfish.',
         h1: 'Technique drills',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: 'Hints: {hints} · Mistakes: {mistakes} · Streak: {streak}',
   },
   play: {
-    title: 'Play Any Sudoku – Import, Paste or Photo | Sudoku Haven',
+    title: 'Play Any Sudoku – Import, Paste or Photo | Sudoku Toki',
     description:
       'Play any Sudoku puzzle: type or paste 81 digits, import from a photo of a printed puzzle, or open a shared link. Teaching hints and review included.',
     h1: 'Play any Sudoku puzzle',
@@ -306,7 +306,7 @@ export const features = {
     intro: 'Solved the way a person would, always choosing the simplest technique that makes progress.',
   },
   printPack: {
-    title: 'Printable {difficulty} Sudoku – {count} Puzzles | Sudoku Haven',
+    title: 'Printable {difficulty} Sudoku – {count} Puzzles | Sudoku Toki',
     description:
       'Print {count} free {difficulty} Sudoku puzzles on clean sheets, with the solutions on a separate page. Choose large print and puzzles per page.',
     h1: 'Printable {difficulty} Sudoku',
@@ -344,7 +344,7 @@ export const features = {
     h1: 'Daily Sudoku',
   },
   widget: {
-    title: 'Sudoku Widget – Embed a Daily Puzzle | Sudoku Haven',
+    title: 'Sudoku Widget – Embed a Daily Puzzle | Sudoku Toki',
     description:
       'Add a playable Sudoku to your website with one line of HTML. Choose the size, theme, difficulty and language, then copy the embed code.',
     h1: 'Embed Sudoku on your site',
@@ -368,7 +368,7 @@ export const features = {
     iframeTitle: 'Sudoku puzzle',
   },
   kids: {
-    title: 'Sudoku for Kids – Easy 4×4 and 6×6 Puzzles | Sudoku Haven',
+    title: 'Sudoku for Kids – Easy 4×4 and 6×6 Puzzles | Sudoku Toki',
     description:
       'Free Sudoku for children: small 4×4 and 6×6 boards, friendly feedback and no timer. A gentle first step into logic puzzles.',
     h1: 'Sudoku for kids',

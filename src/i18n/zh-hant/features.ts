@@ -137,7 +137,7 @@ export const features = {
   },
   learn: {
     index: {
-      title: '學數獨｜互動式教學課程｜Sudoku Haven',
+      title: '學數獨｜互動式教學課程｜Sudoku Toki',
       description:
         '學數獨從一次一種技巧開始。十堂簡短的互動課程，附真實棋盤與練習盤面，從唯一候選數一路學到劍魚。',
       h1: '學數獨：一次學一種技巧',
@@ -152,7 +152,7 @@ export const features = {
       drillsText: '已經會某種技巧了嗎？用源源不絕的盤面，一次磨練一種技巧。',
     },
     lesson: {
-      title: '第 {n} 課：{technique} – 數獨教學 | Sudoku Haven',
+      title: '第 {n} 課：{technique} – 數獨教學 | Sudoku Toki',
       description:
         '第 {n} 課，共 {total} 課：透過互動範例與五個練習盤面學會{technique}。{summary}',
       h1: '第 {n} 課：{technique}',
@@ -165,7 +165,7 @@ export const features = {
       strategyGuide: '閱讀完整解題技巧',
     },
     practice: {
-      title: '{technique}練習 – 數獨技巧練習題 | Sudoku Haven',
+      title: '{technique}練習 – 數獨技巧練習題 | Sudoku Toki',
       description:
         '以真實題目製作的{technique}無限練習題。每一題都要找出使用這個技巧的下一步，立即得到回饋，完全不用猜，越練越熟練。',
       h1: '練習：{technique}',
@@ -173,7 +173,7 @@ export const features = {
       lessonLink: '上這堂課',
       strategyGuide: '閱讀解題技巧',
       index: {
-        title: '數獨練習 – 技巧練習題 | Sudoku Haven',
+        title: '數獨練習 – 技巧練習題 | Sudoku Toki',
         description:
           '一次練習一種數獨技巧，以真實題目製作的無限練習題，從唯一候選數一路練到劍魚，立即得到回饋，越練越熟練。',
         h1: '技巧練習題',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: '提示：{hints} · 錯誤：{mistakes} · 連續天數：{streak}',
   },
   play: {
-    title: '自選數獨 – 匯入、貼上或拍照 | Sudoku Haven',
+    title: '自選數獨 – 匯入、貼上或拍照 | Sudoku Toki',
     description:
       '玩任何一題數獨：輸入或貼上 81 個數字、用照片匯入紙本題目，或打開朋友分享的連結。附教學提示與解題檢討。',
     h1: '玩任何一題數獨',
@@ -306,7 +306,7 @@ export const features = {
     intro: '像真人一樣解題，每一步都選擇能推進的最簡單技巧。',
   },
   printPack: {
-    title: '{difficulty}數獨列印｜{count} 題｜Sudoku Haven',
+    title: '{difficulty}數獨列印｜{count} 題｜Sudoku Toki',
     description:
       '列印 {count} 題免費的{difficulty}數獨，版面清爽，答案另附一頁。可選擇大字體與每頁題數，列印後隨時都能玩。',
     h1: '{difficulty}數獨列印',
@@ -344,7 +344,7 @@ export const features = {
     h1: '每日數獨',
   },
   widget: {
-    title: '數獨小工具 – 把每日數獨嵌入你的網站 | Sudoku Haven',
+    title: '數獨小工具 – 把每日數獨嵌入你的網站 | Sudoku Toki',
     description:
       '只要一行 HTML，就能在你的網站上加入可以直接玩的數獨。選擇大小、主題、難度與語言，再複製嵌入程式碼即可。',
     h1: '把數獨嵌入你的網站',
@@ -368,7 +368,7 @@ export const features = {
     iframeTitle: '數獨遊戲',
   },
   kids: {
-    title: '兒童數獨 – 簡單的 4×4 與 6×6 題目 | Sudoku Haven',
+    title: '兒童數獨 – 簡單的 4×4 與 6×6 題目 | Sudoku Toki',
     description:
       '專為孩子設計的免費數獨：小巧的 4×4 與 6×6 棋盤、親切的回饋，而且沒有計時。邁向邏輯遊戲的溫和第一步。',
     h1: '兒童數獨',

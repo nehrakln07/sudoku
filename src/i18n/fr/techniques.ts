@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Singleton nu',
     summary: 'Une case où un seul chiffre est encore possible.',
-    title: 'Singleton nu – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Singleton nu – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez le singleton nu, la première technique du Sudoku : repérez une case qui n’admet qu’un seul chiffre, avec schéma et conseils.',
     intro: [
       'Un singleton nu est une case vide qui n’a plus qu’un seul candidat. Tous les autres chiffres figurent déjà dans sa ligne, sa colonne ou sa boîte : le chiffre restant n’a donc pas d’autre choix que d’y aller.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Singleton caché',
     summary: 'Un chiffre qui n’a qu’une seule case possible dans une ligne, une colonne ou une boîte.',
-    title: 'Singleton caché – Technique de Sudoku | Sudoku Haven',
+    title: 'Singleton caché – Technique de Sudoku | Sudoku Toki',
     description: 'Découvrez le singleton caché : trouvez l’unique case où un chiffre peut aller dans une ligne, une colonne ou une boîte, avec schéma et conseils.',
     intro: [
       'Un singleton caché est un chiffre qui ne peut aller que dans une seule case d’une ligne, d’une colonne ou d’une boîte, même si cette case a encore plusieurs candidats. Le chiffre se dissimule parmi les autres notes.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Paire nue',
     summary: 'Deux cases d’une zone qui partagent les deux mêmes candidats.',
-    title: 'Paire nue – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Paire nue – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez la paire nue : deux cases aux deux mêmes candidats permettent d’éliminer ces chiffres ailleurs dans la zone. Schéma et conseils.',
     intro: [
       'Une paire nue est formée de deux cases d’une même ligne, colonne ou boîte qui contiennent exactement les deux mêmes candidats. Ces deux chiffres doivent occuper ces deux cases, ils ne peuvent donc aller nulle part ailleurs dans la zone.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Paire pointante',
     summary: 'Un chiffre cantonné à une seule ligne ou colonne à l’intérieur d’une boîte.',
-    title: 'Paire pointante – Technique de Sudoku | Sudoku Haven',
+    title: 'Paire pointante – Technique de Sudoku | Sudoku Toki',
     description: 'Découvrez les paires et triplets pointants : quand un chiffre d’une boîte est limité à une ligne, éliminez-le du reste de cette ligne.',
     intro: [
       'Une paire pointante apparaît quand tous les candidats d’un chiffre à l’intérieur d’une boîte se trouvent sur une même ligne ou une même colonne. Le chiffre doit tomber sur cette ligne dans la boîte : il ne peut donc pas figurer sur la même ligne en dehors de la boîte.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Réduction ligne-boîte',
     summary: 'Un chiffre d’une ligne ou d’une colonne confiné à une seule boîte.',
-    title: 'Réduction ligne-boîte – Technique de Sudoku | Sudoku Haven',
+    title: 'Réduction ligne-boîte – Technique de Sudoku | Sudoku Toki',
     description: 'Découvrez la réduction ligne-boîte : quand un chiffre d’une ligne ou colonne est limité à une boîte, éliminez-le du reste de cette boîte.',
     intro: [
       'La réduction ligne-boîte (box-line reduction en anglais) fonctionne dans le sens inverse de la paire pointante. Si tous les candidats d’un chiffre dans une ligne ou une colonne se trouvent dans une seule boîte, ce chiffre est forcément dans cette boîte : on peut donc l’effacer des autres cases de la boîte.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Paire cachée',
     summary: 'Deux chiffres qui ne tiennent que dans les deux mêmes cases d’une zone.',
-    title: 'Paire cachée – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Paire cachée – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez la paire cachée : deux chiffres qui n’apparaissent que dans deux cases d’une zone permettent d’en effacer tous les autres candidats.',
     intro: [
       'Une paire cachée est formée de deux chiffres qui, dans une zone, ne peuvent aller que dans les deux mêmes cases. Ces cases doivent contenir ces deux chiffres : tous leurs autres candidats peuvent donc être supprimés.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Triplet nu',
     summary: 'Trois cases d’une zone dont les candidats ne proviennent que de trois chiffres.',
-    title: 'Triplet nu – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Triplet nu – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez le triplet nu : trois cases qui se partagent trois candidats permettent d’éliminer ces chiffres du reste de la zone. Schéma inclus.',
     intro: [
       'Un triplet nu est formé de trois cases d’une même zone dont les candidats, pris ensemble, ne représentent que trois chiffres. Chaque case n’a pas besoin de contenir les trois. Par exemple, les cases peuvent contenir 1/5, 5/9 et 1/9.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-Wing',
     summary: 'Un rectangle formé par un chiffre sur deux lignes et deux colonnes.',
-    title: 'X-Wing – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'X-Wing – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez le X-Wing : un chiffre limité aux deux mêmes colonnes dans deux lignes peut être éliminé du reste de ces colonnes.',
     intro: [
       'Un X-Wing concerne un seul chiffre et quatre cases qui dessinent un rectangle. Si, dans deux lignes, le chiffre ne peut aller que dans les deux mêmes colonnes, il occupera deux coins opposés du rectangle. Dans les deux cas, chacune de ces colonnes reçoit le chiffre dans l’une des deux lignes.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-Wing',
     summary: 'Une case pivot et deux pinces qui forcent un chiffre commun à disparaître.',
-    title: 'XY-Wing – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'XY-Wing – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez le XY-Wing : un motif de trois cases à deux candidats chacune qui élimine un chiffre des cases voyant les deux pinces.',
     intro: [
       'Un XY-Wing utilise trois cases qui ont chacune exactement deux candidats. Le pivot contient X et Y. Une première pince, qui voit le pivot, contient X et Z. L’autre pince, qui voit aussi le pivot, contient Y et Z.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Espadon',
     summary: 'Un X-Wing étendu à trois lignes et trois colonnes.',
-    title: 'Espadon – Technique de Sudoku expliquée | Sudoku Haven',
+    title: 'Espadon – Technique de Sudoku expliquée | Sudoku Toki',
     description: 'Découvrez l’espadon (swordfish) : un motif sur trois lignes qui élimine un chiffre du reste de trois colonnes.',
     intro: [
       'L’espadon (swordfish en anglais) étend le X-Wing à trois lignes. Pour un chiffre donné, prenez trois lignes où il a deux ou trois candidats, tous situés dans les trois mêmes colonnes. Le chiffre doit occuper une case dans chaque ligne, et il utilisera donc les trois colonnes.',

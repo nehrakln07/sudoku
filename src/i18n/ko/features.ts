@@ -137,7 +137,7 @@ export const features = {
   },
   learn: {
     index: {
-      title: '스도쿠 배우기 – 단계별 레슨 | Sudoku Haven',
+      title: '스도쿠 배우기 – 단계별 레슨 | Sudoku Toki',
       description:
         '기법 하나씩 스도쿠를 배워 보세요. 실제 판과 연습 문제로 구성된 짧은 대화형 레슨 열 개, 네이키드 싱글부터 스워드피시까지 있어요.',
       h1: '스도쿠, 기법 하나씩 배우기',
@@ -152,7 +152,7 @@ export const features = {
       drillsText: '이미 아는 기법이 있나요? 끝없이 나오는 문제로 기법 하나씩 더 날카롭게 다듬어 보세요.',
     },
     lesson: {
-      title: '레슨 {n}: {technique} – 스도쿠 레슨 | Sudoku Haven',
+      title: '레슨 {n}: {technique} – 스도쿠 레슨 | Sudoku Toki',
       description:
         '{total}개 중 {n}번째 레슨, {technique}: 대화형 예제와 연습 문제 다섯 개로 배워 보세요. {summary}',
       h1: '레슨 {n}: {technique}',
@@ -165,7 +165,7 @@ export const features = {
       strategyGuide: '전체 전략 가이드 읽기',
     },
     practice: {
-      title: '{technique} 연습 – 스도쿠 반복 훈련 | Sudoku Haven',
+      title: '{technique} 연습 – 스도쿠 반복 훈련 | Sudoku Toki',
       description:
         '{technique} 반복 연습을 무제한으로 제공해요. 실제 퍼즐로 만든 문제에서 수를 찾고 바로 피드백을 받아요. 찍을 필요는 없어요.',
       h1: '연습: {technique}',
@@ -173,7 +173,7 @@ export const features = {
       lessonLink: '레슨 보기',
       strategyGuide: '전략 가이드 읽기',
       index: {
-        title: '스도쿠 연습 – 기법별 반복 훈련 | Sudoku Haven',
+        title: '스도쿠 연습 – 기법별 반복 훈련 | Sudoku Toki',
         description:
           '실제 퍼즐로 만든 무제한 문제로 스도쿠 기법을 하나씩 연습하세요. 네이키드 싱글부터 스워드피시까지 모두 있어요.',
         h1: '기법 반복 훈련',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: '힌트: {hints} · 실수: {mistakes} · 연속: {streak}',
   },
   play: {
-    title: '원하는 스도쿠 플레이 – 붙여넣기, 사진 | Sudoku Haven',
+    title: '원하는 스도쿠 플레이 – 붙여넣기, 사진 | Sudoku Toki',
     description:
       '원하는 스도쿠를 플레이하세요. 81자를 입력하거나 붙여넣고, 인쇄된 퍼즐 사진을 가져오거나 공유 링크를 열 수 있어요. 힌트와 리뷰도 지원해요.',
     h1: '원하는 스도쿠 플레이',
@@ -306,7 +306,7 @@ export const features = {
     intro: '사람이 푸는 방식으로, 진전이 있는 가장 쉬운 기법을 항상 먼저 골라 풀었어요.',
   },
   printPack: {
-    title: '{difficulty} 스도쿠 인쇄 – 퍼즐 {count}개 | Sudoku Haven',
+    title: '{difficulty} 스도쿠 인쇄 – 퍼즐 {count}개 | Sudoku Toki',
     description:
       '무료 {difficulty} 스도쿠 퍼즐 {count}개를 깔끔한 용지에 인쇄하세요. 정답은 별도 페이지로 나오고, 큰 글씨와 한 장당 퍼즐 수도 고를 수 있어요.',
     h1: '{difficulty} 스도쿠 인쇄',
@@ -344,7 +344,7 @@ export const features = {
     h1: '오늘의 스도쿠',
   },
   widget: {
-    title: '스도쿠 위젯 – 내 사이트에 퍼즐 넣기 | Sudoku Haven',
+    title: '스도쿠 위젯 – 내 사이트에 퍼즐 넣기 | Sudoku Toki',
     description:
       '내 웹사이트에 HTML 한 줄로 플레이 가능한 스도쿠를 추가하세요. 크기, 테마, 난이도, 언어를 고르고 삽입 코드를 복사하면 돼요.',
     h1: '내 사이트에 스도쿠 삽입하기',
@@ -368,7 +368,7 @@ export const features = {
     iframeTitle: '스도쿠 퍼즐',
   },
   kids: {
-    title: '어린이 스도쿠 – 쉬운 4×4, 6×6 퍼즐 | Sudoku Haven',
+    title: '어린이 스도쿠 – 쉬운 4×4, 6×6 퍼즐 | Sudoku Toki',
     description:
       '어린이를 위한 무료 스도쿠예요. 작은 4×4, 6×6 판과 친절한 피드백, 타이머 없는 편안한 논리 퍼즐 첫걸음이에요.',
     h1: '어린이 스도쿠',

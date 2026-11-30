@@ -1,5 +1,5 @@
 export const howTo = {
-  title: 'Règles du Sudoku – Comment jouer, exemples | Sudoku Haven',
+  title: 'Règles du Sudoku – Comment jouer, exemples | Sudoku Toki',
   description:
     'Apprenez à jouer au Sudoku en quelques minutes : les règles, des exemples illustrés et une méthode simple pour trouver vos premiers chiffres.',
   h1: 'Comment jouer au Sudoku',

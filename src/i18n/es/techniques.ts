@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Candidato único',
     summary: 'Una casilla donde solo cabe ya un dígito.',
-    title: 'Candidato único – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Candidato único – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende el candidato único, la primera técnica de sudoku: cómo reconocer una casilla con un solo dígito posible, con diagrama y consejos.',
     intro: [
       'Un candidato único (en inglés, naked single) es una casilla vacía a la que solo le queda un candidato. Todos los demás dígitos ya están en su fila, columna o caja, así que el que queda tiene que ir ahí.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Único oculto',
     summary: 'Un dígito que solo tiene una casilla posible en una fila, columna o caja.',
-    title: 'Único oculto – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Único oculto – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende el único oculto: cómo encontrar la única casilla donde cabe un dígito en una fila, columna o caja, con diagrama y consejos.',
     intro: [
       'Un único oculto (hidden single, o también número único) es un dígito que cabe en una sola casilla de una fila, columna o caja, aunque esa casilla todavía tenga varios candidatos. El dígito está escondido entre las demás notas.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Pareja desnuda',
     summary: 'Dos casillas de una región que comparten los mismos dos candidatos.',
-    title: 'Pareja desnuda – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Pareja desnuda – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende la pareja desnuda: cómo dos casillas con los mismos dos candidatos te permiten eliminar esos dígitos en el resto de la región.',
     intro: [
       'Una pareja desnuda (naked pair) son dos casillas de la misma fila, columna o caja que contienen exactamente los mismos dos candidatos. Esos dos dígitos tienen que ocupar esas dos casillas, así que no pueden ir en ningún otro sitio de la región.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Pareja apuntadora',
     summary: 'Un dígito limitado a una fila o columna dentro de una caja.',
-    title: 'Pareja apuntadora – Técnica de sudoku | Sudoku Haven',
+    title: 'Pareja apuntadora – Técnica de sudoku | Sudoku Toki',
     description: 'Aprende las parejas y tríos apuntadores: cuando un dígito de una caja se limita a una línea, puedes eliminarlo del resto de esa línea.',
     intro: [
       'Una pareja apuntadora (pointing pair) aparece cuando todos los candidatos de un dígito dentro de una caja están en una misma fila o columna. El dígito tiene que caer en esa línea dentro de la caja, así que no puede estar en la misma línea fuera de la caja.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Reducción caja-línea',
     summary: 'Un dígito de una fila o columna limitado a una sola caja.',
-    title: 'Reducción caja-línea – Técnica de sudoku | Sudoku Haven',
+    title: 'Reducción caja-línea – Técnica de sudoku | Sudoku Toki',
     description: 'Aprende la reducción caja-línea: cuando un dígito de una fila o columna se limita a una caja, elimínalo del resto de esa caja.',
     intro: [
       'La reducción caja-línea (box-line reduction), también llamada reclamación, funciona en sentido contrario a una pareja apuntadora. Si todos los candidatos de un dígito en una fila o columna están dentro de una caja, ese dígito tiene que estar en esa caja, así que se puede eliminar de las demás casillas de la caja.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Pareja oculta',
     summary: 'Dos dígitos que solo caben en las mismas dos casillas de una región.',
-    title: 'Pareja oculta – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Pareja oculta – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende la pareja oculta: dos dígitos que aparecen en solo dos casillas de una región te permiten limpiar los demás candidatos de esas casillas.',
     intro: [
       'Una pareja oculta (hidden pair) son dos dígitos que, dentro de una región, solo pueden ir en las mismas dos casillas. Esas casillas tienen que contener esos dos dígitos, así que se puede eliminar cualquier otro candidato que tengan.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Trío desnudo',
     summary: 'Tres casillas de una región cuyos candidatos salen de solo tres dígitos.',
-    title: 'Trío desnudo – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Trío desnudo – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende el trío desnudo: tres casillas que comparten tres candidatos te permiten eliminar esos dígitos del resto de la región.',
     intro: [
       'Un trío desnudo (naked triple) son tres casillas de una región cuyos candidatos, tomados en conjunto, son solo tres dígitos. No hace falta que cada casilla tenga los tres. Por ejemplo, las casillas podrían tener 1/5, 5/9 y 1/9.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-Wing',
     summary: 'Un rectángulo de un mismo dígito en dos filas y dos columnas.',
-    title: 'X-Wing – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'X-Wing – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende el X-Wing: cómo un dígito limitado a las mismas dos columnas en dos filas te permite eliminarlo del resto de esas columnas.',
     intro: [
       'El X-Wing (literalmente, ala en X; en la comunidad hispanohablante se usa el nombre inglés) trabaja con un dígito y cuatro casillas que forman un rectángulo. Si en dos filas el dígito solo puede ir en las mismas dos columnas, tiene que ocupar dos esquinas opuestas del rectángulo. De cualquier modo, cada una de esas columnas recibe el dígito en una de las dos filas.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-Wing',
     summary: 'Un pivote y dos pinzas que obligan a un dígito común a salir de escena.',
-    title: 'XY-Wing – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'XY-Wing – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende el XY-Wing: un patrón de tres casillas con dos candidatos cada una que permite eliminar un dígito de las casillas que ven ambas pinzas.',
     intro: [
       'Un XY-Wing (también conocido por su nombre inglés, que es el usado en español) emplea tres casillas con exactamente dos candidatos cada una. El pivote contiene X e Y. Una pinza, que ve al pivote, contiene X y Z. La otra pinza, que también ve al pivote, contiene Y y Z.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Pez espada',
     summary: 'Un X-Wing ampliado a tres filas y tres columnas.',
-    title: 'Pez espada – Técnica de sudoku explicada | Sudoku Haven',
+    title: 'Pez espada – Técnica de sudoku explicada | Sudoku Toki',
     description: 'Aprende el pez espada (swordfish): un patrón de tres filas para un dígito que lo elimina del resto de tres columnas.',
     intro: [
       'El pez espada (swordfish en inglés, un nombre que también se usa mucho) amplía el X-Wing a tres líneas. Para un dígito, toma tres filas donde tenga dos o tres candidatos, todos dentro de las mismas tres columnas. El dígito tiene que ocupar una casilla en cada fila, así que agotará las tres columnas.',

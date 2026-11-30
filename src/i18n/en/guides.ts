@@ -301,7 +301,7 @@ export const guides = {
   levels: {
     title: 'Sudoku Difficulty Levels Explained: How We Rate Puzzles',
     description:
-      'How Sudoku Haven rates puzzles: easy, medium, hard and expert are defined by the techniques they need, not by how many numbers are given.',
+      'How Sudoku Toki rates puzzles: easy, medium, hard and expert are defined by the techniques they need, not by how many numbers are given.',
     h1: 'Sudoku Difficulty Levels Explained',
     definition:
       'Sudoku difficulty levels describe how hard a puzzle is to solve by logic. On this site a puzzle’s level is the hardest technique it requires: easy needs only singles, medium adds pairs and line tricks, hard adds hidden pairs, triples and the X-wing, and expert adds the XY-wing and swordfish. Level is never set by clue count.',
@@ -342,7 +342,7 @@ export const guides = {
     faqHeading: 'Frequently asked questions',
     faq: [
       {
-        question: 'How does Sudoku Haven decide if a puzzle is easy or hard?',
+        question: 'How does Sudoku Toki decide if a puzzle is easy or hard?',
         answer:
           'A solver that behaves like a person solves each puzzle and records the hardest technique it needs. That technique decides the level, so a puzzle’s rating tells you what you will need to know, not how many numbers are printed.',
       },
@@ -368,7 +368,7 @@ export const guides = {
   about: {
     whoHeading: 'Who makes this site',
     who: [
-      'Sudoku Haven is an independent project. It is not run by a publisher or an advertising network, and the guides, the puzzle generator and the site itself are built together in one project.',
+      'Sudoku Toki is an independent project. It is not run by a publisher or an advertising network, and the guides, the puzzle generator and the site itself are built together in one project.',
       'The site has no accounts, no analytics and no advertising scripts. Everything runs in your browser and the pages are plain static files.',
     ],
     guaranteeHeading: 'The no-guessing guarantee',

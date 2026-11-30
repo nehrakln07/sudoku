@@ -302,7 +302,7 @@ export const guides = {
   levels: {
     title: 'Niveaux de difficulté du Sudoku expliqués',
     description:
-      'Comment Sudoku Haven note les grilles : facile, moyen, difficile et expert se définissent par les techniques exigées, non par le nombre de chiffres donnés.',
+      'Comment Sudoku Toki note les grilles : facile, moyen, difficile et expert se définissent par les techniques exigées, non par le nombre de chiffres donnés.',
     h1: 'Les niveaux de difficulté du Sudoku expliqués',
     definition:
       'Le niveau de difficulté d’une grille de Sudoku mesure l’effort de logique nécessaire. Ici, c’est la technique la plus difficile qu’exige la grille : singletons pour le facile, paires et astuces de lignes pour le moyen, paires cachées, triplets et X-Wing pour le difficile, XY-Wing et espadon pour l’expert. Le nombre de chiffres de départ n’y entre pas.',
@@ -343,7 +343,7 @@ export const guides = {
     faqHeading: 'Questions fréquentes',
     faq: [
       {
-        question: 'Comment Sudoku Haven décide-t-il si une grille est facile ou difficile ?',
+        question: 'Comment Sudoku Toki décide-t-il si une grille est facile ou difficile ?',
         answer:
           'Un solveur qui se comporte comme une personne résout chaque grille et note la technique la plus difficile dont il a besoin. Cette technique détermine le niveau : la note d’une grille vous dit ce qu’il faudra savoir faire, et non combien de chiffres sont imprimés.',
       },
@@ -369,7 +369,7 @@ export const guides = {
   about: {
     whoHeading: 'Qui fait ce site',
     who: [
-      'Sudoku Haven est un projet indépendant. Il n’est géré ni par un éditeur ni par un réseau publicitaire, et les guides, le générateur de grilles et le site lui-même sont conçus ensemble dans un seul projet.',
+      'Sudoku Toki est un projet indépendant. Il n’est géré ni par un éditeur ni par un réseau publicitaire, et les guides, le générateur de grilles et le site lui-même sont conçus ensemble dans un seul projet.',
       'Le site n’a ni compte, ni outil d’analyse, ni script publicitaire. Tout s’exécute dans votre navigateur et les pages sont de simples fichiers statiques.',
     ],
     guaranteeHeading: 'La garantie sans devinette',

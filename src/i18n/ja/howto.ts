@@ -1,5 +1,5 @@
 export const howTo = {
-  title: 'ナンプレの遊び方｜ルールと例題｜Sudoku Haven',
+  title: 'ナンプレの遊び方｜ルールと例題｜Sudoku Toki',
   description:
     'ナンプレの遊び方を数分で学べます。ルール、図つきの例題、最初の一手を見つける簡単な方法と、初心者向けのコツを紹介します。',
   h1: 'ナンプレの遊び方',

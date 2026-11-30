@@ -138,7 +138,7 @@ export const features = {
   },
   learn: {
     index: {
-      title: 'Nauka sudoku – lekcje krok po kroku | Sudoku Haven',
+      title: 'Nauka sudoku – lekcje krok po kroku | Sudoku Toki',
       description:
         'Nauka sudoku technika po technice: dziesięć krótkich, interaktywnych lekcji z prawdziwymi planszami i ćwiczeniami, od pojedynczego kandydata po Swordfisha.',
       h1: 'Nauka sudoku, jedna technika po drugiej',
@@ -153,7 +153,7 @@ export const features = {
       drillsText: 'Znasz już technikę? Szlifuj ją na niekończących się pozycjach, po jednej technice naraz.',
     },
     lesson: {
-      title: 'Lekcja {n}: {technique} – nauka sudoku | Sudoku Haven',
+      title: 'Lekcja {n}: {technique} – nauka sudoku | Sudoku Toki',
       description:
         'Lekcja {n} z {total}: „{technique}” – przykład i pięć pozycji do ćwiczeń. {summary}',
       h1: 'Lekcja {n}: {technique}',
@@ -166,7 +166,7 @@ export const features = {
       strategyGuide: 'Przeczytaj pełny poradnik',
     },
     practice: {
-      title: 'Ćwiczenia sudoku: {technique} | Sudoku Haven',
+      title: 'Ćwiczenia sudoku: {technique} | Sudoku Toki',
       description:
         'Nieograniczone ćwiczenia techniki „{technique}” na prawdziwych sudoku. Znajdź ruch, dostań natychmiastową informację zwrotną i nigdy nie zgaduj.',
       h1: 'Ćwiczenia: {technique}',
@@ -174,7 +174,7 @@ export const features = {
       lessonLink: 'Przejdź lekcję',
       strategyGuide: 'Przeczytaj poradnik',
       index: {
-        title: 'Ćwiczenia sudoku – trening technik | Sudoku Haven',
+        title: 'Ćwiczenia sudoku – trening technik | Sudoku Toki',
         description:
           'Ćwicz jedną technikę sudoku naraz na nieograniczonych zestawach z prawdziwych łamigłówek, od pojedynczego kandydata po Swordfisha.',
         h1: 'Ćwiczenia technik',
@@ -233,7 +233,7 @@ export const features = {
     dailyCounts: 'Podpowiedzi: {hints} · Błędy: {mistakes} · Seria: {streak}',
   },
   play: {
-    title: 'Dowolne sudoku – import, wklejanie, zdjęcie | Sudoku Haven',
+    title: 'Dowolne sudoku – import, wklejanie, zdjęcie | Sudoku Toki',
     description:
       'Zagraj w dowolne sudoku: wpisz lub wklej 81 cyfr, zaimportuj je ze zdjęcia albo otwórz link. Z podpowiedziami uczącymi i przeglądem rozwiązania.',
     h1: 'Zagraj w dowolne sudoku',
@@ -308,7 +308,7 @@ export const features = {
   },
   printPack: {
     title:
-      'Sudoku do druku ({difficulty}) – {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}} | Sudoku Haven',
+      'Sudoku do druku ({difficulty}) – {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}} | Sudoku Toki',
     description:
       'Wydrukuj darmowe sudoku, poziom: {difficulty}. W zestawie {count, plural, one {# łamigłówka} few {# łamigłówki} many {# łamigłówek} other {# łamigłówki}}, rozwiązania na osobnej stronie i opcja dużego druku.',
     h1: 'Sudoku do druku: {difficulty}',
@@ -347,7 +347,7 @@ export const features = {
     h1: 'Sudoku dnia',
   },
   widget: {
-    title: 'Widget sudoku – osadź sudoku dnia na stronie | Sudoku Haven',
+    title: 'Widget sudoku – osadź sudoku dnia na stronie | Sudoku Toki',
     description:
       'Dodaj grywalne sudoku do swojej strony jedną linijką HTML. Wybierz rozmiar, motyw, poziom i język, a potem skopiuj kod do osadzenia.',
     h1: 'Osadź sudoku na swojej stronie',
@@ -371,7 +371,7 @@ export const features = {
     iframeTitle: 'Sudoku',
   },
   kids: {
-    title: 'Sudoku dla dzieci – łatwe plansze 4×4 i 6×6 | Sudoku Haven',
+    title: 'Sudoku dla dzieci – łatwe plansze 4×4 i 6×6 | Sudoku Toki',
     description:
       'Darmowe sudoku dla dzieci: małe plansze 4×4 i 6×6, przyjazne komunikaty i brak zegara. Łagodny pierwszy krok w świat łamigłówek logicznych.',
     h1: 'Sudoku dla dzieci',

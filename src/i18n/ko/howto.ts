@@ -1,5 +1,5 @@
 export const howTo = {
-  title: '스도쿠 하는 법 – 규칙과 예시 | Sudoku Haven',
+  title: '스도쿠 하는 법 – 규칙과 예시 | Sudoku Toki',
   description:
     '스도쿠 하는 법을 몇 분 만에 익혀 보세요. 규칙과 그림 예시, 첫 수를 찾는 쉬운 방법과 초보자를 위한 팁을 알려 드려요.',
   h1: '스도쿠 하는 법',

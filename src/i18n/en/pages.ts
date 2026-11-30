@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Sudoku Online – Play Free Sudoku Puzzles | Sudoku Haven',
+    title: 'Sudoku Online – Play Free Sudoku Puzzles | Sudoku Toki',
     description:
       'Play sudoku online for free with a fresh puzzle every time. Notes, hints, a daily puzzle and four levels. No sign-up, and it works offline.',
     h1: 'Play Free Sudoku Online',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: 'A calm place to play Sudoku',
         paragraphs: [
-          'Sudoku Haven gives you a clean board, a fast start and nothing in the way. The puzzle above is a medium one, a good middle ground if you know the rules but still want to think. When you finish, press New puzzle for another. Thousands are waiting at every level.',
+          'Sudoku Toki gives you a clean board, a fast start and nothing in the way. The puzzle above is a medium one, a good middle ground if you know the rules but still want to think. When you finish, press New puzzle for another. Thousands are waiting at every level.',
           'Every puzzle has exactly one solution and can be solved by logic alone, so you never need to guess. If you get stuck, the Hint button fills one correct cell and names the technique that finds it. That makes it a small lesson instead of a spoiler.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Is Sudoku Haven really free?',
+        question: 'Is Sudoku Toki really free?',
         answer: 'Yes. There are no accounts, no paywalls and no limit on how many puzzles you can play.',
       },
       {
@@ -49,7 +49,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Easy Sudoku – Free Beginner Puzzles | Sudoku Haven',
+      title: 'Easy Sudoku – Free Beginner Puzzles | Sudoku Toki',
       description:
         'Play easy Sudoku online for free. Beginner-friendly puzzles that only need basic singles, with notes, hints and automatic saving.',
       h1: 'Easy Sudoku',
@@ -85,7 +85,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Medium Sudoku – Free Online Puzzles | Sudoku Haven',
+      title: 'Medium Sudoku – Free Online Puzzles | Sudoku Toki',
       description:
         'Play medium Sudoku online for free. Puzzles that need naked pairs, pointing pairs and box-line reduction, with notes, hints and saved progress.',
       h1: 'Medium Sudoku',
@@ -122,7 +122,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Hard Sudoku – Challenging Free Puzzles | Sudoku Haven',
+      title: 'Hard Sudoku – Challenging Free Puzzles | Sudoku Toki',
       description:
         'Play hard Sudoku online for free. Puzzles that require hidden pairs, naked triples and X-wing. Notes, undo, hints and automatic saving included.',
       h1: 'Hard Sudoku',
@@ -159,7 +159,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Expert Sudoku – The Hardest Free Puzzles | Sudoku Haven',
+      title: 'Expert Sudoku – The Hardest Free Puzzles | Sudoku Toki',
       description:
         'Play expert Sudoku online for free. The toughest puzzles, built around swordfish, XY-wing and deeper logic. Hints, notes and saved progress.',
       h1: 'Expert Sudoku',
@@ -197,7 +197,7 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Daily Sudoku – Today’s Puzzle | Sudoku Haven',
+    title: 'Daily Sudoku – Today’s Puzzle | Sudoku Toki',
     description:
       'Today’s free daily Sudoku, the same puzzle for every player. Keep your streak going and browse the archive of past daily puzzles.',
     h1: 'Daily Sudoku',
@@ -234,7 +234,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Daily Sudoku for {date} | Sudoku Haven',
+    title: 'Daily Sudoku for {date} | Sudoku Toki',
     description: 'Play the {difficulty} daily Sudoku from {date}. Free, with notes, hints and saved progress, and the same grid every player got that day.',
     h1: 'Daily Sudoku, {date}',
     lead: 'The {difficulty} puzzle from {weekday}. Archive puzzles never change.',
@@ -290,7 +290,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Sudoku Solver – Step-by-Step Solutions | Sudoku Haven',
+    title: 'Sudoku Solver – Step-by-Step Solutions | Sudoku Toki',
     description:
       'Enter any Sudoku puzzle and get the solution with step-by-step explanations of every technique used. Free, instant and private.',
     h1: 'Sudoku Solver',
@@ -326,7 +326,7 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Printable Sudoku – Free Puzzles to Print | Sudoku Haven',
+    title: 'Printable Sudoku – Free Puzzles to Print | Sudoku Toki',
     description:
       'Print free Sudoku puzzles at any difficulty. Choose a level and how many puzzles per page, with solutions on a separate page.',
     h1: 'Printable Sudoku',
@@ -349,14 +349,14 @@ export const pages = {
     },
   },
   about: {
-    title: 'About Sudoku Haven | Sudoku Haven',
-    description: 'Why Sudoku Haven exists, how its puzzles are made and rated, and what it does and does not do with your data.',
-    h1: 'About Sudoku Haven',
+    title: 'About Sudoku Toki | Sudoku Toki',
+    description: 'Why Sudoku Toki exists, how its puzzles are made and rated, and what it does and does not do with your data.',
+    h1: 'About Sudoku Toki',
     sections: [
       {
         heading: 'What this site is',
         paragraphs: [
-          'Sudoku Haven is a fast, free Sudoku site. It has no accounts, no pop-ups and no waiting for a puzzle to load. Everything runs in your browser, and the pages are plain static files.',
+          'Sudoku Toki is a fast, free Sudoku site. It has no accounts, no pop-ups and no waiting for a puzzle to load. Everything runs in your browser, and the pages are plain static files.',
         ],
       },
       {
@@ -375,15 +375,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: 'Privacy Policy | Sudoku Haven',
-    description: 'Sudoku Haven collects no personal data. Learn what is stored on your device and why there are no trackers or accounts.',
+    title: 'Privacy Policy | Sudoku Toki',
+    description: 'Sudoku Toki collects no personal data. Learn what is stored on your device and why there are no trackers or accounts.',
     h1: 'Privacy Policy',
     updated: 'Last updated: 29 November 2026',
     sections: [
       {
         heading: 'The short version',
         paragraphs: [
-          'Sudoku Haven does not collect, sell or share personal data. There are no accounts, no analytics scripts, no advertising scripts and no cookies set by this site.',
+          'Sudoku Toki does not collect, sell or share personal data. There are no accounts, no analytics scripts, no advertising scripts and no cookies set by this site.',
         ],
       },
       {
@@ -408,14 +408,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: 'Page not found | Sudoku Haven',
+    title: 'Page not found | Sudoku Toki',
     description: 'The page you were looking for does not exist.',
     h1: 'Page not found',
     text: 'We could not find that page. It may have moved, or the address may have a typo.',
     link: 'Play Sudoku instead',
   },
   strategyIndex: {
-    title: 'Sudoku Strategy Guides – All Techniques | Sudoku Haven',
+    title: 'Sudoku Strategy Guides – All Techniques | Sudoku Toki',
     description:
       'Learn every Sudoku technique from naked singles to swordfish. Step-by-step guides with diagrams, ordered from easy to expert.',
     h1: 'Sudoku Strategy Guides',

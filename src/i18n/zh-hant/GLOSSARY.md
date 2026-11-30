@@ -3,7 +3,7 @@
 Game name: 數獨
 
 Written for Taiwan: Traditional characters, Taiwan vocabulary, full-width punctuation 「」，。！？：、 and ASCII digits 1-9.
-The site name "Sudoku Haven" stays in Latin letters. Search phrases the copy is written around: 線上數獨, 免費數獨, 數獨玩法, 數獨遊戲,
+The site name "Sudoku Toki" stays in Latin letters. Search phrases the copy is written around: 線上數獨, 免費數獨, 數獨玩法, 數獨遊戲,
 簡單／中等／困難／專家數獨, 數獨列印, 數獨解題, 每日數獨.
 
 ## Core terms

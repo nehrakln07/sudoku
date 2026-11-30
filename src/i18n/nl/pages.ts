@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Sudoku Online – Gratis Sudoku Spelen | Sudoku Haven',
+    title: 'Sudoku Online – Gratis Sudoku Spelen | Sudoku Toki',
     description:
       'Speel gratis sudoku online met elke keer een verse puzzel. Met notities, hints, een dagelijkse sudoku en vier niveaus. Zonder account, ook offline.',
     h1: 'Gratis Sudoku Online Spelen',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: 'Een rustige plek om sudoku te spelen',
         paragraphs: [
-          'Sudoku Haven geeft je een overzichtelijk bord, een snelle start en niets dat in de weg zit. De puzzel hierboven is een gemiddelde sudoku, een mooie middenweg als je de regels kent maar toch wilt nadenken. Ben je klaar, kies dan Nieuwe puzzel voor de volgende. Op elk niveau liggen duizenden puzzels klaar.',
+          'Sudoku Toki geeft je een overzichtelijk bord, een snelle start en niets dat in de weg zit. De puzzel hierboven is een gemiddelde sudoku, een mooie middenweg als je de regels kent maar toch wilt nadenken. Ben je klaar, kies dan Nieuwe puzzel voor de volgende. Op elk niveau liggen duizenden puzzels klaar.',
           'Elke puzzel heeft precies één oplossing en is met logica op te lossen, dus gokken hoeft nooit. Zit je vast, dan vult de knop Hint één juist vakje in en noemt de techniek die het vindt. Zo leer je er iets van in plaats van dat het spannende gewoon wordt verklapt.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Is Sudoku Haven echt gratis?',
+        question: 'Is Sudoku Toki echt gratis?',
         answer: 'Ja. Er zijn geen accounts, geen betaalmuren en geen limiet op het aantal puzzels dat je kunt spelen.',
       },
       {
@@ -49,7 +49,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku Makkelijk – Gratis Beginnerspuzzels | Sudoku Haven',
+      title: 'Sudoku Makkelijk – Gratis Beginnerspuzzels | Sudoku Toki',
       description:
         'Sudoku makkelijk en gratis online spelen: puzzels voor beginners met alleen basis-singles, met notities, hints en automatisch opslaan.',
       h1: 'Makkelijke Sudoku',
@@ -85,7 +85,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Sudoku Gemiddeld – Gratis Online Puzzels | Sudoku Haven',
+      title: 'Sudoku Gemiddeld – Gratis Online Puzzels | Sudoku Toki',
       description:
         'Sudoku gemiddeld online en gratis spelen. Puzzels met naakte paren, wijzende paren en blok-lijnreductie, met notities, hints en opgeslagen voortgang.',
       h1: 'Gemiddelde Sudoku',
@@ -122,7 +122,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku Moeilijk – Uitdagende Gratis Puzzels | Sudoku Haven',
+      title: 'Sudoku Moeilijk – Uitdagende Gratis Puzzels | Sudoku Toki',
       description:
         'Sudoku moeilijk online en gratis spelen. Puzzels met verborgen paren, naakte drietallen en X-wing, inclusief notities, ongedaan maken, hints en opslaan.',
       h1: 'Moeilijke Sudoku',
@@ -159,7 +159,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku Expert – De Zwaarste Gratis Puzzels | Sudoku Haven',
+      title: 'Sudoku Expert – De Zwaarste Gratis Puzzels | Sudoku Toki',
       description:
         'Sudoku expert online en gratis spelen. De zwaarste puzzels, gebouwd rond Swordfish, XY-wing en diepere logica. Met hints, notities en opgeslagen voortgang.',
       h1: 'Sudoku Expert',
@@ -197,7 +197,7 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Dagelijkse Sudoku – Puzzel van Vandaag | Sudoku Haven',
+    title: 'Dagelijkse Sudoku – Puzzel van Vandaag | Sudoku Toki',
     description:
       'De gratis dagelijkse sudoku van vandaag, voor alle spelers dezelfde puzzel. Houd je reeks vol en blader door het archief met eerdere dagpuzzels.',
     h1: 'Dagelijkse Sudoku',
@@ -234,7 +234,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Dagelijkse Sudoku {date} | Sudoku Haven',
+    title: 'Dagelijkse Sudoku {date} | Sudoku Toki',
     description: 'Speel de dagelijkse sudoku van {date}, niveau {difficulty}. Gratis, met notities en hints, op hetzelfde raster als alle spelers die dag.',
     h1: 'Dagelijkse Sudoku, {date}',
     lead: 'De puzzel van {weekday} met niveau {difficulty}. Archiefpuzzels veranderen nooit.',
@@ -290,7 +290,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Sudoku Oplossen – Oplosser met Uitleg | Sudoku Haven',
+    title: 'Sudoku Oplossen – Oplosser met Uitleg | Sudoku Toki',
     description:
       'Voer een sudoku in en krijg de oplossing met uitleg per stap van elke gebruikte techniek. Gratis, direct en privé: sudoku oplossen zonder gokken.',
     h1: 'Sudoku Oplosser',
@@ -326,7 +326,7 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku Printen – Gratis Afdrukbare Puzzels | Sudoku Haven',
+    title: 'Sudoku Printen – Gratis Afdrukbare Puzzels | Sudoku Toki',
     description:
       'Print gratis sudoku-puzzels op elk niveau. Kies een niveau en het aantal puzzels per pagina, met de oplossingen op een aparte pagina.',
     h1: 'Sudoku Printen',
@@ -349,14 +349,14 @@ export const pages = {
     },
   },
   about: {
-    title: 'Over Sudoku Haven | Sudoku Haven',
-    description: 'Waarom Sudoku Haven bestaat, hoe de puzzels worden gemaakt en beoordeeld, en wat de site wel en niet met je gegevens doet.',
-    h1: 'Over Sudoku Haven',
+    title: 'Over Sudoku Toki | Sudoku Toki',
+    description: 'Waarom Sudoku Toki bestaat, hoe de puzzels worden gemaakt en beoordeeld, en wat de site wel en niet met je gegevens doet.',
+    h1: 'Over Sudoku Toki',
     sections: [
       {
         heading: 'Wat dit voor een site is',
         paragraphs: [
-          'Sudoku Haven is een snelle, gratis sudokusite. Je hebt geen account nodig, krijgt geen pop-ups en hoeft niet te wachten op een puzzel. Alles draait in je browser, en de pagina’s zijn gewone statische bestanden.',
+          'Sudoku Toki is een snelle, gratis sudokusite. Je hebt geen account nodig, krijgt geen pop-ups en hoeft niet te wachten op een puzzel. Alles draait in je browser, en de pagina’s zijn gewone statische bestanden.',
         ],
       },
       {
@@ -375,15 +375,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: 'Privacybeleid | Sudoku Haven',
-    description: 'Sudoku Haven verzamelt geen persoonsgegevens. Lees wat er op je apparaat wordt bewaard en waarom er geen trackers of accounts zijn.',
+    title: 'Privacybeleid | Sudoku Toki',
+    description: 'Sudoku Toki verzamelt geen persoonsgegevens. Lees wat er op je apparaat wordt bewaard en waarom er geen trackers of accounts zijn.',
     h1: 'Privacybeleid',
     updated: 'Laatst bijgewerkt: 29 november 2026',
     sections: [
       {
         heading: 'De korte versie',
         paragraphs: [
-          'Sudoku Haven verzamelt, verkoopt of deelt geen persoonsgegevens. Er zijn geen accounts, geen analysescripts, geen advertentiescripts en geen cookies die door deze site worden geplaatst.',
+          'Sudoku Toki verzamelt, verkoopt of deelt geen persoonsgegevens. Er zijn geen accounts, geen analysescripts, geen advertentiescripts en geen cookies die door deze site worden geplaatst.',
         ],
       },
       {
@@ -408,14 +408,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: 'Pagina niet gevonden | Sudoku Haven',
+    title: 'Pagina niet gevonden | Sudoku Toki',
     description: 'De pagina die je zocht bestaat niet.',
     h1: 'Pagina niet gevonden',
     text: 'We konden die pagina niet vinden. Hij is misschien verplaatst, of er zit een typefout in het adres.',
     link: 'Speel liever sudoku',
   },
   strategyIndex: {
-    title: 'Sudoku Strategie – Elke Techniek Uitgelegd | Sudoku Haven',
+    title: 'Sudoku Strategie – Elke Techniek Uitgelegd | Sudoku Toki',
     description:
       'Leer elke sudokutechniek, van naakte singles tot Swordfish. Gidsen per stap met diagrammen, van makkelijk tot expert.',
     h1: 'Sudoku Strategiegidsen',

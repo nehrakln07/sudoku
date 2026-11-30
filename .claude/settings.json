@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -o '<head>.\\\\{0,420\\\\}' dist/index.html)"
+    ]
+  }
+}

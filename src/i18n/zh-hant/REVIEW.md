@@ -17,7 +17,7 @@ Please look at these first, most important first. Everything was written by an A
    lianxi, wan, ertong, widget, qianru; techniques weiyi-houxuanshu, yinxing-weiyishu, luo-shudui, zhixiang-shudui,
    qukuai-hanglie-bingchu, yin-shudui, luo-sanlianshu, x-yi, xy-yi, jianyu. "wan" for the play page is very short; "widget" stays English.
 7. **Length and metadata**: titles stay within 42 characters and descriptions within 40-125; check they look natural in search results.
-   The archive title is "{date} 每日數獨 | Sudoku Haven" (no difficulty) because the title may only use {date}.
+   The archive title is "{date} 每日數獨 | Sudoku Toki" (no difficulty) because the title may only use {date}.
 8. **Plurals**: Chinese has no plural forms, so counts are written as plain "{count} 個／題／步／天". Check the measure words
    (個 for candidates and cells, 題 for puzzles, 步 for steps, 天 for days).
 9. **Facts that differ from English**: the About page lists Traditional Chinese among the languages (English text lists four languages);

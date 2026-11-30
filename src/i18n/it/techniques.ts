@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Singolo nudo',
     summary: 'Una cella in cui entra una sola cifra.',
-    title: 'Singolo nudo – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Singolo nudo – La tecnica del Sudoku spiegata | Sudoku Toki',
     description: 'Scopri il singolo nudo (candidato unico), la prima tecnica del Sudoku: come riconoscere una cella con una sola cifra possibile, con diagramma e consigli.',
     intro: [
       'Un singolo nudo, detto anche candidato unico, è una cella vuota con un solo candidato rimasto. Tutte le altre cifre sono già usate nella riga, nella colonna o nel riquadro della cella, quindi la cifra che resta deve andare lì.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Singolo nascosto',
     summary: 'Una cifra che in una riga, colonna o riquadro ha una sola cella possibile.',
-    title: 'Singolo nascosto – La tecnica del Sudoku | Sudoku Haven',
+    title: 'Singolo nascosto – La tecnica del Sudoku | Sudoku Toki',
     description: 'Scopri il singolo nascosto: come trovare l’unica cella in cui una cifra può andare in una riga, colonna o riquadro, con diagramma e consigli.',
     intro: [
       'Un singolo nascosto è una cifra che entra in una sola cella di una riga, colonna o riquadro, anche se quella cella può avere ancora vari candidati. La cifra è nascosta tra le altre note.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Coppia nuda',
     summary: 'Due celle di un’unità con gli stessi due candidati.',
-    title: 'Coppia nuda – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Coppia nuda – La tecnica del Sudoku spiegata | Sudoku Toki',
     description: 'Scopri la coppia nuda: come due celle con gli stessi due candidati permettono di eliminare quelle cifre dal resto dell’unità.',
     intro: [
       'Una coppia nuda sono due celle della stessa riga, colonna o riquadro che contengono esattamente gli stessi due candidati. Quelle due cifre devono occupare quelle due celle, quindi non possono andare altrove nell’unità.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Coppia puntante',
     summary: 'Una cifra confinata in una riga o colonna dentro un riquadro.',
-    title: 'Coppia puntante – La tecnica del Sudoku | Sudoku Haven',
+    title: 'Coppia puntante – La tecnica del Sudoku | Sudoku Toki',
     description: 'Scopri coppie e triplette puntanti: se in un riquadro una cifra è limitata a una linea, puoi eliminarla dal resto di quella linea.',
     intro: [
       'Una coppia puntante compare quando i candidati di una cifra dentro un riquadro stanno tutti su una riga o su una colonna. La cifra deve cadere su quella linea dentro il riquadro, quindi non può comparire nella stessa linea fuori dal riquadro.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Riduzione riquadro-linea',
     summary: 'Una cifra di una riga o colonna confinata in un solo riquadro.',
-    title: 'Riduzione riquadro-linea – Tecnica del Sudoku | Sudoku Haven',
+    title: 'Riduzione riquadro-linea – Tecnica del Sudoku | Sudoku Toki',
     description: 'Scopri la riduzione riquadro-linea: se in una riga o colonna una cifra è limitata a un riquadro, eliminala dal resto di quel riquadro.',
     intro: [
       'La riduzione riquadro-linea, in inglese anche “claiming”, funziona nel verso opposto alla coppia puntante. Se tutti i candidati di una cifra in una riga o colonna stanno dentro un riquadro, quella cifra deve stare in quel riquadro, quindi si può eliminare dalle altre celle del riquadro.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Coppia nascosta',
     summary: 'Due cifre che entrano solo nelle stesse due celle di un’unità.',
-    title: 'Coppia nascosta – La tecnica del Sudoku | Sudoku Haven',
+    title: 'Coppia nascosta – La tecnica del Sudoku | Sudoku Toki',
     description: 'Scopri la coppia nascosta: due cifre presenti in sole due celle di un’unità permettono di eliminare tutti gli altri candidati da quelle celle.',
     intro: [
       'Una coppia nascosta sono due cifre che, in una stessa unità, possono andare solo nelle stesse due celle. Quelle celle devono contenere quelle due cifre, quindi ogni altro candidato al loro interno si può eliminare.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Tripletta nuda',
     summary: 'Tre celle di un’unità i cui candidati vengono da sole tre cifre.',
-    title: 'Tripletta nuda – La tecnica del Sudoku | Sudoku Haven',
+    title: 'Tripletta nuda – La tecnica del Sudoku | Sudoku Toki',
     description: 'Scopri la tripletta nuda: tre celle che condividono tre candidati permettono di eliminare quelle cifre dal resto dell’unità.',
     intro: [
       'Una tripletta nuda sono tre celle di una stessa unità i cui candidati, messi insieme, sono solo tre cifre. Non serve che ogni cella le abbia tutte e tre: per esempio le celle potrebbero contenere 1/5, 5/9 e 1/9.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-wing',
     summary: 'Un rettangolo di una cifra su due righe e due colonne.',
-    title: 'X-wing – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'X-wing – La tecnica del Sudoku spiegata | Sudoku Toki',
     description: 'Scopri l’X-wing: come una cifra confinata nelle stesse due colonne in due righe permette di eliminarla dal resto di quelle colonne.',
     intro: [
       'L’X-wing (in italiano si potrebbe dire “ala a X”, ma tutti usano il nome inglese) riguarda una cifra e quattro celle che formano un rettangolo. Se in due righe la cifra può andare solo nelle stesse due colonne, deve occupare due angoli opposti del rettangolo. In ogni caso, ciascuna di quelle colonne riceve la cifra in una delle due righe.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-wing',
     summary: 'Una cella perno e due celle pinza che fanno sparire una cifra comune.',
-    title: 'XY-wing – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'XY-wing – La tecnica del Sudoku spiegata | Sudoku Toki',
     description: 'Scopri l’XY-wing: uno schema di tre celle con due candidati ciascuna che permette di eliminare una cifra dalle celle che vedono entrambe le pinze.',
     intro: [
       'L’XY-wing usa tre celle che hanno ciascuna esattamente due candidati. Il perno contiene X e Y. Una pinza, che vede il perno, contiene X e Z. L’altra pinza, che vede anch’essa il perno, contiene Y e Z. Il nome inglese è quello che si usa anche in Italia.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'Un X-wing esteso a tre righe e tre colonne.',
-    title: 'Swordfish – La tecnica del Sudoku spiegata | Sudoku Haven',
+    title: 'Swordfish – La tecnica del Sudoku spiegata | Sudoku Toki',
     description: 'Scopri lo Swordfish (pesce spada): uno schema su tre righe per una cifra che la elimina dal resto di tre colonne.',
     intro: [
       'Lo Swordfish, o “pesce spada”, estende l’X-wing a tre linee. Per una cifra, prendi tre righe in cui la cifra ha due o tre candidati, tutti nelle stesse tre colonne. La cifra deve occupare una cella in ciascuna riga, quindi userà tutte e tre le colonne.',

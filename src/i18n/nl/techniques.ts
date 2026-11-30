@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Naakte single',
     summary: 'Een vakje waar nog maar één cijfer in past.',
-    title: 'Naakte Single – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Naakte Single – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer de naakte single, de eerste sudokutechniek: zo zie je een vakje met maar één mogelijk cijfer, met diagram en tips.',
     intro: [
       'Een naakte single (in het Engels “naked single”, bij ons ook wel enige kandidaat) is een leeg vakje met nog maar één kandidaat. Alle andere cijfers staan al in de rij, kolom of het blok van het vakje, dus het cijfer dat overblijft moet daar komen.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Verborgen single',
     summary: 'Een cijfer dat in een rij, kolom of blok maar één mogelijk vakje heeft.',
-    title: 'Verborgen Single – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Verborgen Single – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer de verborgen single: zo vind je het ene vakje waar een cijfer in een rij, kolom of blok kan staan, met diagram en tips.',
     intro: [
       'Een verborgen single (“hidden single”) is een cijfer dat in een rij, kolom of blok maar in één vakje past, ook al heeft dat vakje misschien nog meer kandidaten. Het cijfer zit verborgen tussen de andere notities.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Naakt paar',
     summary: 'Twee vakjes in een eenheid met dezelfde twee kandidaten.',
-    title: 'Naakt Paar – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Naakt Paar – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer het naakte paar: zo laten twee vakjes met dezelfde twee kandidaten je die cijfers elders in de eenheid schrappen.',
     intro: [
       'Een naakt paar (“naked pair”) zijn twee vakjes in dezelfde rij, kolom of hetzelfde blok die allebei precies dezelfde twee kandidaten hebben. Die twee cijfers moeten in die twee vakjes komen, dus ze kunnen nergens anders in de eenheid staan.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Wijzend paar',
     summary: 'Een cijfer dat binnen een blok tot één rij of kolom beperkt is.',
-    title: 'Wijzend Paar – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Wijzend Paar – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer wijzende paren en drietallen: is een cijfer in een blok tot één lijn beperkt, dan schrap je het uit de rest van die lijn.',
     intro: [
       'Een wijzend paar (“pointing pair”) ontstaat als alle kandidaten van een cijfer binnen een blok op één rij of één kolom liggen. Het cijfer moet binnen het blok op die lijn komen, dus het kan niet in dezelfde lijn buiten het blok staan.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Blok-lijnreductie',
     summary: 'Een cijfer in een rij of kolom dat tot één blok beperkt is.',
-    title: 'Blok-lijnreductie – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Blok-lijnreductie – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer blok-lijnreductie: is een cijfer in een rij of kolom tot één blok beperkt, dan schrap je het uit de rest van dat blok.',
     intro: [
       'Blok-lijnreductie (“box-line reduction”, ook wel “claiming” genoemd) werkt in de tegenovergestelde richting van een wijzend paar. Liggen alle kandidaten voor een cijfer in een rij of kolom binnen één blok, dan moet dat cijfer in dat blok staan, en kan het uit de andere vakjes van het blok worden geschrapt.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Verborgen paar',
     summary: 'Twee cijfers die in een eenheid alleen in dezelfde twee vakjes passen.',
-    title: 'Verborgen Paar – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Verborgen Paar – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer het verborgen paar: twee cijfers die in een eenheid maar in twee vakjes voorkomen, laten je alle andere kandidaten daar schrappen.',
     intro: [
       'Een verborgen paar (“hidden pair”) zijn twee cijfers die binnen één eenheid alleen in dezelfde twee vakjes kunnen staan. Die vakjes moeten die twee cijfers bevatten, dus elke andere kandidaat erin kan worden geschrapt.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Naakt drietal',
     summary: 'Drie vakjes in een eenheid waarvan de kandidaten uit maar drie cijfers bestaan.',
-    title: 'Naakt Drietal – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Naakt Drietal – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer het naakte drietal: drie vakjes die samen drie kandidaten delen, laten je die cijfers uit de rest van de eenheid schrappen.',
     intro: [
       'Een naakt drietal (“naked triple”) zijn drie vakjes in één eenheid waarvan de kandidaten samen maar drie cijfers zijn. Elk vakje hoeft niet alle drie te hebben. De vakjes kunnen bijvoorbeeld 1/5, 5/9 en 1/9 bevatten.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-wing',
     summary: 'Een rechthoek van één cijfer over twee rijen en twee kolommen.',
-    title: 'X-wing – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'X-wing – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer de X-wing: zo laat een cijfer dat in twee rijen tot dezelfde twee kolommen beperkt is je het uit de rest van die kolommen schrappen.',
     intro: [
       'De X-wing (de naam komt van het Engelse “X-wing”, naar de vorm van een ruimtejager, en is ook bij Nederlandse puzzelaars gangbaar) draait om één cijfer en vier vakjes die een rechthoek vormen. Kan het cijfer in twee rijen alleen in dezelfde twee kolommen staan, dan vult het twee tegenoverliggende hoeken van de rechthoek. Hoe dan ook krijgt elk van die kolommen het cijfer in een van beide rijen.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-wing',
     summary: 'Een draaipuntvakje en twee tangvakjes die een gedeeld cijfer buiten beeld dwingen.',
-    title: 'XY-wing – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'XY-wing – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer de XY-wing: een patroon van drie vakjes met elk twee kandidaten, waarmee je een cijfer schrapt uit vakjes die beide tangen zien.',
     intro: [
       'Een XY-wing (de Engelse naam is ook in het Nederlands gangbaar; “wing” betekent vleugel) gebruikt drie vakjes die elk precies twee kandidaten hebben. Het draaipunt bevat X en Y. Eén tang, die het draaipunt ziet, bevat X en Z. De andere tang, die het draaipunt ook ziet, bevat Y en Z.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'Een X-wing uitgebreid naar drie rijen en drie kolommen.',
-    title: 'Swordfish – Sudokutechniek Uitgelegd | Sudoku Haven',
+    title: 'Swordfish – Sudokutechniek Uitgelegd | Sudoku Toki',
     description: 'Leer de Swordfish: een patroon over drie rijen voor één cijfer waarmee je dat cijfer uit de rest van drie kolommen schrapt.',
     intro: [
       'Een Swordfish (Engels voor zwaardvis; de naam is zo ook bij Nederlandse puzzelaars bekend) breidt de X-wing uit naar drie lijnen. Neem voor één cijfer drie rijen waarin het cijfer twee of drie kandidaten heeft, allemaal binnen dezelfde drie kolommen. Het cijfer moet in elke rij één vakje innemen, dus het gebruikt alle drie de kolommen.',

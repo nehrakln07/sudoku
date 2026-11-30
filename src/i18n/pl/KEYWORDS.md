@@ -1,7 +1,7 @@
 # Polskie frazy wyszukiwania dla każdej strony
 
 Każda strona ma własną frazę główną, która pojawia się w tytule (lub w `h1`), w pierwszym zdaniu albo definicji i w opisie meta. Żadna fraza nie jest główną dla dwóch stron.
-Tytuły mają najwyżej 60 znaków (razem z „| Sudoku Haven”), opisy 70-155 znaków. Nazwa gry to „sudoku” (zgodnie z `GLOSSARY.md`).
+Tytuły mają najwyżej 60 znaków (razem z „| Sudoku Toki”), opisy 70-155 znaków. Nazwa gry to „sudoku” (zgodnie z `GLOSSARY.md`).
 
 | Strona | Fraza główna | Gdzie występuje | Uzasadnienie |
 | --- | --- | --- | --- |

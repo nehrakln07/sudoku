@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: '스도쿠 온라인 무료 – 지금 바로 즐기기 | Sudoku Haven',
+    title: '스도쿠 온라인 무료 – 지금 바로 즐기기 | Sudoku Toki',
     description:
       '스도쿠 온라인 무료 플레이: 매번 새로운 퍼즐에 메모, 힌트, 오늘의 스도쿠, 4단계 난이도까지. 가입 없이 오프라인에서도 돼요.',
     h1: '스도쿠 온라인 무료로 즐기기',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: '편안하게 즐기는 스도쿠',
         paragraphs: [
-          'Sudoku Haven은 깔끔한 판과 빠른 시작, 방해 요소 없는 화면을 준비했어요. 위의 퍼즐은 보통 난이도로, 규칙은 아는데 생각하는 재미도 느끼고 싶은 분께 알맞아요. 다 풀었다면 새 퍼즐 버튼으로 다음 판에 도전하세요. 모든 난이도에 수천 개의 퍼즐이 기다리고 있어요.',
+          'Sudoku Toki은 깔끔한 판과 빠른 시작, 방해 요소 없는 화면을 준비했어요. 위의 퍼즐은 보통 난이도로, 규칙은 아는데 생각하는 재미도 느끼고 싶은 분께 알맞아요. 다 풀었다면 새 퍼즐 버튼으로 다음 판에 도전하세요. 모든 난이도에 수천 개의 퍼즐이 기다리고 있어요.',
           '모든 퍼즐은 답이 단 하나이고 논리만으로 풀 수 있어서 찍을 필요가 없어요. 막히면 힌트 버튼을 눌러 보세요. 정답 칸 하나를 채워 주고, 그 칸을 찾는 기법의 이름도 알려 줘요. 답을 훔쳐보는 게 아니라 작은 수업이 되는 셈이에요.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Sudoku Haven은 정말 무료인가요?',
+        question: 'Sudoku Toki은 정말 무료인가요?',
         answer: '네. 계정도, 유료 결제도 없고 퍼즐을 몇 개 풀든 제한이 없어요.',
       },
       {
@@ -47,7 +47,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: '쉬운 스도쿠 – 초보자용 무료 퍼즐 | Sudoku Haven',
+      title: '쉬운 스도쿠 – 초보자용 무료 퍼즐 | Sudoku Toki',
       description:
         '쉬운 스도쿠를 무료로 풀어 보세요. 기본 싱글 기법만 필요한 입문용 퍼즐에 메모, 힌트, 자동 저장까지 지원해요.',
       h1: '쉬운 스도쿠',
@@ -83,7 +83,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: '스도쿠 보통 – 중급자용 무료 퍼즐 | Sudoku Haven',
+      title: '스도쿠 보통 – 중급자용 무료 퍼즐 | Sudoku Toki',
       description:
         '보통 난이도 스도쿠를 무료로 즐겨 보세요. 네이키드 페어, 포인팅 페어, 박스/라인 감소가 나오고 메모와 힌트도 지원해요.',
       h1: '스도쿠 보통 난이도',
@@ -120,7 +120,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: '어려운 스도쿠 – 도전적인 무료 퍼즐 | Sudoku Haven',
+      title: '어려운 스도쿠 – 도전적인 무료 퍼즐 | Sudoku Toki',
       description:
         '어려운 스도쿠를 무료로 풀어 보세요. 히든 페어, 네이키드 트리플, X-윙이 필요한 퍼즐에 메모, 되돌리기, 힌트, 자동 저장까지.',
       h1: '어려운 스도쿠',
@@ -157,7 +157,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: '스도쿠 전문가 – 가장 어려운 무료 퍼즐 | Sudoku Haven',
+      title: '스도쿠 전문가 – 가장 어려운 무료 퍼즐 | Sudoku Toki',
       description:
         '전문가 난이도 스도쿠를 무료로 풀어 보세요. 스워드피시, XY-윙 등 더 깊은 논리가 필요한 가장 어려운 퍼즐이에요.',
       h1: '스도쿠 전문가',
@@ -195,7 +195,7 @@ export const pages = {
     },
   },
   daily: {
-    title: '오늘의 스도쿠 – 매일 새 퍼즐 | Sudoku Haven',
+    title: '오늘의 스도쿠 – 매일 새 퍼즐 | Sudoku Toki',
     description:
       '오늘의 스도쿠를 무료로 풀어 보세요. 모든 플레이어가 같은 퍼즐을 풀어요. 연속 기록을 이어 가고 지난 퍼즐 모음도 살펴보세요.',
     h1: '오늘의 스도쿠',
@@ -232,7 +232,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: '{date} 오늘의 스도쿠 | Sudoku Haven',
+    title: '{date} 오늘의 스도쿠 | Sudoku Toki',
     description:
       '{date}의 {difficulty} 난이도 오늘의 스도쿠를 무료로 풀어 보세요. 메모와 힌트, 자동 저장을 지원하고, 그날 모두가 받은 퍼즐과 같아요.',
     h1: '오늘의 스도쿠, {date}',
@@ -289,7 +289,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: '스도쿠 풀이 – 단계별 풀이 해설 | Sudoku Haven',
+    title: '스도쿠 풀이 – 단계별 풀이 해설 | Sudoku Toki',
     description:
       '스도쿠 퍼즐을 입력하면 정답과 함께 쓰인 기법을 단계별로 설명해 드려요. 무료이고 즉시 풀리며 입력한 내용은 밖으로 나가지 않아요.',
     h1: '스도쿠 풀이기',
@@ -325,7 +325,7 @@ export const pages = {
     },
   },
   printable: {
-    title: '스도쿠 인쇄 – 무료 퍼즐 프린트 | Sudoku Haven',
+    title: '스도쿠 인쇄 – 무료 퍼즐 프린트 | Sudoku Toki',
     description:
       '난이도별 무료 스도쿠 퍼즐을 인쇄하세요. 난이도와 한 장에 담을 퍼즐 수를 고르면 정답은 별도 페이지로 나와요.',
     h1: '스도쿠 인쇄',
@@ -348,14 +348,14 @@ export const pages = {
     },
   },
   about: {
-    title: 'Sudoku Haven 소개 | Sudoku Haven',
-    description: 'Sudoku Haven이 만들어진 이유, 퍼즐을 만들고 난이도를 매기는 방법, 그리고 내 데이터로 하는 일과 하지 않는 일을 소개해요.',
-    h1: 'Sudoku Haven 소개',
+    title: 'Sudoku Toki 소개 | Sudoku Toki',
+    description: 'Sudoku Toki이 만들어진 이유, 퍼즐을 만들고 난이도를 매기는 방법, 그리고 내 데이터로 하는 일과 하지 않는 일을 소개해요.',
+    h1: 'Sudoku Toki 소개',
     sections: [
       {
         heading: '이런 사이트예요',
         paragraphs: [
-          'Sudoku Haven은 빠르고 무료인 스도쿠 사이트예요. 계정도, 팝업도, 퍼즐이 뜨기를 기다리는 시간도 없어요. 모든 것이 브라우저에서 실행되고, 페이지는 단순한 정적 파일이에요.',
+          'Sudoku Toki은 빠르고 무료인 스도쿠 사이트예요. 계정도, 팝업도, 퍼즐이 뜨기를 기다리는 시간도 없어요. 모든 것이 브라우저에서 실행되고, 페이지는 단순한 정적 파일이에요.',
         ],
       },
       {
@@ -374,15 +374,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: '개인정보 처리방침 | Sudoku Haven',
-    description: 'Sudoku Haven은 개인정보를 수집하지 않아요. 내 기기에 저장되는 내용과 추적기와 계정이 없는 이유를 알려 드려요.',
+    title: '개인정보 처리방침 | Sudoku Toki',
+    description: 'Sudoku Toki은 개인정보를 수집하지 않아요. 내 기기에 저장되는 내용과 추적기와 계정이 없는 이유를 알려 드려요.',
     h1: '개인정보 처리방침',
     updated: '최종 수정일: 2026년 11월 29일',
     sections: [
       {
         heading: '한 줄 요약',
         paragraphs: [
-          'Sudoku Haven은 개인정보를 수집하거나 판매하거나 공유하지 않아요. 계정도, 분석 스크립트도, 광고 스크립트도 없고, 이 사이트가 설정하는 쿠키도 없어요.',
+          'Sudoku Toki은 개인정보를 수집하거나 판매하거나 공유하지 않아요. 계정도, 분석 스크립트도, 광고 스크립트도 없고, 이 사이트가 설정하는 쿠키도 없어요.',
         ],
       },
       {
@@ -407,14 +407,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: '페이지를 찾을 수 없어요 | Sudoku Haven',
+    title: '페이지를 찾을 수 없어요 | Sudoku Toki',
     description: '찾으시는 페이지가 없어요.',
     h1: '페이지를 찾을 수 없어요',
     text: '해당 페이지를 찾지 못했어요. 이동했거나 주소에 오타가 있을 수 있어요.',
     link: '대신 스도쿠 하러 가기',
   },
   strategyIndex: {
-    title: '스도쿠 전략 가이드 – 모든 기법 해설 | Sudoku Haven',
+    title: '스도쿠 전략 가이드 – 모든 기법 해설 | Sudoku Toki',
     description:
       '네이키드 싱글부터 스워드피시까지 모든 스도쿠 기법을 배워 보세요. 쉬움부터 전문가까지 그림과 함께 단계별로 설명해요.',
     h1: '스도쿠 전략 가이드',

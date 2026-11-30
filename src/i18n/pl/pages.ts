@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Sudoku online za darmo – graj bez rejestracji | Sudoku Haven',
+    title: 'Sudoku online za darmo – graj bez rejestracji | Sudoku Toki',
     description:
       'Graj w sudoku online za darmo: za każdym razem nowa plansza, notatki, podpowiedzi, sudoku dnia i cztery poziomy. Bez rejestracji, działa offline.',
     h1: 'Graj w sudoku online za darmo',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: 'Spokojne miejsce do gry w sudoku',
         paragraphs: [
-          'Sudoku Haven to czysta plansza, szybki start i nic, co przeszkadza. Sudoku nad tym tekstem ma poziom średni, czyli dobry kompromis, jeśli znasz zasady, ale chcesz jeszcze pomyśleć. Gdy skończysz, naciśnij Nowe sudoku, aby zagrać kolejne. Na każdym poziomie czekają tysiące łamigłówek.',
+          'Sudoku Toki to czysta plansza, szybki start i nic, co przeszkadza. Sudoku nad tym tekstem ma poziom średni, czyli dobry kompromis, jeśli znasz zasady, ale chcesz jeszcze pomyśleć. Gdy skończysz, naciśnij Nowe sudoku, aby zagrać kolejne. Na każdym poziomie czekają tysiące łamigłówek.',
           'Każde sudoku ma dokładnie jedno rozwiązanie i da się je rozwiązać samą logiką, więc nigdy nie musisz zgadywać. Jeśli utkniesz, przycisk Podpowiedź wpisze jedno poprawne pole i poda nazwę techniki, która do niego prowadzi. Dzięki temu to mała lekcja, a nie spoiler.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Czy Sudoku Haven naprawdę jest darmowe?',
+        question: 'Czy Sudoku Toki naprawdę jest darmowe?',
         answer: 'Tak. Nie ma kont, płatnych blokad ani limitu liczby łamigłówek, w które możesz zagrać.',
       },
       {
@@ -49,7 +49,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku łatwe – darmowe dla początkujących | Sudoku Haven',
+      title: 'Sudoku łatwe – darmowe dla początkujących | Sudoku Toki',
       description:
         'Sudoku łatwe za darmo: łamigłówki dla początkujących, do których wystarczą podstawowe techniki, z notatkami, podpowiedziami i zapisem gry.',
       h1: 'Sudoku łatwe',
@@ -85,7 +85,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Sudoku średnie – darmowe łamigłówki online | Sudoku Haven',
+      title: 'Sudoku średnie – darmowe łamigłówki online | Sudoku Toki',
       description:
         'Sudoku średnie online za darmo: łamigłówki z nagą parą, wskazującą parą i redukcją blok-linia, z notatkami, podpowiedziami i zapisem postępu.',
       h1: 'Sudoku średnie',
@@ -122,7 +122,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku trudne – wymagające darmowe łamigłówki | Sudoku Haven',
+      title: 'Sudoku trudne – wymagające darmowe łamigłówki | Sudoku Toki',
       description:
         'Sudoku trudne online za darmo: łamigłówki z ukrytymi parami, nagimi trójkami i X-Wing. Notatki, cofanie, podpowiedzi i automatyczny zapis gry.',
       h1: 'Sudoku trudne',
@@ -159,7 +159,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku ekspert – najtrudniejsze łamigłówki | Sudoku Haven',
+      title: 'Sudoku ekspert – najtrudniejsze łamigłówki | Sudoku Toki',
       description:
         'Sudoku ekspert online za darmo: najtrudniejsze łamigłówki ze Swordfishem, XY-Wingiem i głębszą logiką. Podpowiedzi, notatki i zapis postępu.',
       h1: 'Sudoku ekspert',
@@ -197,7 +197,7 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Sudoku dnia – dzisiejsza łamigłówka | Sudoku Haven',
+    title: 'Sudoku dnia – dzisiejsza łamigłówka | Sudoku Toki',
     description:
       'Dzisiejsze darmowe sudoku dnia, to samo dla wszystkich graczy. Podtrzymuj serię zwycięstw i przeglądaj archiwum dawnych sudoku dnia.',
     h1: 'Sudoku dnia',
@@ -234,7 +234,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Sudoku dnia – {date} | Sudoku Haven',
+    title: 'Sudoku dnia – {date} | Sudoku Toki',
     description:
       'Sudoku dnia, {date}. Poziom: {difficulty}. Za darmo, z notatkami i podpowiedziami, na tej samej planszy co u wszystkich graczy.',
     h1: 'Sudoku dnia, {date}',
@@ -291,7 +291,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Rozwiązywanie sudoku – krok po kroku | Sudoku Haven',
+    title: 'Rozwiązywanie sudoku – krok po kroku | Sudoku Toki',
     description:
       'Wpisz dowolne sudoku i zobacz rozwiązanie z wyjaśnieniem każdej użytej techniki. Za darmo, błyskawicznie i prywatnie.',
     h1: 'Rozwiązywanie sudoku',
@@ -328,7 +328,7 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku do druku – darmowe łamigłówki | Sudoku Haven',
+    title: 'Sudoku do druku – darmowe łamigłówki | Sudoku Toki',
     description:
       'Wydrukuj darmowe sudoku na dowolnym poziomie. Wybierz poziom i liczbę łamigłówek na stronie, z rozwiązaniami na osobnej kartce.',
     h1: 'Sudoku do druku',
@@ -351,15 +351,15 @@ export const pages = {
     },
   },
   about: {
-    title: 'O Sudoku Haven – darmowa gra sudoku online | Sudoku Haven',
+    title: 'O Sudoku Toki – darmowa gra sudoku online | Sudoku Toki',
     description:
-      'Dlaczego powstało Sudoku Haven, jak tworzymy i oceniamy łamigłówki oraz co robimy, a czego nie robimy z Twoimi danymi.',
-    h1: 'O Sudoku Haven',
+      'Dlaczego powstało Sudoku Toki, jak tworzymy i oceniamy łamigłówki oraz co robimy, a czego nie robimy z Twoimi danymi.',
+    h1: 'O Sudoku Toki',
     sections: [
       {
         heading: 'Czym jest ta strona',
         paragraphs: [
-          'Sudoku Haven to szybka, darmowa strona z sudoku. Nie ma tu kont, wyskakujących okien ani czekania na wczytanie łamigłówki. Wszystko działa w Twojej przeglądarce, a strony to zwykłe pliki statyczne.',
+          'Sudoku Toki to szybka, darmowa strona z sudoku. Nie ma tu kont, wyskakujących okien ani czekania na wczytanie łamigłówki. Wszystko działa w Twojej przeglądarce, a strony to zwykłe pliki statyczne.',
         ],
       },
       {
@@ -378,16 +378,16 @@ export const pages = {
     ],
   },
   privacy: {
-    title: 'Polityka prywatności | Sudoku Haven',
+    title: 'Polityka prywatności | Sudoku Toki',
     description:
-      'Sudoku Haven nie zbiera danych osobowych. Dowiedz się, co zapisuje się na Twoim urządzeniu i dlaczego nie ma tu trackerów ani kont.',
+      'Sudoku Toki nie zbiera danych osobowych. Dowiedz się, co zapisuje się na Twoim urządzeniu i dlaczego nie ma tu trackerów ani kont.',
     h1: 'Polityka prywatności',
     updated: 'Ostatnia aktualizacja: 29 listopada 2026',
     sections: [
       {
         heading: 'W skrócie',
         paragraphs: [
-          'Sudoku Haven nie zbiera, nie sprzedaje i nie udostępnia danych osobowych. Nie ma tu kont, skryptów analitycznych, skryptów reklamowych ani plików cookie ustawianych przez tę stronę.',
+          'Sudoku Toki nie zbiera, nie sprzedaje i nie udostępnia danych osobowych. Nie ma tu kont, skryptów analitycznych, skryptów reklamowych ani plików cookie ustawianych przez tę stronę.',
         ],
       },
       {
@@ -412,14 +412,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: 'Nie znaleziono strony | Sudoku Haven',
+    title: 'Nie znaleziono strony | Sudoku Toki',
     description: 'Strona, której szukasz, nie istnieje.',
     h1: 'Nie znaleziono strony',
     text: 'Nie udało się znaleźć tej strony. Mogła zostać przeniesiona albo w adresie jest literówka.',
     link: 'Zagraj w sudoku',
   },
   strategyIndex: {
-    title: 'Strategie sudoku – wszystkie techniki | Sudoku Haven',
+    title: 'Strategie sudoku – wszystkie techniki | Sudoku Toki',
     description:
       'Poznaj wszystkie techniki rozwiązywania sudoku, od pojedynczego kandydata po Swordfisha. Poradniki krok po kroku z rysunkami, od łatwych do eksperckich.',
     h1: 'Strategie sudoku',

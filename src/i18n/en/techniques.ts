@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Naked single',
     summary: 'A cell where only one digit still fits.',
-    title: 'Naked Single – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Naked Single – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the naked single, the first Sudoku technique: how to spot a cell with only one possible digit, with a diagram and tips.',
     intro: [
       'A naked single is an empty cell that has only one candidate left. Every other digit is already used in the cell’s row, column or box, so the remaining digit has to go there.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Hidden single',
     summary: 'A digit that has only one possible cell in a row, column or box.',
-    title: 'Hidden Single – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Hidden Single – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the hidden single: how to find the one cell where a digit can go in a row, column or box, with a diagram and tips.',
     intro: [
       'A hidden single is a digit that fits in only one cell of a row, column or box, even though that cell may still have several candidates. The digit is hidden among the other notes.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Naked pair',
     summary: 'Two cells in a unit that share the same two candidates.',
-    title: 'Naked Pair – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Naked Pair – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the naked pair: how two cells with the same two candidates let you remove those digits elsewhere in the unit.',
     intro: [
       'A naked pair is two cells in the same row, column or box that both contain exactly the same two candidates. Those two digits must fill those two cells, so they cannot go anywhere else in the unit.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Pointing pair',
     summary: 'A digit confined to one row or column inside a box.',
-    title: 'Pointing Pair – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Pointing Pair – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn pointing pairs and triples: when a digit in a box is limited to one line, you can remove it from the rest of that line.',
     intro: [
       'A pointing pair appears when a digit’s candidates inside a box all lie on one row or one column. The digit has to land on that line inside the box, so it cannot appear in the same line outside the box.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Box-line reduction',
     summary: 'A digit in a row or column confined to one box.',
-    title: 'Box-Line Reduction – Sudoku Technique | Sudoku Haven',
+    title: 'Box-Line Reduction – Sudoku Technique | Sudoku Toki',
     description: 'Learn box-line reduction: when a digit in a row or column is limited to one box, remove it from the rest of that box.',
     intro: [
       'Box-line reduction, also called claiming, works in the opposite direction to a pointing pair. If every candidate for a digit in a row or column lies inside one box, that digit must be in that box, so it can be removed from the box’s other cells.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Hidden pair',
     summary: 'Two digits that fit only in the same two cells of a unit.',
-    title: 'Hidden Pair – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Hidden Pair – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the hidden pair: two digits that appear in only two cells of a unit let you clear all other candidates from those cells.',
     intro: [
       'A hidden pair is two digits that, within one unit, can only go in the same two cells. Those cells must hold those two digits, so every other candidate in them can be removed.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Naked triple',
     summary: 'Three cells in a unit whose candidates come from just three digits.',
-    title: 'Naked Triple – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Naked Triple – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the naked triple: three cells that share three candidates between them let you remove those digits from the rest of the unit.',
     intro: [
       'A naked triple is three cells in one unit whose candidates, taken together, are only three digits. Each cell does not have to hold all three. For example, the cells might hold 1/5, 5/9 and 1/9.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-wing',
     summary: 'A rectangle of one digit across two rows and two columns.',
-    title: 'X-Wing – Sudoku Technique Explained | Sudoku Haven',
+    title: 'X-Wing – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the X-wing: how a digit confined to the same two columns in two rows lets you remove it from the rest of those columns.',
     intro: [
       'An X-wing involves one digit and four cells forming a rectangle. If in two rows the digit can go in only the same two columns, it must fill two opposite corners of the rectangle. Either way, each of those columns gets the digit in one of the two rows.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-wing',
     summary: 'A pivot cell and two pincer cells that force a shared digit out of view.',
-    title: 'XY-Wing – Sudoku Technique Explained | Sudoku Haven',
+    title: 'XY-Wing – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the XY-wing: a three-cell pattern with two candidates each that lets you eliminate a digit from cells that see both pincers.',
     intro: [
       'An XY-wing uses three cells that each have exactly two candidates. The pivot holds X and Y. One pincer, which sees the pivot, holds X and Z. The other pincer, which also sees the pivot, holds Y and Z.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'An X-wing extended to three rows and three columns.',
-    title: 'Swordfish – Sudoku Technique Explained | Sudoku Haven',
+    title: 'Swordfish – Sudoku Technique Explained | Sudoku Toki',
     description: 'Learn the swordfish: a three-row pattern for one digit that removes that digit from the rest of three columns.',
     intro: [
       'A swordfish extends the X-wing to three lines. For one digit, take three rows where the digit has two or three candidates, all within the same three columns. The digit must occupy one cell in each row, so it will use up all three columns.',

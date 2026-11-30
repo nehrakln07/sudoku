@@ -5,8 +5,10 @@
  */
 import { BUILT, DEFAULT_LOCALE, LIVE, info, type Locale } from './i18n/registry';
 
-export const SITE_NAME = 'Sudoku Haven';
+export const SITE_NAME = 'Sudoku Toki';
 export const SITE_URL = 'https://sudokutoki.com';
+/** Google Tag Manager container. Set to '' to build the site without any analytics. */
+export const GTM_ID = 'GTM-T7S3B39K';
 /** Where readers can reach whoever runs the site (shown on the About page and in structured data). */
 export const CONTACT_URL = 'https://github.com/nehrakln07/sudoku/issues';
 

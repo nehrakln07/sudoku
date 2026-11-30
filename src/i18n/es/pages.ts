@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Sudoku online gratis – Juega sin registro | Sudoku Haven',
+    title: 'Sudoku online gratis – Juega sin registro | Sudoku Toki',
     description:
       'Juega al sudoku online gratis con un tablero nuevo cada vez: notas, pistas, sudoku diario y cuatro niveles. Sin registro y también sin conexión.',
     h1: 'Juega al sudoku gratis online',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: 'Un sitio tranquilo para jugar al sudoku',
         paragraphs: [
-          'Sudoku Haven te ofrece un tablero limpio, un arranque rápido y nada que te estorbe. El sudoku de arriba es de nivel medio, un buen punto intermedio si ya conoces las reglas pero quieres pensar un poco. Cuando termines, pulsa Nuevo sudoku para seguir: en cada nivel te esperan miles.',
+          'Sudoku Toki te ofrece un tablero limpio, un arranque rápido y nada que te estorbe. El sudoku de arriba es de nivel medio, un buen punto intermedio si ya conoces las reglas pero quieres pensar un poco. Cuando termines, pulsa Nuevo sudoku para seguir: en cada nivel te esperan miles.',
           'Todos los sudokus tienen una única solución y se resuelven solo con lógica, así que nunca hace falta adivinar. Si te atascas, el botón Pista rellena una casilla correcta y te dice qué técnica la encuentra. Así la pista es una pequeña lección y no un spoiler.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: '¿Sudoku Haven es de verdad gratis?',
+        question: '¿Sudoku Toki es de verdad gratis?',
         answer: 'Sí. No hay cuentas, ni muros de pago, ni límite en el número de sudokus que puedes jugar.',
       },
       {
@@ -47,7 +47,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku fácil – Juega gratis online | Sudoku Haven',
+      title: 'Sudoku fácil – Juega gratis online | Sudoku Toki',
       description:
         'Juega al sudoku fácil online y gratis. Tableros para principiantes que solo piden técnicas básicas, con notas, pistas y guardado automático.',
       h1: 'Sudoku fácil',
@@ -83,7 +83,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Sudoku medio – Juega gratis online | Sudoku Haven',
+      title: 'Sudoku medio – Juega gratis online | Sudoku Toki',
       description:
         'Juega al sudoku medio online y gratis. Tableros que piden parejas desnudas, parejas apuntadoras y reducción caja-línea, con notas, pistas y guardado.',
       h1: 'Sudoku medio',
@@ -120,7 +120,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku difícil – Retos gratis online | Sudoku Haven',
+      title: 'Sudoku difícil – Retos gratis online | Sudoku Toki',
       description:
         'Juega al sudoku difícil online y gratis. Tableros que exigen parejas ocultas, tríos desnudos y X-Wing, con notas, deshacer, pistas y guardado automático.',
       h1: 'Sudoku difícil',
@@ -157,7 +157,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku experto – Los más difíciles | Sudoku Haven',
+      title: 'Sudoku experto – Los más difíciles | Sudoku Toki',
       description:
         'Juega al sudoku experto online y gratis. Los tableros más duros, con pez espada, XY-Wing y lógica aún más profunda. Pistas, notas y progreso guardado.',
       h1: 'Sudoku experto',
@@ -195,7 +195,7 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Sudoku diario – El reto de hoy | Sudoku Haven',
+    title: 'Sudoku diario – El reto de hoy | Sudoku Toki',
     description:
       'El sudoku diario gratis de hoy, el mismo para todos los jugadores. Mantén tu racha y consulta el archivo de sudokus diarios anteriores.',
     h1: 'Sudoku diario',
@@ -232,7 +232,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Sudoku diario del {date} | Sudoku Haven',
+    title: 'Sudoku diario del {date} | Sudoku Toki',
     description:
       'Juega al sudoku diario de nivel {difficulty} del {date}: gratis, con notas, pistas y guardado, con la misma cuadrícula de ese día.',
     h1: 'Sudoku diario del {date}',
@@ -289,7 +289,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Resolver sudoku – Solución paso a paso | Sudoku Haven',
+    title: 'Resolver sudoku – Solución paso a paso | Sudoku Toki',
     description:
       'Introduce cualquier sudoku y obtén la solución con la explicación paso a paso de cada técnica usada. Gratis, al instante y privado.',
     h1: 'Resolver sudoku',
@@ -325,7 +325,7 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku para imprimir – Hojas gratis | Sudoku Haven',
+    title: 'Sudoku para imprimir – Hojas gratis | Sudoku Toki',
     description:
       'Imprime sudokus gratis de cualquier dificultad. Elige el nivel y cuántos sudokus quieres por página, con las soluciones en una página aparte.',
     h1: 'Sudoku para imprimir',
@@ -348,14 +348,14 @@ export const pages = {
     },
   },
   about: {
-    title: 'Acerca de nosotros | Sudoku Haven',
-    description: 'Por qué existe Sudoku Haven, cómo se crean y se valoran sus sudokus y qué hace (y qué no hace) con tus datos.',
-    h1: 'Acerca de Sudoku Haven',
+    title: 'Acerca de nosotros | Sudoku Toki',
+    description: 'Por qué existe Sudoku Toki, cómo se crean y se valoran sus sudokus y qué hace (y qué no hace) con tus datos.',
+    h1: 'Acerca de Sudoku Toki',
     sections: [
       {
         heading: 'Qué es este sitio',
         paragraphs: [
-          'Sudoku Haven es una web de sudoku rápida y gratuita. No tiene cuentas, ni ventanas emergentes, ni esperas para cargar un sudoku. Todo funciona en tu navegador y las páginas son simples archivos estáticos.',
+          'Sudoku Toki es una web de sudoku rápida y gratuita. No tiene cuentas, ni ventanas emergentes, ni esperas para cargar un sudoku. Todo funciona en tu navegador y las páginas son simples archivos estáticos.',
         ],
       },
       {
@@ -374,15 +374,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: 'Política de privacidad | Sudoku Haven',
-    description: 'Sudoku Haven no recoge datos personales. Descubre qué se guarda en tu dispositivo y por qué no hay rastreadores ni cuentas.',
+    title: 'Política de privacidad | Sudoku Toki',
+    description: 'Sudoku Toki no recoge datos personales. Descubre qué se guarda en tu dispositivo y por qué no hay rastreadores ni cuentas.',
     h1: 'Política de privacidad',
     updated: 'Última actualización: 29 de noviembre de 2026',
     sections: [
       {
         heading: 'La versión corta',
         paragraphs: [
-          'Sudoku Haven no recoge, vende ni comparte datos personales. No hay cuentas, ni scripts de analítica, ni scripts de publicidad, ni cookies instaladas por esta web.',
+          'Sudoku Toki no recoge, vende ni comparte datos personales. No hay cuentas, ni scripts de analítica, ni scripts de publicidad, ni cookies instaladas por esta web.',
         ],
       },
       {
@@ -407,14 +407,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: 'Página no encontrada | Sudoku Haven',
+    title: 'Página no encontrada | Sudoku Toki',
     description: 'La página que buscabas no existe.',
     h1: 'Página no encontrada',
     text: 'No hemos encontrado esa página. Puede que se haya movido o que la dirección tenga un error.',
     link: 'Mejor juega al sudoku',
   },
   strategyIndex: {
-    title: 'Estrategias de sudoku – Todas las técnicas | Sudoku Haven',
+    title: 'Estrategias de sudoku – Todas las técnicas | Sudoku Toki',
     description:
       'Aprende todas las técnicas de sudoku, del candidato único al pez espada. Guías paso a paso con diagramas, ordenadas de fácil a experto.',
     h1: 'Estrategias de sudoku',

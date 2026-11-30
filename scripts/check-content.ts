@@ -90,7 +90,7 @@ function compareShape(source: Json, target: Json | undefined, path: string, tag:
 
 const ENGLISH_WORDS = /\b(the|and|your|with|you|are|this|that|for|from|can|will|has|have|into|each|every)\b/gi;
 // Strings that legitimately match English in every language.
-const SAME_OK = /^(Sudoku Haven|XY-wing|X-wing|X-Wing|XY-Wing|Swordfish|\{[a-z]+\}|[^\p{L}]*)$/u;
+const SAME_OK = /^(Sudoku Toki|XY-wing|X-wing|X-Wing|XY-Wing|Swordfish|\{[a-z]+\}|[^\p{L}]*)$/u;
 
 const en = getMessages('en');
 const enLeaves = new Map(leaves(en as unknown as Json));

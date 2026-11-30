@@ -301,7 +301,7 @@ export const guides = {
   levels: {
     title: 'Sudoku Moeilijkheidsniveaus: Zo Beoordelen We Puzzels',
     description:
-      'Hoe Sudoku Haven puzzels beoordeelt: makkelijk, gemiddeld, moeilijk en expert hangen af van de technieken die nodig zijn, niet van het aantal cijfers.',
+      'Hoe Sudoku Toki puzzels beoordeelt: makkelijk, gemiddeld, moeilijk en expert hangen af van de technieken die nodig zijn, niet van het aantal cijfers.',
     h1: 'Sudoku-moeilijkheidsniveaus uitgelegd',
     definition:
       'Sudoku-moeilijkheidsniveaus beschrijven hoe moeilijk een puzzel met logica op te lossen is. Op deze site is het niveau de zwaarste techniek die nodig is: makkelijk vraagt alleen singles, gemiddeld voegt paren en lijntrucs toe, moeilijk voegt verborgen paren, drietallen en de X-wing toe, en expert de XY-wing en Swordfish. Het niveau hangt nooit af van het aantal gegeven cijfers.',
@@ -342,7 +342,7 @@ export const guides = {
     faqHeading: 'Veelgestelde vragen',
     faq: [
       {
-        question: 'Hoe bepaalt Sudoku Haven of een puzzel makkelijk of moeilijk is?',
+        question: 'Hoe bepaalt Sudoku Toki of een puzzel makkelijk of moeilijk is?',
         answer:
           'Een oplosser die zich gedraagt als een mens lost elke puzzel op en legt de zwaarste techniek vast die hij nodig heeft. Die techniek bepaalt het niveau, dus de beoordeling van een puzzel vertelt je wat je moet kunnen, niet hoeveel cijfers er staan.',
       },
@@ -368,7 +368,7 @@ export const guides = {
   about: {
     whoHeading: 'Wie deze site maakt',
     who: [
-      'Sudoku Haven is een onafhankelijk project. Het wordt niet beheerd door een uitgever of een advertentienetwerk, en de gidsen, de puzzelgenerator en de site zelf worden samen in één project gebouwd.',
+      'Sudoku Toki is een onafhankelijk project. Het wordt niet beheerd door een uitgever of een advertentienetwerk, en de gidsen, de puzzelgenerator en de site zelf worden samen in één project gebouwd.',
       'De site heeft geen accounts, geen analyses en geen advertentiescripts. Alles draait in je browser en de pagina’s zijn gewone statische bestanden.',
     ],
     guaranteeHeading: 'De garantie dat gokken niet nodig is',

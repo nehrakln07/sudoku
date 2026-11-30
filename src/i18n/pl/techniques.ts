@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Pojedynczy kandydat',
     summary: 'Pole, do którego pasuje już tylko jedna cyfra.',
-    title: 'Pojedynczy kandydat – technika sudoku | Sudoku Haven',
+    title: 'Pojedynczy kandydat – technika sudoku | Sudoku Toki',
     description:
       'Poznaj pojedynczego kandydata (Naked Single), pierwszą technikę sudoku: jak znaleźć pole z jedną możliwą cyfrą. Z rysunkiem i wskazówkami.',
     intro: [
@@ -27,7 +27,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Ukryta jedynka',
     summary: 'Cyfra z tylko jednym miejscem w wierszu, kolumnie lub bloku.',
-    title: 'Ukryta jedynka – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'Ukryta jedynka – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj ukrytą jedynkę (Hidden Single): jak znaleźć jedyne pole dla cyfry w wierszu, kolumnie lub bloku. Z rysunkiem i wskazówkami.',
     intro: [
@@ -52,7 +52,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Naga para',
     summary: 'Dwa pola w obszarze z tymi samymi dwoma kandydatami.',
-    title: 'Naga para – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'Naga para – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj nagą parę (Naked Pair): jak dwa pola z tymi samymi dwoma kandydatami pozwalają usunąć te cyfry z reszty obszaru.',
     intro: [
@@ -77,7 +77,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Wskazująca para',
     summary: 'Cyfra ograniczona w bloku do jednego wiersza lub jednej kolumny.',
-    title: 'Wskazująca para – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'Wskazująca para – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj wskazującą parę i trójkę (Pointing Pair): gdy cyfra w bloku leży na jednej linii, możesz usunąć ją z reszty tej linii.',
     intro: [
@@ -102,7 +102,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Redukcja blok-linia',
     summary: 'Cyfra w wierszu lub kolumnie ograniczona do jednego bloku.',
-    title: 'Redukcja blok-linia – technika sudoku | Sudoku Haven',
+    title: 'Redukcja blok-linia – technika sudoku | Sudoku Toki',
     description:
       'Poznaj redukcję blok-linia (Box-Line Reduction): gdy cyfra w wierszu lub kolumnie leży w jednym bloku, usuń ją z reszty tego bloku.',
     intro: [
@@ -126,7 +126,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Ukryta para',
     summary: 'Dwie cyfry, które pasują tylko do tych samych dwóch pól w obszarze.',
-    title: 'Ukryta para – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'Ukryta para – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj ukrytą parę (Hidden Pair): dwie cyfry, które mieszczą się tylko w dwóch polach obszaru, pozwalają usunąć z nich wszystkich innych kandydatów.',
     intro: [
@@ -151,7 +151,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Naga trójka',
     summary: 'Trzy pola w obszarze, których kandydaci pochodzą tylko z trzech cyfr.',
-    title: 'Naga trójka – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'Naga trójka – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj nagą trójkę (Naked Triple): trzy pola z trzema wspólnymi kandydatami pozwalają usunąć te cyfry z reszty obszaru.',
     intro: [
@@ -176,7 +176,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-Wing',
     summary: 'Prostokąt jednej cyfry w dwóch wierszach i dwóch kolumnach.',
-    title: 'X-Wing – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'X-Wing – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj technikę X-Wing: jak cyfra ograniczona w dwóch wierszach do tych samych dwóch kolumn pozwala usunąć ją z reszty tych kolumn.',
     intro: [
@@ -201,7 +201,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-Wing',
     summary: 'Pole środkowe i dwa pola skrzydłowe, które wykluczają wspólną cyfrę.',
-    title: 'XY-Wing – technika sudoku wyjaśniona | Sudoku Haven',
+    title: 'XY-Wing – technika sudoku wyjaśniona | Sudoku Toki',
     description:
       'Poznaj technikę XY-Wing: układ trzech pól z dwoma kandydatami każde, który pozwala usunąć cyfrę z pól widzących oba skrzydła.',
     intro: [
@@ -226,7 +226,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'X-Wing rozszerzony na trzy wiersze i trzy kolumny.',
-    title: 'Swordfish (miecznik) – technika sudoku | Sudoku Haven',
+    title: 'Swordfish (miecznik) – technika sudoku | Sudoku Toki',
     description:
       'Poznaj technikę Swordfish (miecznik): układ jednej cyfry w trzech wierszach, który usuwa ją z reszty trzech kolumn.',
     intro: [

@@ -137,7 +137,7 @@ export const features = {
   },
   learn: {
     index: {
-      title: 'Aprender Sudoku – Lições Passo a Passo | Sudoku Haven',
+      title: 'Aprender Sudoku – Lições Passo a Passo | Sudoku Toki',
       description:
         'Aprender sudoku técnica por técnica: dez lições interativas e curtas, com tabuleiros reais e posições de treino, do único nu ao Swordfish.',
       h1: 'Aprenda sudoku, uma técnica de cada vez',
@@ -173,7 +173,7 @@ export const features = {
       lessonLink: 'Fazer a lição',
       strategyGuide: 'Ler o guia de estratégia',
       index: {
-        title: 'Treino de Sudoku – Exercícios por Técnica | Sudoku Haven',
+        title: 'Treino de Sudoku – Exercícios por Técnica | Sudoku Toki',
         description:
           'Pratique uma técnica de sudoku de cada vez, com exercícios ilimitados criados a partir de jogos reais, do único nu ao Swordfish.',
         h1: 'Exercícios por técnica',
@@ -232,7 +232,7 @@ export const features = {
     dailyCounts: 'Dicas: {hints} · Erros: {mistakes} · Sequência: {streak}',
   },
   play: {
-    title: 'Jogar Qualquer Sudoku – Colar, Importar, Foto | Sudoku Haven',
+    title: 'Jogar Qualquer Sudoku – Colar, Importar, Foto | Sudoku Toki',
     description:
       'Jogue qualquer sudoku: digite ou cole 81 números, importe de uma foto de um sudoku impresso ou abra um link compartilhado. Dicas e revisão incluídas.',
     h1: 'Jogue qualquer sudoku',
@@ -306,7 +306,7 @@ export const features = {
     intro: 'Resolvido como uma pessoa faria, sempre escolhendo a técnica mais simples que faz o jogo avançar.',
   },
   printPack: {
-    title: 'Sudoku {difficulty} para Imprimir – {count} Jogos | Sudoku Haven',
+    title: 'Sudoku {difficulty} para Imprimir – {count} Jogos | Sudoku Toki',
     description:
       'Imprima {count} sudokus {difficulty} grátis em folhas limpas, com as respostas em uma página separada. Escolha letras grandes e jogos por página.',
     h1: 'Sudoku {difficulty} para Imprimir',
@@ -344,7 +344,7 @@ export const features = {
     h1: 'Sudoku Diário',
   },
   widget: {
-    title: 'Widget de Sudoku – Incorpore no Seu Site | Sudoku Haven',
+    title: 'Widget de Sudoku – Incorpore no Seu Site | Sudoku Toki',
     description:
       'Coloque um sudoku jogável no seu site com uma linha de HTML. Escolha tamanho, tema, dificuldade e idioma e copie o código para incorporar.',
     h1: 'Incorpore o Sudoku no seu site',
@@ -368,7 +368,7 @@ export const features = {
     iframeTitle: 'Sudoku',
   },
   kids: {
-    title: 'Sudoku para Crianças – Jogos Fáceis 4×4 e 6×6 | Sudoku Haven',
+    title: 'Sudoku para Crianças – Jogos Fáceis 4×4 e 6×6 | Sudoku Toki',
     description:
       'Sudoku grátis para crianças: tabuleiros pequenos de 4×4 e 6×6, respostas amigáveis e sem cronômetro. Um primeiro passo tranquilo nos jogos de lógica.',
     h1: 'Sudoku para crianças',

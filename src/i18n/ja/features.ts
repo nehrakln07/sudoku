@@ -139,7 +139,7 @@ export const features: Messages['features'] = {
   },
   learn: {
     index: {
-      title: 'ナンプレの学び方｜ステップ式レッスン｜Sudoku Haven',
+      title: 'ナンプレの学び方｜ステップ式レッスン｜Sudoku Toki',
       description:
         'ナンプレをテクニックごとに学べる、短い10回の対話式レッスン。実際の盤面と練習問題で、ネイキッドシングルからソードフィッシュまで身につきます。',
       h1: 'ナンプレを、テクニックごとに学ぼう',
@@ -154,7 +154,7 @@ export const features: Messages['features'] = {
       drillsText: 'すでに知っているテクニックは、無限に出てくる盤面で磨けます。テクニックを1つずつ選んで練習しましょう。',
     },
     lesson: {
-      title: 'レッスン{n}：{technique}｜ナンプレ講座｜Sudoku Haven',
+      title: 'レッスン{n}：{technique}｜ナンプレ講座｜Sudoku Toki',
       description:
         '全{total}回のレッスン{n}：{technique}を、操作できる例題と5つの練習問題で学びます。{summary}',
       h1: 'レッスン{n}：{technique}',
@@ -167,7 +167,7 @@ export const features: Messages['features'] = {
       strategyGuide: '解説ガイドを読む',
     },
     practice: {
-      title: '{technique}の練習｜ナンプレドリル｜Sudoku Haven',
+      title: '{technique}の練習｜ナンプレドリル｜Sudoku Toki',
       description:
         '実際の問題から作った、{technique}のドリルが無制限。手を見つけて、すぐに結果を確認。推測は不要です。',
       h1: '練習：{technique}',
@@ -175,7 +175,7 @@ export const features: Messages['features'] = {
       lessonLink: 'レッスンを受ける',
       strategyGuide: '解説ガイドを読む',
       index: {
-        title: 'ナンプレ練習｜テクニック別ドリル｜Sudoku Haven',
+        title: 'ナンプレ練習｜テクニック別ドリル｜Sudoku Toki',
         description:
           'ネイキッドシングルからソードフィッシュまで、実際の問題から作った無制限のドリルで、テクニックを1つずつ練習できます。',
         h1: 'テクニック別ドリル',
@@ -234,7 +234,7 @@ export const features: Messages['features'] = {
     dailyCounts: 'ヒント：{hints}回 · ミス：{mistakes}回 · 連続：{streak}日',
   },
   play: {
-    title: 'どんなナンプレも遊べる｜貼り付け・写真｜Sudoku Haven',
+    title: 'どんなナンプレも遊べる｜貼り付け・写真｜Sudoku Toki',
     description:
       '好きなナンプレを遊べます。81文字の入力や貼り付け、印刷された問題の写真、共有リンクから取り込めます。ヒントと振り返り機能つき。',
     h1: '好きなナンプレを遊ぼう',
@@ -308,7 +308,7 @@ export const features: Messages['features'] = {
     intro: '人が解くときと同じ流れで、進められるいちばん簡単なテクニックを常に選んで解いています。',
   },
   printPack: {
-    title: 'ナンプレ印刷（{difficulty}）{count}問｜Sudoku Haven',
+    title: 'ナンプレ印刷（{difficulty}）{count}問｜Sudoku Toki',
     description:
       '{difficulty}のナンプレ{count}問を無料で印刷できます。答えは別ページにまとめました。大きな文字や、1ページあたりの問題数も選べます。',
     h1: 'ナンプレ印刷（{difficulty}）',
@@ -346,7 +346,7 @@ export const features: Messages['features'] = {
     h1: 'デイリーナンプレ',
   },
   widget: {
-    title: 'ナンプレウィジェット｜毎日の問題をサイトに埋め込む｜Sudoku Haven',
+    title: 'ナンプレウィジェット｜毎日の問題をサイトに埋め込む｜Sudoku Toki',
     description:
       'HTML1行で、遊べるナンプレをサイトに追加できます。サイズ、テーマ、難易度、言語を選んで、埋め込みコードをコピーしてください。',
     h1: 'ナンプレをサイトに埋め込む',
@@ -370,7 +370,7 @@ export const features: Messages['features'] = {
     iframeTitle: 'ナンプレの問題',
   },
   kids: {
-    title: '子供向けナンプレ｜かんたん4×4・6×6｜Sudoku Haven',
+    title: '子供向けナンプレ｜かんたん4×4・6×6｜Sudoku Toki',
     description:
       '子供向けの無料ナンプレ。4×4と6×6の小さな盤面、やさしいフィードバック、タイマーなし。論理パズルの第一歩にぴったりです。',
     h1: '子供向けナンプレ',

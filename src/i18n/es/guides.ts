@@ -302,7 +302,7 @@ export const guides = {
   levels: {
     title: 'Niveles de dificultad del sudoku: cómo los valoramos',
     description:
-      'Cómo valora Sudoku Haven sus sudokus: fácil, medio, difícil y experto se definen por las técnicas que exigen, no por cuántos números muestran.',
+      'Cómo valora Sudoku Toki sus sudokus: fácil, medio, difícil y experto se definen por las técnicas que exigen, no por cuántos números muestran.',
     h1: 'Niveles de dificultad del sudoku',
     definition:
       'Los niveles de dificultad del sudoku indican lo difícil que es resolverlo con lógica. Aquí el nivel es la técnica más difícil que exige: el fácil solo necesita únicos, el medio añade parejas y trucos de líneas, el difícil añade parejas ocultas, tríos y X-Wing, y el experto añade XY-Wing y pez espada. Nunca depende del número de dígitos iniciales.',
@@ -343,7 +343,7 @@ export const guides = {
     faqHeading: 'Preguntas frecuentes',
     faq: [
       {
-        question: '¿Cómo decide Sudoku Haven si un sudoku es fácil o difícil?',
+        question: '¿Cómo decide Sudoku Toki si un sudoku es fácil o difícil?',
         answer:
           'Un resolutor que se comporta como una persona resuelve cada sudoku y anota la técnica más difícil que necesita. Esa técnica decide el nivel, así que la valoración de un sudoku te dice qué necesitarás saber, no cuántos números hay impresos.',
       },
@@ -369,7 +369,7 @@ export const guides = {
   about: {
     whoHeading: 'Quién hace esta web',
     who: [
-      'Sudoku Haven es un proyecto independiente. No lo gestiona ninguna editorial ni red publicitaria, y las guías, el generador de sudokus y la propia web se construyen juntos en un solo proyecto.',
+      'Sudoku Toki es un proyecto independiente. No lo gestiona ninguna editorial ni red publicitaria, y las guías, el generador de sudokus y la propia web se construyen juntos en un solo proyecto.',
       'La web no tiene cuentas, ni analítica, ni scripts de publicidad. Todo funciona en tu navegador y las páginas son simples archivos estáticos.',
     ],
     guaranteeHeading: 'La garantía de no adivinar',

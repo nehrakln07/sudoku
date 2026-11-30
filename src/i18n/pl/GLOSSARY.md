@@ -57,4 +57,4 @@ after a colon or inside quotation marks („{technique}”).
 - Every count uses a plural block with `one`, `few`, `many`, `other`
   (e.g. dzień / dni / dni / dnia, krok / kroki / kroków / kroku, pole / pola / pól / pola, podpowiedź / podpowiedzi / podpowiedzi / podpowiedzi,
   błąd / błędy / błędów / błędu).
-- Digits stay Western (1-9). Brand "Sudoku Haven" is never translated.
+- Digits stay Western (1-9). Brand "Sudoku Toki" is never translated.

@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: '免費線上數獨｜數獨線上玩｜Sudoku Haven',
+    title: '免費線上數獨｜數獨線上玩｜Sudoku Toki',
     description:
       '免費線上玩數獨，每次都有新題目。支援筆記、提示與每日數獨，分簡單到專家四種難度。免註冊、可離線玩，隨時都能開始。',
     h1: '免費線上數獨',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: '安靜舒適的數獨遊戲空間',
         paragraphs: [
-          'Sudoku Haven 提供乾淨的棋盤、快速的啟動速度，沒有多餘的干擾。上方是一題中等難度的數獨，如果你已經懂規則、又想動動腦，這是很適合的起點。完成之後按下「新題目」，就能馬上再玩一題，每個難度都有數千題等你挑戰。',
+          'Sudoku Toki 提供乾淨的棋盤、快速的啟動速度，沒有多餘的干擾。上方是一題中等難度的數獨，如果你已經懂規則、又想動動腦，這是很適合的起點。完成之後按下「新題目」，就能馬上再玩一題，每個難度都有數千題等你挑戰。',
           '每一題都只有唯一解，而且完全靠邏輯就能解開，所以不需要用猜的。卡關的時候，按下「提示」就會填入一個正確的格子，並告訴你是用哪種技巧找到的。這樣提示就像一堂小小的課，而不是直接公布答案。',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Sudoku Haven 真的免費嗎？',
+        question: 'Sudoku Toki 真的免費嗎？',
         answer: '是的。不需要帳號、沒有付費牆，想玩多少題都可以。',
       },
       {
@@ -47,7 +47,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: '簡單數獨 – 免費新手入門題目 | Sudoku Haven',
+      title: '簡單數獨 – 免費新手入門題目 | Sudoku Toki',
       description:
         '免費玩簡單數獨，適合新手的入門題目，只需要基本的單一數技巧。支援筆記、提示與自動存檔，輕鬆學會數獨。',
       h1: '簡單數獨',
@@ -83,7 +83,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: '中等數獨 – 免費玩邏輯排除題 | Sudoku Haven',
+      title: '中等數獨 – 免費玩邏輯排除題 | Sudoku Toki',
       description:
         '免費玩中等數獨，題目會用到裸數對、指向數對與區塊行列摒除。提供筆記、提示，進度自動儲存，一起練出更強的邏輯力。',
       h1: '中等數獨',
@@ -120,7 +120,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: '困難數獨 – 免費高難度挑戰題 | Sudoku Haven',
+      title: '困難數獨 – 免費高難度挑戰題 | Sudoku Toki',
       description:
         '免費玩困難數獨，題目需要隱數對、裸三鏈數與 X翼。內建筆記、復原、提示與自動存檔，適合想突破瓶頸的進階玩家。',
       h1: '困難數獨',
@@ -157,7 +157,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: '專家數獨 – 本站最難的挑戰題 | Sudoku Haven',
+      title: '專家數獨 – 本站最難的挑戰題 | Sudoku Toki',
       description:
         '免費玩專家數獨，本站最困難的題目，需要劍魚、XY翼等更深入的邏輯。提供提示、筆記，進度自動儲存，挑戰你的極限。',
       h1: '專家數獨',
@@ -195,7 +195,7 @@ export const pages = {
     },
   },
   daily: {
-    title: '每日數獨 – 今日題目 | Sudoku Haven',
+    title: '每日數獨 – 今日題目 | Sudoku Toki',
     description:
       '免費的每日數獨，全球玩家玩同一題。累積你的連續挑戰天數，也可以瀏覽過去每一天的每日數獨存檔，補玩錯過的題目。',
     h1: '每日數獨',
@@ -232,7 +232,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: '{date} 每日數獨 | Sudoku Haven',
+    title: '{date} 每日數獨 | Sudoku Toki',
     description:
       '玩 {date} 的{difficulty}每日數獨。免費、支援筆記、提示與自動存檔，盤面和當天所有玩家拿到的完全一樣。',
     h1: '{date} 每日數獨',
@@ -289,7 +289,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: '數獨解題器 – 逐步解說答案 | Sudoku Haven',
+    title: '數獨解題器 – 逐步解說答案 | Sudoku Toki',
     description:
       '輸入任何一題數獨，立即得到答案，並逐步說明用到的每一種技巧。免費、快速，資料不會離開你的裝置。',
     h1: '數獨解題器',
@@ -325,7 +325,7 @@ export const pages = {
     },
   },
   printable: {
-    title: '數獨列印 – 免費可列印數獨題目 | Sudoku Haven',
+    title: '數獨列印 – 免費可列印數獨題目 | Sudoku Toki',
     description:
       '免費列印各種難度的數獨題目。可選擇難度與每頁題數，答案另附一頁，方便列印後用紙筆慢慢解題。',
     h1: '數獨列印',
@@ -348,14 +348,14 @@ export const pages = {
     },
   },
   about: {
-    title: '關於 Sudoku Haven | Sudoku Haven',
-    description: '了解 Sudoku Haven 為什麼存在、題目如何產生與評定難度，以及本站會如何處理（與不會處理）你的資料。',
-    h1: '關於 Sudoku Haven',
+    title: '關於 Sudoku Toki | Sudoku Toki',
+    description: '了解 Sudoku Toki 為什麼存在、題目如何產生與評定難度，以及本站會如何處理（與不會處理）你的資料。',
+    h1: '關於 Sudoku Toki',
     sections: [
       {
         heading: '這是個什麼樣的網站',
         paragraphs: [
-          'Sudoku Haven 是一個快速、免費的數獨網站。沒有帳號、沒有彈出視窗，也不用等題目載入。所有功能都在你的瀏覽器中執行，網頁本身只是單純的靜態檔案。',
+          'Sudoku Toki 是一個快速、免費的數獨網站。沒有帳號、沒有彈出視窗，也不用等題目載入。所有功能都在你的瀏覽器中執行，網頁本身只是單純的靜態檔案。',
         ],
       },
       {
@@ -374,15 +374,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: '隱私權政策 | Sudoku Haven',
-    description: 'Sudoku Haven 不蒐集任何個人資料。了解本站在你的裝置上儲存了什麼，以及為什麼沒有追蹤程式與帳號。',
+    title: '隱私權政策 | Sudoku Toki',
+    description: 'Sudoku Toki 不蒐集任何個人資料。了解本站在你的裝置上儲存了什麼，以及為什麼沒有追蹤程式與帳號。',
     h1: '隱私權政策',
     updated: '最後更新：2026 年 11 月 29 日',
     sections: [
       {
         heading: '重點摘要',
         paragraphs: [
-          'Sudoku Haven 不會蒐集、出售或分享個人資料。本站沒有帳號、沒有分析程式、沒有廣告程式，也不會設定任何 Cookie。',
+          'Sudoku Toki 不會蒐集、出售或分享個人資料。本站沒有帳號、沒有分析程式、沒有廣告程式，也不會設定任何 Cookie。',
         ],
       },
       {
@@ -407,14 +407,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: '找不到頁面 | Sudoku Haven',
+    title: '找不到頁面 | Sudoku Toki',
     description: '你要找的頁面不存在。',
     h1: '找不到頁面',
     text: '我們找不到這個頁面，它可能已經移動，或是網址打錯了。',
     link: '回去玩數獨',
   },
   strategyIndex: {
-    title: '數獨解題技巧 – 每種技巧完整圖解 | Sudoku Haven',
+    title: '數獨解題技巧 – 每種技巧完整圖解 | Sudoku Toki',
     description:
       '從唯一候選數到劍魚，學會每一種數獨解題技巧。附圖解的逐步教學，依難度從簡單排到專家。',
     h1: '數獨解題技巧',

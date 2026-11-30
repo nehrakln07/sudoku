@@ -60,7 +60,7 @@ placeholders, plural forms, untranslated English, text length, slugs, glossary a
     (strip diacritics; for Korean and Chinese use a readable romanization). Unique within the file; at most 5 page slugs and 3 technique slugs
     may stay identical to English. Example: `/es/dificil`.
 12. **Everything is translated**: alt text, aria labels, share text, error messages, the privacy policy, FAQs. No English may remain on a
-    non-English page. The brand name "Sudoku Haven" stays.
+    non-English page. The brand name "Sudoku Toki" stays.
 13. **Review checklist.** `REVIEW.md` lists everything you were unsure about (term choices, register, search phrases, slug choices, anything
     you guessed), most important first, so a native reviewer knows where to look.
 

@@ -3,7 +3,7 @@
 Game name: 스도쿠
 
 Register: polite 해요체 (friendly, as puzzle and game apps use). Button labels use short noun forms. Hangul everywhere; Latin letters only for
-the brand "Sudoku Haven", the letters X and XY in "X-윙" / "XY-윙", and the multiplication sign ×. Digits stay 1-9.
+the brand "Sudoku Toki", the letters X and XY in "X-윙" / "XY-윙", and the multiplication sign ×. Digits stay 1-9.
 
 Searches the titles and descriptions are written around: 스도쿠 온라인, 스도쿠 무료, 스도쿠 하는 법, 스도쿠 퍼즐, 스도쿠 쉬움 / 어려움 / 전문가,
 스도쿠 인쇄, 스도쿠 풀이, 오늘의 스도쿠.

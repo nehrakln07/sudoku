@@ -2,7 +2,7 @@ export const techniques = {
   'naked-single': {
     name: 'Único nu',
     summary: 'Uma célula em que só um número ainda cabe.',
-    title: 'Único Nu (Candidato Único): Técnica de Sudoku | Sudoku Haven',
+    title: 'Único Nu (Candidato Único): Técnica de Sudoku | Sudoku Toki',
     description: 'Aprenda o único nu, a primeira técnica de sudoku: como achar uma célula com um só número possível, com diagrama e dicas.',
     intro: [
       'Um único nu, também chamado de candidato único, é uma célula vazia que tem só um candidato sobrando. Todos os outros números já aparecem na linha, na coluna ou no bloco da célula, então o que resta tem de ir ali.',
@@ -26,7 +26,7 @@ export const techniques = {
   'hidden-single': {
     name: 'Único oculto',
     summary: 'Um número que só tem uma célula possível em uma linha, coluna ou bloco.',
-    title: 'Único Oculto – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'Único Oculto – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o único oculto: como achar a única célula onde um número pode ir em uma linha, coluna ou bloco, com diagrama e dicas.',
     intro: [
       'Um único oculto é um número que cabe em apenas uma célula de uma linha, coluna ou bloco, mesmo que essa célula ainda tenha vários candidatos. O número está escondido entre as outras anotações.',
@@ -50,7 +50,7 @@ export const techniques = {
   'naked-pair': {
     name: 'Par nu',
     summary: 'Duas células de uma região com os mesmos dois candidatos.',
-    title: 'Par Nu – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'Par Nu – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o par nu: como duas células com os mesmos dois candidatos permitem remover esses números do resto da região.',
     intro: [
       'Um par nu são duas células da mesma linha, coluna ou bloco que têm exatamente os mesmos dois candidatos. Esses dois números têm de preencher essas duas células, então não podem ir a mais nenhum lugar da região.',
@@ -74,7 +74,7 @@ export const techniques = {
   'pointing-pair': {
     name: 'Par apontador',
     summary: 'Um número restrito a uma linha ou coluna dentro de um bloco.',
-    title: 'Par Apontador – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'Par Apontador – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda pares e trios apontadores: quando um número de um bloco fica limitado a uma linha, você o remove do resto dessa linha.',
     intro: [
       'Um par apontador aparece quando todos os candidatos de um número dentro de um bloco estão na mesma linha ou na mesma coluna. O número tem de cair nessa linha dentro do bloco, então não pode aparecer na mesma linha fora do bloco.',
@@ -98,7 +98,7 @@ export const techniques = {
   'box-line-reduction': {
     name: 'Redução bloco-linha',
     summary: 'Um número de uma linha ou coluna restrito a um só bloco.',
-    title: 'Redução Bloco-Linha – Técnica de Sudoku | Sudoku Haven',
+    title: 'Redução Bloco-Linha – Técnica de Sudoku | Sudoku Toki',
     description: 'Aprenda a redução bloco-linha: quando um número de uma linha ou coluna fica limitado a um bloco, remova-o do resto desse bloco.',
     intro: [
       'A redução bloco-linha, também conhecida como reivindicação (claiming), funciona no sentido oposto ao do par apontador. Se todos os candidatos de um número em uma linha ou coluna estão dentro de um bloco, o número tem de estar nesse bloco, então pode ser removido das outras células do bloco.',
@@ -121,7 +121,7 @@ export const techniques = {
   'hidden-pair': {
     name: 'Par oculto',
     summary: 'Dois números que só cabem nas mesmas duas células de uma região.',
-    title: 'Par Oculto – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'Par Oculto – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o par oculto: dois números que aparecem em apenas duas células de uma região permitem limpar os outros candidatos delas.',
     intro: [
       'Um par oculto são dois números que, dentro de uma região, só podem ir nas mesmas duas células. Essas células precisam conter esses dois números, então todos os outros candidatos delas podem ser removidos.',
@@ -145,7 +145,7 @@ export const techniques = {
   'naked-triple': {
     name: 'Trio nu',
     summary: 'Três células de uma região cujos candidatos vêm de apenas três números.',
-    title: 'Trio Nu – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'Trio Nu – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o trio nu: três células que dividem três candidatos permitem remover esses números do resto da região.',
     intro: [
       'Um trio nu são três células de uma região cujos candidatos, somados, são apenas três números. Não é preciso que cada célula tenha os três. Por exemplo, as células podem ter 1/5, 5/9 e 1/9.',
@@ -169,7 +169,7 @@ export const techniques = {
   'x-wing': {
     name: 'X-Wing',
     summary: 'Um retângulo de um número em duas linhas e duas colunas.',
-    title: 'X-Wing – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'X-Wing – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o X-Wing: como um número restrito às mesmas duas colunas em duas linhas permite removê-lo do resto dessas colunas.',
     intro: [
       'O X-Wing (“asa em X”, nome que os jogadores brasileiros mantêm em inglês) envolve um número e quatro células que formam um retângulo. Se em duas linhas o número só pode ir nas mesmas duas colunas, ele tem de ocupar dois cantos opostos do retângulo. De qualquer jeito, cada uma dessas colunas recebe o número em uma das duas linhas.',
@@ -193,7 +193,7 @@ export const techniques = {
   'xy-wing': {
     name: 'XY-Wing',
     summary: 'Uma célula pivô e duas células pinça que forçam a saída de um número em comum.',
-    title: 'XY-Wing – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'XY-Wing – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o XY-Wing: um padrão de três células com dois candidatos cada, que elimina um número das células que enxergam as duas pinças.',
     intro: [
       'O XY-Wing (“asa XY”, também mantido em inglês no Brasil) usa três células que têm exatamente dois candidatos cada. O pivô tem X e Y. Uma pinça, que enxerga o pivô, tem X e Z. A outra pinça, que também enxerga o pivô, tem Y e Z.',
@@ -217,7 +217,7 @@ export const techniques = {
   swordfish: {
     name: 'Swordfish',
     summary: 'Um X-Wing estendido a três linhas e três colunas.',
-    title: 'Swordfish – Técnica de Sudoku Explicada | Sudoku Haven',
+    title: 'Swordfish – Técnica de Sudoku Explicada | Sudoku Toki',
     description: 'Aprenda o Swordfish: um padrão de três linhas para um número que o remove do resto de três colunas.',
     intro: [
       'O Swordfish (“peixe-espada”, mas quase todo mundo usa o nome em inglês) estende o X-Wing para três linhas. Para um número, pegue três linhas em que ele tenha dois ou três candidatos, todos dentro das mesmas três colunas. O número ocupa uma célula em cada linha, então vai usar as três colunas.',

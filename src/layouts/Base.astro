@@ -4,7 +4,7 @@ import '../styles/base.css';
 import '../styles/board.css';
 import '../styles/diagram.css';
 import '../styles/print.css';
-import { SITE_NAME, SITE_URL, type Locale } from '../config';
+import { GTM_ID, SITE_NAME, SITE_URL, type Locale } from '../config';
 import { preferredLocale, runBanner, type BannerData } from '../i18n/banner';
 import { LIVE, info } from '../i18n/registry';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -53,6 +53,8 @@ const bannerData: BannerData = {
     }),
   ),
 };
+// Standard Google Tag Manager snippet; skipped entirely when GTM_ID is empty.
+const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(GTM_ID)});`;
 const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, ${preferredLocale.toString()});`;
 ---
 
@@ -60,6 +62,7 @@ const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, $
 <html lang={here.code} dir={here.dir}>
   <head>
     <meta charset="utf-8" />
+    {GTM_ID && <script is:inline set:html={gtmScript} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -108,6 +111,11 @@ const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, $
     {allJsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
   </head>
   <body>
+    {GTM_ID && (
+      <noscript>
+        <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager" />
+      </noscript>
+    )}
     <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <Header locale={locale} path={path} ui={ui} />
     <div class="container">

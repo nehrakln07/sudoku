@@ -303,7 +303,7 @@ export const guides = {
   levels: {
     title: 'Níveis de Dificuldade do Sudoku: Como Classificamos',
     description:
-      'Como o Sudoku Haven classifica os jogos: fácil, médio, difícil e especialista são definidos pelas técnicas exigidas, e não pelos números dados.',
+      'Como o Sudoku Toki classifica os jogos: fácil, médio, difícil e especialista são definidos pelas técnicas exigidas, e não pelos números dados.',
     h1: 'Níveis de Dificuldade do Sudoku Explicados',
     definition:
       'Os níveis do sudoku dizem o quanto um jogo é difícil de resolver por lógica. Aqui, o nível é a técnica mais difícil que o jogo exige: o fácil pede só únicos, o médio acrescenta pares e truques de linha, o difícil, pares ocultos, trios e X-Wing, e o especialista, XY-Wing e Swordfish. Nunca é a quantidade de pistas.',
@@ -344,7 +344,7 @@ export const guides = {
     faqHeading: 'Perguntas frequentes',
     faq: [
       {
-        question: 'Como o Sudoku Haven decide se um jogo é fácil ou difícil?',
+        question: 'Como o Sudoku Toki decide se um jogo é fácil ou difícil?',
         answer:
           'Um resolvedor que se comporta como uma pessoa resolve cada jogo e registra a técnica mais difícil de que precisa. Essa técnica decide o nível, então a classificação de um jogo diz o que você precisará saber, e não quantos números vêm impressos.',
       },
@@ -370,7 +370,7 @@ export const guides = {
   about: {
     whoHeading: 'Quem faz este site',
     who: [
-      'O Sudoku Haven é um projeto independente. Não é mantido por uma editora nem por uma rede de publicidade, e os guias, o gerador de jogos e o próprio site são construídos juntos em um só projeto.',
+      'O Sudoku Toki é um projeto independente. Não é mantido por uma editora nem por uma rede de publicidade, e os guias, o gerador de jogos e o próprio site são construídos juntos em um só projeto.',
       'O site não tem contas, nem análise de uso, nem scripts de publicidade. Tudo roda no seu navegador e as páginas são simples arquivos estáticos.',
     ],
     guaranteeHeading: 'A garantia de zero chute',

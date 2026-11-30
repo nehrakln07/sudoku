@@ -1,6 +1,6 @@
 export const pages = {
   home: {
-    title: 'Sudoku en ligne gratuit – Jouer au Sudoku | Sudoku Haven',
+    title: 'Sudoku en ligne gratuit – Jouer au Sudoku | Sudoku Toki',
     description:
       'Jouez au sudoku gratuit en ligne avec une nouvelle grille à chaque partie. Notes, indices, grille du jour et quatre niveaux. Sans inscription, hors ligne.',
     h1: 'Jouer au Sudoku gratuit en ligne',
@@ -9,7 +9,7 @@ export const pages = {
       {
         heading: 'Un coin tranquille pour jouer au Sudoku',
         paragraphs: [
-          'Sudoku Haven vous offre une grille claire, un démarrage immédiat et rien qui vous gêne. La grille ci-dessus est de niveau moyen, un bon compromis si vous connaissez les règles mais aimez encore réfléchir. Une fois terminée, cliquez sur Nouvelle grille pour en lancer une autre : des milliers vous attendent à chaque niveau.',
+          'Sudoku Toki vous offre une grille claire, un démarrage immédiat et rien qui vous gêne. La grille ci-dessus est de niveau moyen, un bon compromis si vous connaissez les règles mais aimez encore réfléchir. Une fois terminée, cliquez sur Nouvelle grille pour en lancer une autre : des milliers vous attendent à chaque niveau.',
           'Chaque grille a une solution unique et se résout par la seule logique, sans jamais deviner. Si vous bloquez, le bouton Indice remplit une case correcte et nomme la technique qui la révèle. Vous recevez ainsi une petite leçon plutôt qu’une solution toute faite.',
         ],
       },
@@ -28,7 +28,7 @@ export const pages = {
     ],
     faq: [
       {
-        question: 'Sudoku Haven est-il vraiment gratuit ?',
+        question: 'Sudoku Toki est-il vraiment gratuit ?',
         answer: 'Oui. Il n’y a ni compte, ni abonnement, ni limite au nombre de grilles que vous pouvez jouer.',
       },
       {
@@ -49,7 +49,7 @@ export const pages = {
   },
   levels: {
     easy: {
-      title: 'Sudoku facile – Grilles pour débutants | Sudoku Haven',
+      title: 'Sudoku facile – Grilles pour débutants | Sudoku Toki',
       description:
         'Jouez gratuitement au Sudoku facile en ligne. Des grilles pour débutants, résolues avec de simples singletons, avec notes, indices et sauvegarde.',
       h1: 'Sudoku facile',
@@ -85,7 +85,7 @@ export const pages = {
       ],
     },
     medium: {
-      title: 'Sudoku moyen – Grilles gratuites en ligne | Sudoku Haven',
+      title: 'Sudoku moyen – Grilles gratuites en ligne | Sudoku Toki',
       description:
         'Jouez gratuitement au Sudoku moyen en ligne. Des grilles qui demandent paires nues, paires pointantes et réduction ligne-boîte, avec notes et indices.',
       h1: 'Sudoku moyen',
@@ -122,7 +122,7 @@ export const pages = {
       ],
     },
     hard: {
-      title: 'Sudoku difficile – Grilles exigeantes | Sudoku Haven',
+      title: 'Sudoku difficile – Grilles exigeantes | Sudoku Toki',
       description:
         'Jouez gratuitement au Sudoku difficile en ligne. Des grilles qui exigent paires cachées, triplets nus et X-Wing. Notes, annulation, indices et sauvegarde.',
       h1: 'Sudoku difficile',
@@ -159,7 +159,7 @@ export const pages = {
       ],
     },
     expert: {
-      title: 'Sudoku expert – Les grilles les plus dures | Sudoku Haven',
+      title: 'Sudoku expert – Les grilles les plus dures | Sudoku Toki',
       description:
         'Jouez gratuitement au Sudoku expert en ligne. Les grilles les plus coriaces, bâties autour de l’espadon, du XY-Wing et d’une logique plus profonde.',
       h1: 'Sudoku expert',
@@ -197,7 +197,7 @@ export const pages = {
     },
   },
   daily: {
-    title: 'Sudoku du jour – La grille d’aujourd’hui | Sudoku Haven',
+    title: 'Sudoku du jour – La grille d’aujourd’hui | Sudoku Toki',
     description:
       'Le Sudoku gratuit du jour, la même grille pour tous les joueurs. Gardez votre série en cours et parcourez les archives des grilles passées.',
     h1: 'Sudoku du jour',
@@ -234,7 +234,7 @@ export const pages = {
     ],
   },
   archive: {
-    title: 'Sudoku du jour – {date} | Sudoku Haven',
+    title: 'Sudoku du jour – {date} | Sudoku Toki',
     description: 'Sudoku du jour de niveau {difficulty}, {date} : grille gratuite, identique pour tous, avec notes, indices et sauvegarde.',
     h1: 'Sudoku du jour, {date}',
     lead: 'La grille du {weekday}, de niveau {difficulty}. Les grilles des archives ne changent jamais.',
@@ -290,7 +290,7 @@ export const pages = {
     ],
   },
   solver: {
-    title: 'Solveur de Sudoku – Solution pas à pas | Sudoku Haven',
+    title: 'Solveur de Sudoku – Solution pas à pas | Sudoku Toki',
     description:
       'Saisissez n’importe quelle grille de sudoku et obtenez la solution, avec l’explication pas à pas de chaque technique. Gratuit, instantané et privé.',
     h1: 'Solveur de Sudoku',
@@ -326,7 +326,7 @@ export const pages = {
     },
   },
   printable: {
-    title: 'Sudoku à imprimer – Grilles gratuites | Sudoku Haven',
+    title: 'Sudoku à imprimer – Grilles gratuites | Sudoku Toki',
     description:
       'Imprimez des grilles de sudoku gratuites, de tous niveaux. Choisissez la difficulté et le nombre de grilles par page, avec les solutions à part.',
     h1: 'Sudoku à imprimer',
@@ -349,14 +349,14 @@ export const pages = {
     },
   },
   about: {
-    title: 'À propos de Sudoku Haven | Sudoku Haven',
-    description: 'Pourquoi Sudoku Haven existe, comment ses grilles sont créées et notées, et ce que le site fait (et ne fait pas) de vos données.',
-    h1: 'À propos de Sudoku Haven',
+    title: 'À propos de Sudoku Toki | Sudoku Toki',
+    description: 'Pourquoi Sudoku Toki existe, comment ses grilles sont créées et notées, et ce que le site fait (et ne fait pas) de vos données.',
+    h1: 'À propos de Sudoku Toki',
     sections: [
       {
         heading: 'Ce qu’est ce site',
         paragraphs: [
-          'Sudoku Haven est un site de Sudoku rapide et gratuit. Il n’a ni compte, ni fenêtre intempestive, ni attente pour charger une grille. Tout s’exécute dans votre navigateur, et les pages sont de simples fichiers statiques.',
+          'Sudoku Toki est un site de Sudoku rapide et gratuit. Il n’a ni compte, ni fenêtre intempestive, ni attente pour charger une grille. Tout s’exécute dans votre navigateur, et les pages sont de simples fichiers statiques.',
         ],
       },
       {
@@ -375,15 +375,15 @@ export const pages = {
     ],
   },
   privacy: {
-    title: 'Politique de confidentialité | Sudoku Haven',
-    description: 'Sudoku Haven ne collecte aucune donnée personnelle. Découvrez ce qui est stocké sur votre appareil et pourquoi il n’y a ni traceurs ni comptes.',
+    title: 'Politique de confidentialité | Sudoku Toki',
+    description: 'Sudoku Toki ne collecte aucune donnée personnelle. Découvrez ce qui est stocké sur votre appareil et pourquoi il n’y a ni traceurs ni comptes.',
     h1: 'Politique de confidentialité',
     updated: 'Dernière mise à jour : 29 novembre 2026',
     sections: [
       {
         heading: 'En bref',
         paragraphs: [
-          'Sudoku Haven ne collecte, ne vend et ne partage aucune donnée personnelle. Il n’y a ni compte, ni script d’analyse, ni script publicitaire, ni cookie déposé par ce site.',
+          'Sudoku Toki ne collecte, ne vend et ne partage aucune donnée personnelle. Il n’y a ni compte, ni script d’analyse, ni script publicitaire, ni cookie déposé par ce site.',
         ],
       },
       {
@@ -408,14 +408,14 @@ export const pages = {
     ],
   },
   notFound: {
-    title: 'Page introuvable | Sudoku Haven',
+    title: 'Page introuvable | Sudoku Toki',
     description: 'La page que vous cherchiez n’existe pas.',
     h1: 'Page introuvable',
     text: 'Nous n’avons pas trouvé cette page. Elle a peut-être été déplacée, ou l’adresse contient une faute de frappe.',
     link: 'Jouer au Sudoku à la place',
   },
   strategyIndex: {
-    title: 'Stratégies de Sudoku – Techniques expliquées | Sudoku Haven',
+    title: 'Stratégies de Sudoku – Techniques expliquées | Sudoku Toki',
     description:
       'Apprenez toutes les techniques de Sudoku, du singleton nu à l’espadon. Des guides pas à pas avec schémas, classés du niveau facile au niveau expert.',
     h1: 'Stratégies de Sudoku',
