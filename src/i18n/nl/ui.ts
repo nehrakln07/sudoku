@@ -24,8 +24,11 @@ export const ui = {
     label: 'Voettekst',
     about: 'Over ons',
     privacy: 'Privacy',
+    terms: 'Voorwaarden',
+    disclaimer: 'Vrijwaring',
+    contact: 'Contact opnemen',
     copyright: '© {year} {site}',
-    note: 'Geen accounts en geen tracking. Je spellen en statistieken blijven op je eigen apparaat.',
+    note: 'Geen accounts. Je spellen en statistieken blijven op je eigen apparaat.',
   },
   breadcrumbs: {
     label: 'Kruimelpad',

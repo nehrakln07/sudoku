@@ -24,8 +24,11 @@ export const ui = {
     label: 'Stopka',
     about: 'O nas',
     privacy: 'Prywatność',
+    terms: 'Regulamin',
+    disclaimer: 'Zastrzeżenia',
+    contact: 'Kontakt',
     copyright: '© {year} {site}',
-    note: 'Bez kont i bez śledzenia. Twoje gry i statystyki zostają na Twoim urządzeniu.',
+    note: 'Bez kont. Twoje gry i statystyki zostają na Twoim urządzeniu.',
   },
   breadcrumbs: {
     label: 'Ścieżka nawigacji',

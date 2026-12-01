@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: 'Chi realizza questo sito',
     who: [
       'Sudoku Toki è un progetto indipendente. Non è gestito da un editore né da una rete pubblicitaria, e le guide, il generatore di schemi e il sito stesso sono costruiti insieme in un unico progetto.',
-      'Il sito non ha account, analisi né script pubblicitari. Tutto gira nel tuo browser e le pagine sono semplici file statici.',
+      'Il sito non ha account e le tue partite restano nel tuo browser. È gratuito e si sostiene con gli annunci di Google AdSense, che non compaiono mai dentro la griglia di gioco né nella sezione Bambini.',
     ],
     guaranteeHeading: 'La nostra garanzia: niente tentativi a caso',
     guarantee: [
@@ -377,8 +377,8 @@ export const guides = {
       'All’ultimo conteggio, il controllo ha riguardato {total} schemi, e quelli risolti con la sola logica sono {solved}.',
     ],
     contactHeading: 'Contatti',
-    contact: 'Domande, correzioni e idee sono benvenute. Il modo migliore per raggiungerci è {link} sulla pagina del nostro progetto.',
-    contactLinkText: 'aprire una segnalazione',
+    contact: 'Domande, correzioni e idee sono benvenute. Per scriverci, vai alla pagina {link}.',
+    contactLinkText: 'contatti',
     contactLabel: 'Contatti',
   },
 

@@ -24,8 +24,11 @@ export const ui = {
     label: 'Fußbereich',
     about: 'Über uns',
     privacy: 'Datenschutz',
+    terms: 'Nutzungsbedingungen',
+    disclaimer: 'Haftungsausschluss',
+    contact: 'Kontakt',
     copyright: '© {year} {site}',
-    note: 'Keine Konten und kein Tracking. Deine Spiele und Statistiken bleiben auf deinem Gerät.',
+    note: 'Keine Konten. Deine Spiele und Statistiken bleiben auf deinem Gerät.',
   },
   breadcrumbs: {
     label: 'Brotkrumennavigation',

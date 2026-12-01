@@ -9,7 +9,7 @@ import { buildDate } from './lib/puzzles-build';
 
 export type ViewKey =
   | 'Home' | 'Level' | 'Daily' | 'DailyArchive' | 'HowToPlay' | 'StrategyIndex' | 'Technique' | 'Solver'
-  | 'PrintableIndex' | 'PrintPack' | 'About' | 'Privacy' | 'Glossary' | 'Levels' | 'LearnIndex' | 'Lesson' | 'PracticeIndex'
+  | 'PrintableIndex' | 'PrintPack' | 'About' | 'Privacy' | 'Terms' | 'Disclaimer' | 'Contact' | 'Glossary' | 'Levels' | 'LearnIndex' | 'Lesson' | 'PracticeIndex'
   | 'Practice' | 'Play' | 'Kids' | 'Widget' | 'Embed';
 
 export interface RouteEntry {
@@ -45,6 +45,9 @@ export function routeEntries(): RouteEntry[] {
     { view: 'Levels', path: '/difficulty-levels/', needsGuides: true },
     { view: 'About', path: '/about/' },
     { view: 'Privacy', path: '/privacy/' },
+    { view: 'Terms', path: '/terms/' },
+    { view: 'Disclaimer', path: '/disclaimer/' },
+    { view: 'Contact', path: '/contact/' },
     { view: 'LearnIndex', path: '/learn/' },
     ...TECHNIQUE_ORDER.map((id): RouteEntry => ({ view: 'Lesson', path: `/learn/${id}/`, props: { id }, noindex: true, unlisted: true })),
     { view: 'PracticeIndex', path: '/practice/', noindex: true, unlisted: true },

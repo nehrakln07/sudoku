@@ -376,14 +376,14 @@ export const pages = {
   },
   privacy: {
     title: 'Informativa sulla privacy | Sudoku Toki',
-    description: 'Sudoku Toki non raccoglie dati personali. Scopri cosa viene salvato sul tuo dispositivo e perché non ci sono tracker né account.',
+    description: 'Come Sudoku Toki tratta i dati: cosa resta sul tuo dispositivo, come funzionano gli annunci Google AdSense e i cookie, e quali scelte hai.',
     h1: 'Informativa sulla privacy',
-    updated: 'Ultimo aggiornamento: 29 novembre 2026',
+    updated: 'Ultimo aggiornamento: 1 dicembre 2026',
     sections: [
       {
         heading: 'In breve',
         paragraphs: [
-          'Sudoku Toki non raccoglie, vende né condivide dati personali. Non ci sono account, script di analisi, script pubblicitari né cookie impostati da questo sito.',
+          'Sudoku Toki non ha account e non ti chiede mai informazioni personali, e le tue partite restano nel tuo browser. Per mantenere il sito gratuito mostriamo annunci di Google AdSense e usiamo Google Tag Manager per misurare l’uso in forma anonima. Questi servizi di Google possono usare cookie e tecnologie simili, come spiegato più sotto.',
         ],
       },
       {
@@ -400,9 +400,9 @@ export const pages = {
         ],
       },
       {
-        heading: 'Log del server',
+        heading: 'Hosting',
         paragraphs: [
-          'Il sito è ospitato su Cloudflare Pages. Come qualsiasi host web, Cloudflare elabora dati tecnici delle richieste, come gli indirizzi IP, per fornire e proteggere il sito. Questo è regolato dall’informativa sulla privacy di Cloudflare, e noi non riceviamo né usiamo quelle informazioni.',
+          'Il sito è ospitato su Vercel. Come qualsiasi host web, Vercel elabora dati tecnici delle richieste, come gli indirizzi IP, per fornire e proteggere il sito. Questo è regolato dall’informativa sulla privacy di Vercel, e noi non usiamo quelle informazioni.',
         ],
       },
     ],

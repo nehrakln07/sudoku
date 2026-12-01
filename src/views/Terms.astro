@@ -1,0 +1,20 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import Sections from '../components/Sections.astro';
+import { CONTACT_EMAIL, SITE_NAME } from '../config';
+import { getMessages } from '../i18n';
+import { formatSections } from '../i18n/legal';
+
+const { locale } = Astro.props;
+const copy = getMessages(locale).legal.terms;
+---
+
+<ContentPage view="Terms" locale={locale} path="/terms/" title={copy.title} description={copy.description}>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{copy.h1}</h1>
+      <p class="muted">{copy.updated}</p>
+    </header>
+    <Sections sections={formatSections(copy.sections, { email: CONTACT_EMAIL, site: SITE_NAME })} />
+  </article>
+</ContentPage>

@@ -22,7 +22,7 @@ Please look at these first, most important first. Everything was written by an A
    (個 for candidates and cells, 題 for puzzles, 步 for steps, 天 for days).
 9. **Facts that differ from English**: the About page lists Traditional Chinese among the languages (English text lists four languages);
    please check this still matches the final language list when the site goes live. Daily weekday difficulty text keeps 週一／週二 and 週六.
-10. **Date format** and weekday names come from Intl in code, not written here. The privacy page date is written as 2026 年 11 月 29 日.
+10. **Date format** and weekday names come from Intl in code, not written here. The privacy page date is written as 2026 年 12 月 1 日.
 11. **Terms**: 提示 (hint) vs 提示數字 (given digits) share a word; 筆記 (notes) and "鉛筆標記" (pencil marks) are explained once in the how-to FAQ.
 
 ## Added with the live switch
@@ -51,4 +51,4 @@ Please check these first, most important first:
 9. **Cell references** use `R4C7` as in the game (`features.hint.cellShort`); the glossary explains it as 第 4 橫列、第 7 直行.
 10. **Titles and descriptions.** All guide titles are at most 42 characters and descriptions 40-125. The old `techniques.ts` page titles are kept but are
     no longer shown on live pages (the guide titles replace them). The printable pack title is now 「{difficulty}數獨列印｜{count} 題」.
-11. **Contact link text** 「提交議題」 stands for "open an issue" on the project page; check it is understood (GitHub users may say "開 issue").
+11. **Contact link text** 「聯絡我們」 on the About page points to the Contact page; 「提交議題」 on the Contact page stands for "open an issue" on the project page; check it is understood (GitHub users may say "開 issue").

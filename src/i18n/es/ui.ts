@@ -24,8 +24,11 @@ export const ui = {
     label: 'Pie de página',
     about: 'Acerca de',
     privacy: 'Privacidad',
+    terms: 'Términos',
+    disclaimer: 'Aviso legal',
+    contact: 'Contacto',
     copyright: '© {year} {site}',
-    note: 'Sin cuentas y sin rastreo. Tus partidas y estadísticas se quedan en tu dispositivo.',
+    note: 'Sin cuentas. Tus partidas y estadísticas se quedan en tu dispositivo.',
   },
   breadcrumbs: {
     label: 'Ruta de navegación',

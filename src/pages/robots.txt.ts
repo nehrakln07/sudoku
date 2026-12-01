@@ -6,6 +6,8 @@ import { SITE_URL } from '../config';
  * permission is explicit, not just implied by the wildcard.
  */
 const NAMED_CRAWLERS = [
+  'Googlebot', // Google Search
+  'Mediapartners-Google', // Google AdSense: reads pages to choose and approve ads
   'GPTBot', // OpenAI: model training
   'OAI-SearchBot', // OpenAI: ChatGPT search
   'ChatGPT-User', // OpenAI: fetches when a ChatGPT user asks
@@ -13,6 +15,7 @@ const NAMED_CRAWLERS = [
   'Claude-SearchBot', // Anthropic: search results
   'PerplexityBot', // Perplexity: search index
   'Google-Extended', // Google: Gemini and AI grounding
+  'AdsBot-Google', // Google: checks landing pages and ad quality
   'Bingbot', // Microsoft Bing, also behind Copilot answers
   'Applebot', // Apple: Siri and Spotlight
 ];

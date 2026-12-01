@@ -24,8 +24,11 @@ export const ui = {
     label: 'Piè di pagina',
     about: 'Chi siamo',
     privacy: 'Privacy',
+    terms: 'Termini',
+    disclaimer: 'Disclaimer',
+    contact: 'Contatti',
     copyright: '© {year} {site}',
-    note: 'Nessun account e nessun tracciamento. Partite e statistiche restano sul tuo dispositivo.',
+    note: 'Nessun account. Partite e statistiche restano sul tuo dispositivo.',
   },
   breadcrumbs: {
     label: 'Percorso di navigazione',

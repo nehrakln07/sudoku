@@ -4,9 +4,11 @@ import { localePath } from '../i18n/utils';
 import { getGuides } from '../i18n';
 import { builtFor, routeEntries } from '../routes';
 import About from '../views/About.astro';
+import Contact from '../views/Contact.astro';
 import Daily from '../views/Daily.astro';
 import DailyArchive from '../views/DailyArchive.astro';
 import Glossary from '../views/Glossary.astro';
+import Disclaimer from '../views/Disclaimer.astro';
 import Embed from '../views/Embed.astro';
 import Home from '../views/Home.astro';
 import HowToPlay from '../views/HowToPlay.astro';
@@ -24,11 +26,12 @@ import Privacy from '../views/Privacy.astro';
 import Solver from '../views/Solver.astro';
 import StrategyIndex from '../views/StrategyIndex.astro';
 import Technique from '../views/Technique.astro';
+import Terms from '../views/Terms.astro';
 import Widget from '../views/Widget.astro';
 
 const VIEWS = {
-  About, Daily, DailyArchive, Embed, Glossary, Home, HowToPlay, Kids, LearnIndex, Lesson, Level, Levels, Play, Practice,
-  PracticeIndex, PrintableIndex, PrintPack, Privacy, Solver, StrategyIndex, Technique, Widget,
+  About, Contact, Daily, DailyArchive, Disclaimer, Embed, Glossary, Home, HowToPlay, Kids, LearnIndex, Lesson, Level, Levels, Play, Practice,
+  PracticeIndex, PrintableIndex, PrintPack, Privacy, Solver, StrategyIndex, Technique, Terms, Widget,
 };
 
 /** One page per route entry and built language. Addresses come from each language's slugs. */

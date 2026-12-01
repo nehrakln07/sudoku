@@ -1,0 +1,30 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import Sections from '../components/Sections.astro';
+import { CONTACT_EMAIL, CONTACT_URL, SITE_NAME } from '../config';
+import { getMessages } from '../i18n';
+import { format } from '../i18n/format';
+import { formatSections } from '../i18n/legal';
+
+const { locale } = Astro.props;
+const copy = getMessages(locale).legal.contact;
+const values = { email: CONTACT_EMAIL, site: SITE_NAME };
+const [issuesBefore, issuesAfter] = copy.issues.split('{link}');
+---
+
+<ContentPage view="Contact" locale={locale} path="/contact/" title={copy.title} description={copy.description}>
+  <article class="prose">
+    <header class="page-head">
+      <h1>{copy.h1}</h1>
+      <p class="lead">{format(copy.lead, values)}</p>
+    </header>
+    <p>
+      <strong>{copy.emailLabel}:</strong>
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+    <Sections sections={formatSections(copy.sections, values)} />
+    <p>
+      {issuesBefore}<a href={CONTACT_URL} rel="noopener">{copy.issuesLink}</a>{issuesAfter}
+    </p>
+  </article>
+</ContentPage>

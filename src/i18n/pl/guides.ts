@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: 'Kto tworzy tę stronę',
     who: [
       'Sudoku Toki to niezależny projekt. Nie prowadzi go wydawca ani sieć reklamowa, a poradniki, generator łamigłówek i sama strona powstają razem w jednym projekcie.',
-      'Strona nie ma kont, analityki ani skryptów reklamowych. Wszystko działa w Twojej przeglądarce, a strony to zwykłe pliki statyczne.',
+      'Strona nie ma kont, a Twoje gry zostają w przeglądarce. Jest bezpłatna i utrzymuje się z reklam Google AdSense, które nigdy nie pojawiają się na planszy ani w sekcji dla dzieci.',
     ],
     guaranteeHeading: 'Gwarancja bez zgadywania',
     guarantee: [
@@ -377,8 +377,8 @@ export const guides = {
       'Podczas ostatniego sprawdzenia objęto {total} łamigłówek, a wszystkie {solved} zostały rozwiązane samą logiką.',
     ],
     contactHeading: 'Kontakt',
-    contact: 'Pytania, poprawki i pomysły są mile widziane. Najłatwiej skontaktować się z nami na stronie naszego projektu: {link}.',
-    contactLinkText: 'otwórz zgłoszenie',
+    contact: 'Pytania, poprawki i pomysły są mile widziane. Skorzystaj z naszej {link}, aby się z nami skontaktować.',
+    contactLinkText: 'strony kontaktowej',
     contactLabel: 'Kontakt',
   },
 

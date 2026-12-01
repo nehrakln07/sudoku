@@ -7,11 +7,11 @@ import Base from '../layouts/Base.astro';
 
 const copies = LOCALES.map((locale) => ({ locale, ...getMessages(locale).pages.notFound }));
 const en = copies[0];
-// Cloudflare Pages serves one 404 for the whole site, so every built language is on the page.
+// The host serves one 404 for the whole site, so every built language is on the page.
 const prefixes = BUILT.filter((l) => l.prefix).map((l) => ({ prefix: l.prefix, code: l.code, dir: l.dir }));
 ---
 
-<Base locale="en" path="/404/" title={en.title} description={en.description} noindex>
+<Base locale="en" path="/404/" title={en.title} description={en.description} noindex adFree>
   <article class="prose">
     {
       copies.map((c) => (

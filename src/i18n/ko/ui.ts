@@ -24,8 +24,11 @@ export const ui = {
     label: '하단 메뉴',
     about: '소개',
     privacy: '개인정보',
+    terms: '이용약관',
+    disclaimer: '면책 조항',
+    contact: '문의',
     copyright: '© {year} {site}',
-    note: '계정도, 추적도 없어요. 게임 기록과 통계는 내 기기에만 저장돼요.',
+    note: '계정이 없어요. 게임 기록과 통계는 내 기기에만 저장돼요.',
   },
   breadcrumbs: {
     label: '현재 위치',

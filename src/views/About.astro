@@ -2,10 +2,10 @@
 import ContentPage from '../components/ContentPage.astro';
 import LastUpdated from '../components/LastUpdated.astro';
 import Sections from '../components/Sections.astro';
-import { CONTACT_URL } from '../config';
 import { getGuides, getMessages } from '../i18n';
 import { format } from '../i18n/format';
 import { formatNumber } from '../i18n/intl';
+import { localePath } from '../i18n/utils';
 import { aboutPageLd, organizationLd } from '../lib/jsonld';
 import { modifiedFor } from '../lib/modified';
 import { technique_stats } from '../lib/stats';
@@ -41,7 +41,7 @@ const [contactBefore, contactAfter] = g ? g.contact.split('{link}') : ['', ''];
             <h2 id="contact">{g.contactHeading}</h2>
             <p>
               {contactBefore}
-              <a href={CONTACT_URL} rel="noopener">{g.contactLinkText}</a>
+              <a href={localePath(locale, '/contact/')}>{g.contactLinkText}</a>
               {contactAfter}
             </p>
           </section>

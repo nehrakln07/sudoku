@@ -24,8 +24,11 @@ export const ui = {
     label: 'Footer',
     about: 'About',
     privacy: 'Privacy',
+    terms: 'Terms',
+    disclaimer: 'Disclaimer',
+    contact: 'Contact',
     copyright: '© {year} {site}',
-    note: 'No accounts and no tracking. Your games and statistics stay on your device.',
+    note: 'No accounts. Your games and statistics stay on your device.',
   },
   breadcrumbs: {
     label: 'Breadcrumb',

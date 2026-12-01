@@ -23,9 +23,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE_URL as SITE } from '../src/config';
+import { ADSENSE_CLIENT, SITE_URL as SITE } from '../src/config';
 import { BUILT, LIVE, REGISTRY, info } from '../src/i18n/registry';
+import { localePath } from '../src/i18n/utils';
 import { sitemapName } from '../src/lib/sitemap';
+import type { Locale } from '../src/config';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(dist)) throw new Error('dist/ not found: run the build first');
@@ -150,7 +152,7 @@ const pageByUrl = (url: string) => pages.get(url.replace(SITE, ''));
 const seenTitle = new Map<string, string>();
 const seenDesc = new Map<string, string>();
 const seenCanon = new Map<string, string>();
-const bots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Applebot'];
+const bots = ['Googlebot', 'Mediapartners-Google', 'AdsBot-Google', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Applebot'];
 const builtPages = new Map<string, number>(BUILT.map((l) => [l.code, 0]));
 
 for (const p of pages.values()) {
@@ -270,7 +272,9 @@ for (const p of pages.values()) {
   // thin and guide pages
   if (!p.noindex && locale.status === 'live') {
     const minThin = cjk.has(p.code) ? 400 : 200;
-    if (p.words < minThin) fail(`indexable page has only ${p.words} ${cjk.has(p.code) ? 'characters' : 'words'} of text (minimum ${minThin})`);
+    // Contact and Disclaimer pages are short by nature; padding them would only add filler.
+    const shortByNature = [localePath(locale.code as Locale, '/contact/'), localePath(locale.code as Locale, '/disclaimer/')].includes(p.rel);
+    if (p.words < minThin && !shortByNature) fail(`indexable page has only ${p.words} ${cjk.has(p.code) ? 'characters' : 'words'} of text (minimum ${minThin})`);
   }
   const isGuide = /\/(strategy|ストラテジー)\/[a-z0-9-]+\/$/.test(p.rel) && p.rel.split('/').filter(Boolean).length === (locale.prefix ? 3 : 2);
   const definition = p.html.match(/<p class="lead definition">([\s\S]*?)<\/p>/);
@@ -534,6 +538,34 @@ if (!robots.includes(`Sitemap: ${SITE}/sitemap-index.xml`)) err('robots.txt', 'd
 for (const bot of bots) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(robots)) err('robots.txt', `does not explicitly allow ${bot}`);
 if (/Disallow:\s*\S/.test(robots)) err('robots.txt', 'contains a Disallow rule');
 if (!existsSync(join(dist, '404.html'))) err('build', '404.html is missing');
+
+// ---------------------------------------------------------------- AdSense readiness
+// ads.txt matches the publisher ID; the AdSense script is on indexable content pages and nowhere else (never on
+// noindex, error, embed or child-directed pages); no empty ad boxes; every indexable page links to the trust pages.
+if (ADSENSE_CLIENT) {
+  const publisher = ADSENSE_CLIENT.replace(/^ca-/, '');
+  const adsTxt = existsSync(join(dist, 'ads.txt')) ? readFileSync(join(dist, 'ads.txt'), 'utf8') : '';
+  if (!new RegExp(`^google\\.com,\\s*${publisher},\\s*DIRECT,\\s*f08c47fec0942fa0\\s*$`, 'm').test(adsTxt)) {
+    err('ads.txt', `missing, or not matching ${publisher} (expected "google.com, ${publisher}, DIRECT, f08c47fec0942fa0")`);
+  }
+  const adScript = `pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+  const kidsPaths = new Set(BUILT.map((l) => localePath(l.code, '/kids/')));
+  for (const p of pages.values()) {
+    const here = p.is404 ? '404.html' : p.rel;
+    const kids = kidsPaths.has(p.rel);
+    const wantsAds = !p.noindex && !p.is404 && !p.embed && !kids;
+    const hasScript = p.html.includes(adScript);
+    if (wantsAds && !hasScript) err(here, 'is missing the AdSense script');
+    if (!wantsAds && hasScript) err(here, 'must not load the AdSense script (noindex, error, embed or child-directed page)');
+    if (kids && p.html.includes('googletagmanager.com')) err(here, 'child-directed page loads Google Tag Manager');
+    if (/class="ad-slot[^"]*"[^>]*>\s*<\/div>/.test(p.html)) err(here, 'has an empty ad slot box');
+    if (!p.is404 && !p.embed && !p.noindex) {
+      for (const page of ['/about/', '/privacy/', '/terms/', '/disclaimer/', '/contact/']) {
+        if (!p.hrefs.includes(localePath(p.code as Locale, page))) err(here, `footer does not link to ${page}`);
+      }
+    }
+  }
+}
 const llms = join(dist, 'llms.txt');
 if (!existsSync(llms)) err('llms.txt', 'missing');
 else {

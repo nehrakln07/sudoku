@@ -375,14 +375,14 @@ export const pages = {
   },
   privacy: {
     title: '개인정보 처리방침 | Sudoku Toki',
-    description: 'Sudoku Toki은 개인정보를 수집하지 않아요. 내 기기에 저장되는 내용과 추적기와 계정이 없는 이유를 알려 드려요.',
+    description: 'Sudoku Toki가 데이터를 다루는 방법을 알려 드려요. 기기에 남는 정보, Google AdSense 광고와 쿠키의 작동 방식, 내가 고를 수 있는 선택지예요.',
     h1: '개인정보 처리방침',
-    updated: '최종 수정일: 2026년 11월 29일',
+    updated: '최종 수정일: 2026년 12월 1일',
     sections: [
       {
         heading: '한 줄 요약',
         paragraphs: [
-          'Sudoku Toki은 개인정보를 수집하거나 판매하거나 공유하지 않아요. 계정도, 분석 스크립트도, 광고 스크립트도 없고, 이 사이트가 설정하는 쿠키도 없어요.',
+          'Sudoku Toki에는 계정이 없고 개인정보를 요구하지 않으며, 게임 기록은 내 브라우저에 남아요. 사이트를 무료로 운영하기 위해 Google AdSense 광고를 보여 드리고, 익명 이용 측정에는 Google Tag Manager를 써요. 이런 Google 서비스는 아래에서 설명하는 것처럼 쿠키와 비슷한 기술을 사용할 수 있어요.',
         ],
       },
       {
@@ -399,9 +399,9 @@ export const pages = {
         ],
       },
       {
-        heading: '서버 로그',
+        heading: '호스팅',
         paragraphs: [
-          '이 사이트는 Cloudflare Pages에서 호스팅돼요. 다른 웹 호스트와 마찬가지로 Cloudflare는 사이트를 제공하고 보호하기 위해 IP 주소 같은 기술적인 요청 정보를 처리해요. 이는 Cloudflare 자체의 개인정보 처리방침을 따르며, 저희는 그 정보를 받거나 사용하지 않아요.',
+          '이 사이트는 Vercel에서 호스팅돼요. 다른 웹 호스트와 마찬가지로 Vercel은 사이트를 제공하고 보호하기 위해 IP 주소 같은 기술적인 요청 정보를 처리해요. 이는 Vercel 자체의 개인정보 처리방침을 따르며, 저희는 그 정보를 사용하지 않아요.',
         ],
       },
     ],

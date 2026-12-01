@@ -371,7 +371,7 @@ export const guides = {
     whoHeading: 'Quem faz este site',
     who: [
       'O Sudoku Toki é um projeto independente. Não é mantido por uma editora nem por uma rede de publicidade, e os guias, o gerador de jogos e o próprio site são construídos juntos em um só projeto.',
-      'O site não tem contas, nem análise de uso, nem scripts de publicidade. Tudo roda no seu navegador e as páginas são simples arquivos estáticos.',
+      'O site não tem contas, e os seus jogos ficam no seu navegador. Ele é gratuito e se mantém com anúncios do Google AdSense, que nunca aparecem dentro do tabuleiro nem na seção Crianças.',
     ],
     guaranteeHeading: 'A garantia de zero chute',
     guarantee: [
@@ -379,8 +379,8 @@ export const guides = {
       'Na última contagem, essa verificação cobriu {total} jogos, e todos os {solved} foram terminados só com lógica.',
     ],
     contactHeading: 'Contato',
-    contact: 'Dúvidas, correções e ideias são bem-vindas. O melhor jeito de falar com a gente é {link} na página do nosso projeto.',
-    contactLinkText: 'abrir uma issue',
+    contact: 'Dúvidas, correções e ideias são bem-vindas. Use a nossa página de {link} para falar com a gente.',
+    contactLinkText: 'contato',
     contactLabel: 'Contato',
   },
 

@@ -24,8 +24,11 @@ export const ui = {
     label: '頁尾',
     about: '關於本站',
     privacy: '隱私權',
+    terms: '使用條款',
+    disclaimer: '免責聲明',
+    contact: '聯絡我們',
     copyright: '© {year} {site}',
-    note: '不需註冊，也沒有追蹤。你的遊戲進度與統計資料只會儲存在你的裝置上。',
+    note: '不需註冊。你的遊戲進度與統計資料只會儲存在你的裝置上。',
   },
   breadcrumbs: {
     label: '導覽路徑',

@@ -376,14 +376,14 @@ export const pages = {
   },
   privacy: {
     title: 'Privacybeleid | Sudoku Toki',
-    description: 'Sudoku Toki verzamelt geen persoonsgegevens. Lees wat er op je apparaat wordt bewaard en waarom er geen trackers of accounts zijn.',
+    description: 'Hoe Sudoku Toki met gegevens omgaat: wat op je apparaat blijft, hoe Google AdSense-advertenties en cookies werken en welke keuzes je hebt.',
     h1: 'Privacybeleid',
-    updated: 'Laatst bijgewerkt: 29 november 2026',
+    updated: 'Laatst bijgewerkt: 1 december 2026',
     sections: [
       {
         heading: 'De korte versie',
         paragraphs: [
-          'Sudoku Toki verzamelt, verkoopt of deelt geen persoonsgegevens. Er zijn geen accounts, geen analysescripts, geen advertentiescripts en geen cookies die door deze site worden geplaatst.',
+          'Sudoku Toki heeft geen accounts en vraagt nooit om persoonlijke gegevens, en je spellen blijven in je browser. Om de site gratis te houden tonen we advertenties van Google AdSense en gebruiken we Google Tag Manager om het gebruik anoniem te meten. Deze Google-diensten kunnen cookies en vergelijkbare technieken gebruiken, zoals hieronder uitgelegd.',
         ],
       },
       {
@@ -400,9 +400,9 @@ export const pages = {
         ],
       },
       {
-        heading: 'Serverlogboeken',
+        heading: 'Webhosting',
         paragraphs: [
-          'De site wordt gehost op Cloudflare Pages. Zoals elke webhost verwerkt Cloudflare technische verzoekgegevens, zoals IP-adressen, om de site te leveren en te beveiligen. Daarvoor geldt het eigen privacybeleid van Cloudflare, en wij ontvangen of gebruiken die informatie niet.',
+          'De site wordt gehost op Vercel. Zoals elke webhost verwerkt Vercel technische verzoekgegevens, zoals IP-adressen, om de site te leveren en te beveiligen. Daarvoor geldt het eigen privacybeleid van Vercel, en wij gebruiken die informatie niet.',
         ],
       },
     ],

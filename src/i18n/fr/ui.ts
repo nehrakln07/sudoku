@@ -24,8 +24,11 @@ export const ui = {
     label: 'Pied de page',
     about: 'À propos',
     privacy: 'Confidentialité',
+    terms: 'Conditions',
+    disclaimer: 'Avertissement',
+    contact: 'Contact',
     copyright: '© {year} {site}',
-    note: 'Sans compte et sans traçage. Vos parties et vos statistiques restent sur votre appareil.',
+    note: 'Sans compte. Vos parties et vos statistiques restent sur votre appareil.',
   },
   breadcrumbs: {
     label: 'Fil d’Ariane',

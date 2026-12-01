@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: '이 사이트를 만드는 사람',
     who: [
       'Sudoku Toki은 독립 프로젝트예요. 출판사나 광고 네트워크가 운영하지 않고, 가이드와 퍼즐 생성기, 사이트 자체를 한 프로젝트에서 함께 만들어요.',
-      '이 사이트에는 계정도, 분석 도구도, 광고 스크립트도 없어요. 모든 것이 브라우저에서 실행되고 페이지는 단순한 정적 파일이에요.',
+      '이 사이트에는 계정이 없고, 게임 기록은 내 브라우저에 남아요. 무료로 이용할 수 있고 Google AdSense 광고로 운영하며, 광고는 게임 판 위나 어린이 코너에는 나오지 않아요.',
     ],
     guaranteeHeading: '찍을 필요 없다는 약속',
     guarantee: [
@@ -377,8 +377,8 @@ export const guides = {
       '마지막으로 확인했을 때 이 검사는 퍼즐 {total}개를 대상으로 했고, {solved}개 모두 논리만으로 풀렸어요.',
     ],
     contactHeading: '문의',
-    contact: '질문, 정정, 아이디어는 언제든 환영해요. 연락은 프로젝트 페이지에서 {link}해 주시는 것이 가장 좋아요.',
-    contactLinkText: '이슈 등록',
+    contact: '질문, 정정, 아이디어는 언제든 환영해요. 연락은 {link} 페이지를 이용해 주세요.',
+    contactLinkText: '문의',
     contactLabel: '문의',
   },
 

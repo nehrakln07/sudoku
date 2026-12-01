@@ -1,4 +1,4 @@
-import { CONTACT_URL, SITE_NAME, SITE_URL, type Locale } from '../config';
+import { CONTACT_EMAIL, CONTACT_URL, SITE_NAME, SITE_URL, type Locale } from '../config';
 import { info } from '../i18n/registry';
 import { absoluteUrl } from '../i18n/utils';
 
@@ -84,7 +84,7 @@ export function organizationLd() {
     name: SITE_NAME,
     url: SITE_URL,
     logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
-    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', url: CONTACT_URL },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, url: CONTACT_URL },
   };
 }
 

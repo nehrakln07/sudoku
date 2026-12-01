@@ -24,8 +24,11 @@ export const ui = {
     label: 'Rodapé',
     about: 'Sobre',
     privacy: 'Privacidade',
+    terms: 'Termos',
+    disclaimer: 'Aviso legal',
+    contact: 'Contato',
     copyright: '© {year} {site}',
-    note: 'Sem cadastro e sem rastreamento. Seus jogos e estatísticas ficam no seu dispositivo.',
+    note: 'Sem cadastro. Seus jogos e estatísticas ficam no seu dispositivo.',
   },
   breadcrumbs: {
     label: 'Trilha de navegação',

@@ -3,6 +3,7 @@ import type { Locale } from '../config';
 import Base from '../layouts/Base.astro';
 import { modifiedFor } from '../lib/modified';
 import type { ViewKey } from '../routes';
+import AdSlot from './AdSlot.astro';
 import LastUpdated from './LastUpdated.astro';
 
 interface Props {
@@ -14,17 +15,22 @@ interface Props {
   /** Asks search engines not to index the page (thin or duplicate-intent pages). */
   noindex?: boolean;
   ogImage?: 'default' | 'game' | 'guide' | 'tool' | 'print' | 'kids';
+  /** Child-directed pages: no advertising script and no analytics tags. */
+  adFree?: boolean;
   /** Which kind of page this is. When given, the last-updated date is shown at the end of the page. */
   view?: ViewKey;
   /** Pages that place the last-updated line themselves. */
   customUpdated?: boolean;
+  /** Guide pages: show the in-article ad unit after the text (renders nothing until its unit ID is set). */
+  ads?: boolean;
 }
-const { locale, path, title, description, jsonLd, noindex, ogImage, view, customUpdated = false } = Astro.props;
+const { locale, path, title, description, jsonLd, noindex, ogImage, adFree, view, customUpdated = false, ads = false } = Astro.props;
 const updated = view && !customUpdated && !noindex ? modifiedFor(locale, view) : null;
 ---
 
-<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogImage={ogImage}>
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogImage={ogImage} adFree={adFree}>
   <slot name="head" slot="head" />
   <slot />
+  {ads && !noindex && !adFree && <AdSlot position="inline" />}
   {updated && <LastUpdated locale={locale} date={updated} />}
 </Base>

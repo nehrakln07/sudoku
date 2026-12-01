@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, type Locale } from '../config';
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, SITE_NAME, type Locale } from '../config';
 import Game from '../game/Game';
 import type { Puzzle } from '../engine/types';
 import { getGuides, getMessages } from '../i18n';
@@ -40,7 +40,7 @@ if (home) jsonLd.unshift(websiteLd(locale, description), organizationLd());
 const guides = getGuides(locale);
 ---
 
-<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside ogImage={home ? 'default' : 'game'}>
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside={Boolean(ADSENSE_CLIENT && ADSENSE_SLOTS.sidebar)} ogImage={home ? 'default' : 'game'}>
   <header class="page-head">
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>

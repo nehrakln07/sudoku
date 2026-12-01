@@ -370,7 +370,7 @@ export const guides = {
     whoHeading: 'Quién hace esta web',
     who: [
       'Sudoku Toki es un proyecto independiente. No lo gestiona ninguna editorial ni red publicitaria, y las guías, el generador de sudokus y la propia web se construyen juntos en un solo proyecto.',
-      'La web no tiene cuentas, ni analítica, ni scripts de publicidad. Todo funciona en tu navegador y las páginas son simples archivos estáticos.',
+      'La web no tiene cuentas y tus partidas se quedan en tu navegador. Es gratuita y se financia con anuncios de Google AdSense, que nunca aparecen dentro del tablero ni en la sección Niños.',
     ],
     guaranteeHeading: 'La garantía de no adivinar',
     guarantee: [
@@ -378,8 +378,8 @@ export const guides = {
       'En la última comprobación se revisaron {total} sudokus, y los {solved} se terminaron solo con lógica.',
     ],
     contactHeading: 'Contacto',
-    contact: 'Las preguntas, correcciones e ideas son bienvenidas. La mejor forma de ponerte en contacto con nosotros es {link} en la página de nuestro proyecto.',
-    contactLinkText: 'abrir una incidencia',
+    contact: 'Las preguntas, correcciones e ideas son bienvenidas. Para escribirnos, usa nuestra página de {link}.',
+    contactLinkText: 'contacto',
     contactLabel: 'Contacto',
   },
 

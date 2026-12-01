@@ -24,8 +24,11 @@ export const ui = {
     label: 'フッター',
     about: 'このサイトについて',
     privacy: 'プライバシー',
+    terms: '利用規約',
+    disclaimer: '免責事項',
+    contact: 'お問い合わせ',
     copyright: '© {year} {site}',
-    note: 'アカウント登録もトラッキングもありません。ゲームの記録と成績は、お使いの端末にだけ保存されます。',
+    note: 'アカウント登録は不要です。ゲームの記録と成績は、お使いの端末にだけ保存されます。',
   },
   breadcrumbs: {
     label: 'パンくずリスト',

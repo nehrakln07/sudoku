@@ -376,14 +376,14 @@ export const pages = {
   },
   privacy: {
     title: 'Privacy Policy | Sudoku Toki',
-    description: 'Sudoku Toki collects no personal data. Learn what is stored on your device and why there are no trackers or accounts.',
+    description: 'How Sudoku Toki handles data: what stays on your device, how Google AdSense ads and cookies work, and your choices.',
     h1: 'Privacy Policy',
-    updated: 'Last updated: 29 November 2026',
+    updated: 'Last updated: 1 December 2026',
     sections: [
       {
         heading: 'The short version',
         paragraphs: [
-          'Sudoku Toki does not collect, sell or share personal data. There are no accounts, no analytics scripts, no advertising scripts and no cookies set by this site.',
+          'Sudoku Toki has no accounts and never asks for personal information, and your games stay in your browser. To keep the site free we show ads from Google AdSense and use Google Tag Manager for anonymous usage measurement. These Google services may use cookies and similar technologies, as explained below.',
         ],
       },
       {
@@ -400,9 +400,9 @@ export const pages = {
         ],
       },
       {
-        heading: 'Server logs',
+        heading: 'Hosting',
         paragraphs: [
-          'The site is hosted on Cloudflare Pages. Like any web host, Cloudflare processes technical request data such as IP addresses to deliver and protect the site. This is governed by Cloudflare’s own privacy policy, and we do not receive or use that information.',
+          'The site is hosted on Vercel. Like any web host, Vercel processes technical request data such as IP addresses to deliver and protect the site. This is governed by Vercel’s own privacy policy, and we do not use that information.',
         ],
       },
     ],

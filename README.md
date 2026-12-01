@@ -5,7 +5,7 @@ A fast, static, eleven-language Sudoku site (English, Japanese, German, French, 
 - **Astro** (static output, TypeScript strict) with **Preact** for the single interactive game island
 - Plain CSS with custom properties, light/dark themes, system font stack
 - **Vitest** for unit tests
-- Deployed to **Cloudflare Pages**
+- Deployed to **Vercel** (static output; headers live in [vercel.json](vercel.json))
 - Installable PWA that plays offline with the puzzles it has already downloaded
 - Positioning: the Sudoku site that makes you better, never makes you guess and never interrupts you
 
@@ -83,7 +83,7 @@ Generation is deterministic: work is split into 16 fixed shards per level, each 
 
 `dailyChoice(date)` in [src/engine/daily.ts](src/engine/daily.ts) picks a level from the UTC weekday (Mon/Tue easy, Wed/Thu/Sun medium, Fri hard, Sat expert) and a puzzle index from the UTC day number, so every player gets the same puzzle and archive pages never change. `/daily/` is built with the build day's puzzle and the browser swaps in the right one if the visitor's UTC date differs. The archive covers the 90 days before the build date.
 
-Because "today" and the archive window are fixed at build time, **rebuild once a day**. In Cloudflare Pages, create a Deploy Hook (Settings → Builds & deployments) and call it from any scheduler at 00:05 UTC, for example a scheduled GitHub Actions workflow:
+Because "today" and the archive window are fixed at build time, **rebuild once a day**. In Vercel, create a Deploy Hook (Project Settings → Git → Deploy Hooks) and call it from any scheduler at 00:05 UTC, for example a scheduled GitHub Actions workflow:
 
 ```yaml
 on:
@@ -222,23 +222,24 @@ public/drills/    technique drill positions
 public/kids/      4x4 and 6x6 puzzles
 ```
 
-## Deploying to Cloudflare Pages
+## Deploying (Vercel)
 
-1. Push the repository to GitHub or GitLab.
-2. In Cloudflare, go to Workers & Pages → Create → Pages → Connect to Git and choose the repository.
-3. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`.
-4. Set the environment variable `NODE_VERSION` to `22`.
-5. Deploy. Add your custom domain under Custom domains, then make sure `SITE_URL` in `src/config.ts` matches it.
-6. Add the daily deploy hook described above.
+1. Push the repository to GitHub or GitLab and import it in Vercel (Add New → Project).
+2. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`, Node.js 22.
+3. Deploy. Add your custom domain under Domains and make **`sudokutoki.com` the primary domain** (set `www.sudokutoki.com` to redirect to it), so it matches `SITE_URL` in `src/config.ts`. Canonical URLs, sitemaps, hreflang and `ads.txt` all assume the apex domain.
+4. Add the daily deploy hook described above.
 
-[public/_headers](public/_headers) sets long-lived caching for hashed assets, `no-cache` for `sw.js`, and a few security headers. The 404 page is a single multilingual `404.html` that shows the language matching the URL.
+[vercel.json](vercel.json) sets long-lived caching for hashed assets, `no-cache` for `sw.js`, and a few security headers. The 404 page is a single multilingual `404.html` that shows the language matching the URL.
 
-You can also deploy from the command line: `npm run build && npx wrangler pages deploy dist`.
+You can also deploy from the command line: `npm run build && npx vercel deploy --prebuilt --prod` (or `npx vercel --prod`).
 
 ## Privacy and ads
 
-There is no analytics, no accounts and no tracking. Progress is kept in `localStorage` only, and every access is wrapped in `try/catch`, so the game still works (without saving) when storage is blocked. Two fixed-size, empty containers are reserved for ads (one below the board, one in the desktop sidebar) so adding ads later cannot shift the layout. No ad code is included.
+Progress is kept in `localStorage` only, and every access is wrapped in `try/catch`, so the game still works (without saving) when storage is blocked. There are no accounts.
 
-## Offline and PWA
+The site uses Google Tag Manager (`GTM_ID`) and Google AdSense (`ADSENSE_CLIENT`), both set in [src/config.ts](src/config.ts) and both skipped when set to `''`. The Privacy Policy, Terms, Disclaimer and Contact pages describe this, are linked from every footer, and exist in every live language. Keep them in step with the code.
 
-`npm run build` writes `dist/sw.js` with a precache list built from the finished output: the main game pages, hashed JS/CSS, icons, the manifest and the first chunk of every level. Navigations are network-first, puzzle chunks and hashed assets are cache-first. After one visit the site installs as an app, and puzzles that have been downloaded stay playable offline. The game also quietly prefetches the chunk its next "New puzzle" will use.
+- **Where ads load:** the AdSense script is added by [Base.astro](src/layouts/Base.astro) on indexable content pages only. It is never loaded on noindex pages, the 404 page, the embeddable widget or the child-directed Kids page (which also skips Tag Manager).
+- **Consent:** Base.astro sets Google Consent Mode defaults (denied in the EEA, UK and Switzerland) before any Google tag loads. Turn on the GDPR message in AdSense → Privacy & messaging so visitors there are asked.
+- **Ad units:** `ADSENSE_SLOTS` in `src/config.ts` holds the ad unit IDs. An empty ID renders nothing, so there are no blank boxes before approval. Paste the IDs after approval and the reserved, fixed-size containers appear without shifting the layout.
+- **ads.txt:** [public/ads.txt](public/ads.txt) must match `ADSENSE_CLIENT`; `npm run build` checks it, along with where the script is and is not loaded.

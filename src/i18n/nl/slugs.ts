@@ -1,4 +1,4 @@
-// URL slugs for Dutch. ASCII only; "expert", "privacy" and "widget" are the same word in Dutch and English.
+// URL slugs for Dutch. ASCII only; "expert", "privacy", "widget" and "contact" are the same word in Dutch and English.
 export const slugs = {
   pages: {
     easy: 'makkelijk',
@@ -12,6 +12,9 @@ export const slugs = {
     printable: 'printen',
     about: 'over',
     privacy: 'privacy',
+    terms: 'voorwaarden',
+    disclaimer: 'vrijwaring',
+    contact: 'contact',
     learn: 'leren',
     practice: 'oefenen',
     play: 'spelen',

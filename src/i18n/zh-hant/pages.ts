@@ -375,14 +375,14 @@ export const pages = {
   },
   privacy: {
     title: '隱私權政策 | Sudoku Toki',
-    description: 'Sudoku Toki 不蒐集任何個人資料。了解本站在你的裝置上儲存了什麼，以及為什麼沒有追蹤程式與帳號。',
+    description: '了解 Sudoku Toki 如何處理資料：哪些內容只存在你的裝置上、Google AdSense 廣告與 Cookie 的運作方式，以及你可以做的選擇。',
     h1: '隱私權政策',
-    updated: '最後更新：2026 年 11 月 29 日',
+    updated: '最後更新：2026 年 12 月 1 日',
     sections: [
       {
         heading: '重點摘要',
         paragraphs: [
-          'Sudoku Toki 不會蒐集、出售或分享個人資料。本站沒有帳號、沒有分析程式、沒有廣告程式，也不會設定任何 Cookie。',
+          'Sudoku Toki 沒有帳號，也不會要求你提供個人資料，你的遊戲進度只會留在你的瀏覽器中。為了讓本站維持免費，我們會顯示 Google AdSense 的廣告，並使用 Google Tag Manager 進行匿名的使用情形量測。這些 Google 服務可能會使用 Cookie 與類似技術，詳情見下方說明。',
         ],
       },
       {
@@ -399,9 +399,9 @@ export const pages = {
         ],
       },
       {
-        heading: '伺服器紀錄',
+        heading: '網站代管',
         paragraphs: [
-          '本站架設在 Cloudflare Pages 上。和所有網站主機一樣，Cloudflare 會處理 IP 位址等技術性的請求資料，以提供並保護網站。這部分受 Cloudflare 自己的隱私權政策規範，我們不會取得或使用這些資訊。',
+          '本站架設在 Vercel 上。和所有網站主機一樣，Vercel 會處理 IP 位址等技術性的請求資料，以提供並保護網站。這部分受 Vercel 自己的隱私權政策規範，我們不會使用這些資訊。',
         ],
       },
     ],

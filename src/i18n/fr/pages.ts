@@ -376,14 +376,14 @@ export const pages = {
   },
   privacy: {
     title: 'Politique de confidentialité | Sudoku Toki',
-    description: 'Sudoku Toki ne collecte aucune donnée personnelle. Découvrez ce qui est stocké sur votre appareil et pourquoi il n’y a ni traceurs ni comptes.',
+    description: 'Comment Sudoku Toki traite les données : ce qui reste sur votre appareil, le fonctionnement des publicités Google AdSense et des cookies, et vos choix.',
     h1: 'Politique de confidentialité',
-    updated: 'Dernière mise à jour : 29 novembre 2026',
+    updated: 'Dernière mise à jour : 1er décembre 2026',
     sections: [
       {
         heading: 'En bref',
         paragraphs: [
-          'Sudoku Toki ne collecte, ne vend et ne partage aucune donnée personnelle. Il n’y a ni compte, ni script d’analyse, ni script publicitaire, ni cookie déposé par ce site.',
+          'Sudoku Toki n’a pas de comptes et ne demande jamais d’informations personnelles, et vos parties restent dans votre navigateur. Pour que le site reste gratuit, nous affichons des publicités Google AdSense et utilisons Google Tag Manager pour mesurer l’utilisation de façon anonyme. Ces services de Google peuvent utiliser des cookies et des technologies similaires, comme expliqué ci-dessous.',
         ],
       },
       {
@@ -400,9 +400,9 @@ export const pages = {
         ],
       },
       {
-        heading: 'Journaux du serveur',
+        heading: 'Hébergement',
         paragraphs: [
-          'Le site est hébergé sur Cloudflare Pages. Comme tout hébergeur, Cloudflare traite des données techniques de requête, comme les adresses IP, pour acheminer et protéger le site. Cela relève de la politique de confidentialité propre à Cloudflare, et nous ne recevons ni n’utilisons ces informations.',
+          'Le site est hébergé sur Vercel. Comme tout hébergeur, Vercel traite des données techniques de requête, comme les adresses IP, pour acheminer et protéger le site. Cela relève de la politique de confidentialité propre à Vercel, et nous n’utilisons pas ces informations.',
         ],
       },
     ],

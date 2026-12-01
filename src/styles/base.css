@@ -303,12 +303,17 @@ button:disabled {
 }
 .ad-slot--below {
   height: 100px;
-  margin-block: 1rem;
+  /* Clear of the number pad so ads are never tapped by accident. */
+  margin-block: 2rem 1.5rem;
 }
 @media (min-width: 768px) {
   .ad-slot--below {
     height: 90px;
   }
+}
+.ad-slot--inline {
+  height: 280px;
+  margin-block: 2rem;
 }
 .ad-slot--sidebar {
   display: none;

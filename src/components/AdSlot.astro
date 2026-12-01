@@ -1,8 +1,19 @@
 ---
+import { ADSENSE_CLIENT, ADSENSE_SLOTS } from '../config';
+
 interface Props {
-  position: 'below' | 'sidebar';
+  position: 'below' | 'sidebar' | 'inline';
 }
 const { position } = Astro.props;
+const unit = ADSENSE_SLOTS[position];
 ---
 
-<div class={`ad-slot ad-slot--${position}`} aria-hidden="true"></div>
+{
+  /* Renders nothing until the ad unit ID is set in src/config.ts, so no empty boxes are shown to visitors or reviewers. */
+  ADSENSE_CLIENT && unit && (
+    <div class={`ad-slot ad-slot--${position}`}>
+      <ins class="adsbygoogle" style="display:block;width:100%;height:100%" data-ad-client={ADSENSE_CLIENT} data-ad-slot={unit} data-ad-format={position === 'sidebar' ? 'vertical' : position === 'below' ? 'horizontal' : 'auto'} data-full-width-responsive={position === 'inline' ? 'true' : undefined} />
+      <script is:inline set:html="(adsbygoogle = window.adsbygoogle || []).push({});" />
+    </div>
+  )
+}

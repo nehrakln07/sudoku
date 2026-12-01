@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: '誰在做這個網站',
     who: [
       'Sudoku Toki 是一個獨立的專案。它不是由出版社或廣告聯播網經營的，教學內容、題目產生器和網站本身，都是在同一個專案中一起打造的。',
-      '本站沒有帳號、沒有分析程式，也沒有廣告程式。所有功能都在你的瀏覽器中執行，網頁本身只是單純的靜態檔案。',
+      '本站沒有帳號，你的遊戲進度只會留在你的瀏覽器中。本站可免費使用，營運靠 Google AdSense 廣告支持，廣告絕不會出現在遊戲棋盤內或兒童專區。',
     ],
     guaranteeHeading: '「不用猜」的保證',
     guarantee: [
@@ -377,8 +377,8 @@ export const guides = {
       '在最近一次檢查中，這項檢查涵蓋了 {total} 題，其中 {solved} 題全都只靠邏輯就解開了。',
     ],
     contactHeading: '聯絡我們',
-    contact: '歡迎提出問題、更正和想法。最好的聯絡方式，是在我們的專案頁面{link}。',
-    contactLinkText: '提交議題',
+    contact: '歡迎提出問題、更正和想法。請透過我們的{link}頁面與我們聯繫。',
+    contactLinkText: '聯絡我們',
     contactLabel: '聯絡我們',
   },
 
