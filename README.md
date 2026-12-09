@@ -11,7 +11,7 @@ A fast, static, eleven-language Sudoku site (English, Japanese, German, French, 
 
 ## Local setup
 
-Requires Node 22 or newer.
+Requires Node 24.18 or newer.
 
 ```sh
 npm install
