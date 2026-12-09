@@ -4,8 +4,8 @@ import { getMessages } from '../i18n';
 
 interface Props {
   locale: Locale;
-  /** banner-side: desktop sidebar. banner-below: tablets and phones. native: after the text of guide pages. */
-  format: 'banner-side' | 'banner-below' | 'native';
+  /** banner-side: desktop sidebar. banner-below: tablets and phones. banner-end: end of the page. native: after the text of guide pages. */
+  format: 'banner-side' | 'banner-below' | 'banner-end' | 'native';
 }
 const { locale, format } = Astro.props;
 const label = getMessages(locale).ui.ads.label;

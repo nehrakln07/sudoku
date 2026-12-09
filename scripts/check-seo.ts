@@ -582,11 +582,14 @@ if (ADSENSE_CLIENT) {
     if (!allowed && (marked || mentionsHost)) err(here, 'must not load Adsterra (noindex, error, embed or child-directed page)');
     if (allowed && !mentionsHost) err(here, 'is missing the Adsterra loader');
     if (mentionsHost && !p.html.includes('rel="sponsored nofollow noopener"') && ADSTERRA.directLink.enabled && allowed) err(here, 'Adsterra direct link is missing rel="sponsored nofollow noopener"');
+    // Interruptive formats (social bar, pop-under) belong on guide pages only: never on game pages or info pages.
     const isGame = /component-url="[^"]*\/Game\./.test(p.html);
-    if (isGame) {
-      for (const src of [ADSTERRA.popunder.src, ADSTERRA.socialBar.src]) {
-        if (p.html.includes(src)) err(here, 'game page loads an interruptive Adsterra format');
-      }
+    const isGuide = p.html.includes('adx-slot--native');
+    for (const src of [ADSTERRA.popunder.src, ADSTERRA.socialBar.src]) {
+      if (p.html.includes(src) && (isGame || !isGuide)) err(here, 'loads an interruptive Adsterra format outside the guide pages');
+    }
+    if (allowed && (ADSTERRA.socialBar.enabled && isGuide) !== p.html.includes(ADSTERRA.socialBar.src)) {
+      err(here, 'social bar is on the wrong pages (expected on guide pages only)');
     }
   }
 }

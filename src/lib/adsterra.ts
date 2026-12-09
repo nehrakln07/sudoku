@@ -44,11 +44,15 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
     __tcfapi?: (command: string, version: number, callback: (data: DecisionInput['tcf'], ok: boolean) => void) => void;
   };
 
-  function add(src: string, parent: Element): void {
+  function add(src: string, parent: Element, done?: () => void): void {
     const script = document.createElement('script');
     script.async = true;
     script.src = src;
     script.setAttribute('data-cfasync', 'false');
+    if (done) {
+      script.onload = done;
+      script.onerror = done;
+    }
     parent.appendChild(script);
   }
 
@@ -63,22 +67,34 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
   }
 
   function load(): void {
-    // The banner script reads a global, so only one banner can run per page: use the first container that is visible.
+    // The banner script reads a global (atOptions), so banners load one after another: set the options, load the
+    // script, and only start the next banner once it has finished (or after a timeout). Containers that are hidden
+    // by CSS (the desktop sidebar on a phone, the phone slot on a desktop) are skipped and collapsed.
     if (config.banner && config.banner.enabled) {
       const banner = config.banner;
       const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-adx="banner"]'));
-      const target = slots.find(visible);
+      const queue = slots.filter(visible);
       slots.forEach((el) => {
         const slot = el.closest<HTMLElement>('.adx-slot');
-        if (el !== target && slot) slot.hidden = true;
+        if (queue.indexOf(el) < 0 && slot) slot.hidden = true;
       });
-      if (target) {
+      const next = (): void => {
+        const target = queue.shift();
+        if (!target) return;
         const options = document.createElement('script');
         options.text = 'atOptions = ' + JSON.stringify({ key: banner.key, format: 'iframe', height: banner.height, width: banner.width, params: {} }) + ';';
         win.atOptions = undefined;
         target.appendChild(options);
-        add(banner.src, target);
-      }
+        let advanced = false;
+        const advance = (): void => {
+          if (advanced) return;
+          advanced = true;
+          next();
+        };
+        add(banner.src, target, advance);
+        setTimeout(advance, 3000);
+      };
+      next();
     }
     if (config.native && config.native.enabled) {
       const native = document.querySelector<HTMLElement>('[data-adx="native"]');

@@ -330,14 +330,17 @@ button:disabled {
 
 /* Adsterra. Hidden unless the base layout sets html[data-adx] (indexable, non-child-directed pages), so there are
    never empty boxes elsewhere. The box has a fixed size so loading the ad cannot shift the page. */
-.adx-slot,
-html[data-adx] .adx-slot--banner-side {
+.adx-slot {
   display: none;
 }
 html[data-adx] .adx-slot {
   display: block;
   margin-block: 1.5rem;
   text-align: center;
+}
+/* Sidebar banner: desktop only. The doubled class makes this beat the rule above whatever the order. */
+html[data-adx] .adx-slot.adx-slot--banner-side {
+  display: none;
 }
 .adx-slot[hidden] {
   display: none !important;
@@ -357,14 +360,15 @@ html[data-adx] .adx-slot {
   overflow: hidden;
 }
 .adx-slot--banner-side .adx-slot__box,
-.adx-slot--banner-below .adx-slot__box {
+.adx-slot--banner-below .adx-slot__box,
+.adx-slot--banner-end .adx-slot__box {
   width: 300px;
 }
 @media (min-width: 1024px) {
-  html[data-adx] .adx-slot--banner-below {
+  html[data-adx] .adx-slot.adx-slot--banner-below {
     display: none;
   }
-  html[data-adx] .adx-slot--banner-side {
+  html[data-adx] .adx-slot.adx-slot--banner-side {
     display: block;
     position: sticky;
     top: 1rem;

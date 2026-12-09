@@ -35,19 +35,23 @@ export const ADSENSE_SLOTS: Record<'below' | 'sidebar' | 'inline', string> = { b
  */
 export const ADSTERRA = {
   enabled: true,
-  /** 300x250 iframe banner: desktop sidebar on game pages, after the text on mobile. One per page. */
+  /**
+   * 300x250 iframe banner. Game pages: desktop sidebar (or after the text on tablets and phones) plus one at the end of
+   * the page. Guide pages: one at the end. The banner script reads a single global, so banners load one after another.
+   */
   banner: { enabled: true, key: '4f3c6c89f727d628e834b5d570e1bce7', src: 'https://bauval.org/22/4f3c6c89f727d628e834b5d570e1bce7', width: 300, height: 250 },
   /** Native banner: after the text of guide pages. The script fills the container with id `container-<key>`. */
   native: { enabled: true, key: '441877878d0a7c49e1e591aa2943a5a7', src: 'https://bauval.org/21/441877878d0a7c49e1e591aa2943a5a7' },
   /** Direct link, shown as a clearly labelled "Sponsored link" in the footer. It opens in a new tab only when clicked. */
   directLink: { enabled: true, href: 'https://araplhn.org/4/812a995b937054f21b851b4897bc6d61' },
   /**
-   * Interruptive formats, OFF by default. A pop-under opens a new tab on the first click, which on a Sudoku board
-   * means tapping a cell, and the social bar floats over the number pad. They are never loaded on game pages even
-   * when enabled, and they are the formats most likely to put an AdSense review at risk.
+   * Interruptive formats. They load only on guide pages (never on game pages, where the social bar would float over
+   * the number pad and a pop-under would open on the first tap of a cell), and only where Adsterra is allowed at all.
+   * The pop-under is OFF: it opens a new tab on the first click and is the format most likely to put an AdSense review
+   * at risk. The social bar is ON; set it to false to remove it.
    */
   popunder: { enabled: false, src: 'https://abscloud.org/1/b0e7325e3ce40a1168b06ea5b55325a8' },
-  socialBar: { enabled: false, src: 'https://bauval.org/14/6ddd34e73ac79e46f36bcf1ac68b1e69' },
+  socialBar: { enabled: true, src: 'https://bauval.org/14/6ddd34e73ac79e46f36bcf1ac68b1e69' },
 } as const;
 
 export { DEFAULT_LOCALE };

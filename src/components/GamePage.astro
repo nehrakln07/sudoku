@@ -41,7 +41,7 @@ if (home) jsonLd.unshift(websiteLd(locale, description), organizationLd());
 const guides = getGuides(locale);
 ---
 
-<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside={Boolean(ADSENSE_CLIENT && ADSENSE_SLOTS.sidebar) || (ADSTERRA.enabled && ADSTERRA.banner.enabled)} gamePage ogImage={home ? 'default' : 'game'}>
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} aside={Boolean(ADSENSE_CLIENT && ADSENSE_SLOTS.sidebar) || (ADSTERRA.enabled && ADSTERRA.banner.enabled)} ogImage={home ? 'default' : 'game'}>
   <header class="page-head">
     <h1>{h1}</h1>
     <p class="lead">{lead}</p>
@@ -87,6 +87,8 @@ const guides = getGuides(locale);
   <AdsterraSlot locale={locale} format="banner-below" />
 
   <LevelCards locale={locale} ui={ui} levels={messages.game.difficulties} summaries={ui.levelSummaries} exclude={level} />
+
+  <AdsterraSlot locale={locale} format="banner-end" />
 
   <div slot="aside" class="page__aside">
     <AdSlot position="sidebar" />

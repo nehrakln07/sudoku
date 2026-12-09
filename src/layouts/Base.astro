@@ -31,11 +31,11 @@ interface Props {
   ogImage?: 'default' | 'game' | 'guide' | 'tool' | 'print' | 'kids';
   /** Child-directed or error pages: no advertising script and no analytics tags. */
   adFree?: boolean;
-  /** The playable game: interruptive ad formats (pop-under, social bar) never load here. */
-  gamePage?: boolean;
+  /** Guide pages only: allows the interruptive ad formats (social bar, pop-under) if they are enabled. Game pages never set it. */
+  interruptive?: boolean;
 }
 
-const { locale, path, title, description, jsonLd = [], noindex: noindexProp = false, aside = false, ogType = 'website', ogImage: ogKind = 'default', adFree = false, gamePage = false } = Astro.props;
+const { locale, path, title, description, jsonLd = [], noindex: noindexProp = false, aside = false, ogType = 'website', ogImage: ogKind = 'default', adFree = false, interruptive = false } = Astro.props;
 const here = info(locale);
 // Languages still under review are reachable but never indexed.
 const noindex = noindexProp || here.status !== 'live';
@@ -65,13 +65,13 @@ const showAds = Boolean(ADSENSE_CLIENT) && !noindex && !adFree;
 const showAnalytics = Boolean(GTM_ID) && !adFree;
 // Adsterra follows the same page rules as AdSense (indexable, not child-directed), but loads only after the page
 // has finished loading and never for European visitors without consent (see src/lib/adsterra.ts). Interruptive
-// formats (pop-under, social bar) are off by default and never load on game pages.
+// formats (social bar, pop-under) load only where a page asks for them with `interruptive` (guide pages), never on game pages.
 const showAdsterra = ADSTERRA.enabled && !noindex && !adFree;
 const adsterraConfig: AdsterraClientConfig = {
   banner: ADSTERRA.banner.enabled ? { ...ADSTERRA.banner } : null,
   native: ADSTERRA.native.enabled ? { ...ADSTERRA.native } : null,
-  popunder: ADSTERRA.popunder.enabled && !gamePage ? ADSTERRA.popunder.src : null,
-  socialBar: ADSTERRA.socialBar.enabled && !gamePage ? ADSTERRA.socialBar.src : null,
+  popunder: ADSTERRA.popunder.enabled && interruptive ? ADSTERRA.popunder.src : null,
+  socialBar: ADSTERRA.socialBar.enabled && interruptive ? ADSTERRA.socialBar.src : null,
 };
 const adsterraScript = `(${runAdsterra.toString()})(${JSON.stringify(adsterraConfig)}, ${adsterraDecision.toString()});`;
 // Consent Mode defaults, set before GTM and AdSense load. In the EEA, UK and Switzerland nothing that needs

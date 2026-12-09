@@ -50,42 +50,53 @@ describe('serialisation', () => {
 });
 
 /** A just-enough DOM to watch what the loader does. */
-function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolean }) {
+type Child = { src?: string; text?: string; onload?: () => void; onerror?: () => void };
+
+function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolean; autoLoad?: boolean }) {
   const appended: Array<{ parent: string; src?: string; text?: string }> = [];
-  const mk = (name: string, visible = true) => ({
+  /** Scripts waiting for their onload when autoLoad is off. */
+  const pending: Array<() => void> = [];
+  const slots: Record<string, { hidden: boolean }> = {};
+  const mk = (name: string, visible: boolean) => ({
     name,
     hidden: false,
     offsetParent: visible ? {} : null,
-    dataset: {} as Record<string, string>,
     closest: () => slots[name]!,
-    appendChild(child: { src?: string; text?: string }) {
+    appendChild(child: Child) {
       appended.push({ parent: name, src: child.src, text: child.text });
+      if (child.src && child.onload) {
+        if (options.autoLoad === false) pending.push(child.onload);
+        else child.onload();
+      }
     },
   });
-  const slots: Record<string, { hidden: boolean }> = {};
   const boxes = {
     side: mk('side', options.visible.side ?? false),
     below: mk('below', options.visible.below ?? false),
-    native: mk('native'),
+    end: mk('end', options.visible.end ?? true),
+    native: mk('native', true),
   };
   for (const name of Object.keys(boxes)) slots[name] = { hidden: false };
-  const body = { appendChild: (child: { src?: string }) => appended.push({ parent: 'body', src: child.src }) };
+  const body = { appendChild: (child: Child) => appended.push({ parent: 'body', src: child.src }) };
   const document = {
     readyState: 'complete',
     body,
-    createElement: () => ({ setAttribute() {}, set text(v: string) { (this as { _t?: string })._t = v; }, get text() { return (this as { _t?: string })._t ?? ''; } }),
+    createElement: (): Child & { setAttribute(): void } => ({ setAttribute() {} }),
     querySelectorAll: (selector: string) => {
-      if (selector === '[data-adx="banner"]') return [boxes.side, boxes.below];
+      if (selector === '[data-adx="banner"]') return [boxes.side, boxes.below, boxes.end];
       if (selector === '.adx-slot') return Object.values(slots);
       return [];
     },
     querySelector: (selector: string) => (selector === '[data-adx="native"]' && options.hasNative !== false ? boxes.native : null),
   };
-  return { document, appended, slots };
+  return { document, appended, slots, pending };
 }
 
 describe('runAdsterra', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  });
 
   const config: AdsterraClientConfig = {
     banner: { enabled: true, key: 'K', src: 'https://ads.example/banner', width: 300, height: 250 },
@@ -101,36 +112,60 @@ describe('runAdsterra', () => {
     runAdsterra({ ...config, ...extra }, () => allow);
   }
 
-  it('loads the banner into the visible container only, and hides the other', () => {
-    const dom = fakeDom({ visible: { side: true, below: false } });
+  const bannerLoads = (dom: ReturnType<typeof fakeDom>, parent: string) => dom.appended.filter((a) => a.parent === parent && a.src === 'https://ads.example/banner').length;
+
+  it('loads a banner into every visible container, and collapses the hidden ones', () => {
+    const dom = fakeDom({ visible: { side: true, below: false, end: true } });
     run(dom, true);
-    const banner = dom.appended.filter((a) => a.parent === 'side');
-    expect(banner.map((a) => a.text ?? a.src).some((v) => v?.includes('atOptions = '))).toBe(true);
-    expect(banner.some((a) => a.src === 'https://ads.example/banner')).toBe(true);
-    expect(dom.appended.some((a) => a.parent === 'below')).toBe(false);
+    expect(bannerLoads(dom, 'side')).toBe(1);
+    expect(bannerLoads(dom, 'end')).toBe(1);
+    expect(bannerLoads(dom, 'below')).toBe(0);
     expect(dom.slots.below!.hidden).toBe(true);
     expect(dom.slots.side!.hidden).toBe(false);
+    expect(dom.slots.end!.hidden).toBe(false);
   });
 
-  it('uses the mobile container when the sidebar is not visible', () => {
-    const dom = fakeDom({ visible: { side: false, below: true } });
+  it('uses the phone container when the sidebar is not visible', () => {
+    const dom = fakeDom({ visible: { side: false, below: true, end: true } });
     run(dom, true);
-    expect(dom.appended.some((a) => a.parent === 'below' && a.src === 'https://ads.example/banner')).toBe(true);
+    expect(bannerLoads(dom, 'below')).toBe(1);
+    expect(bannerLoads(dom, 'side')).toBe(0);
+    expect(dom.slots.side!.hidden).toBe(true);
+  });
+
+  it('loads banners one after another, because the banner script reads one global', () => {
+    const dom = fakeDom({ visible: { side: true, end: true }, autoLoad: false });
+    run(dom, true);
+    expect(bannerLoads(dom, 'side')).toBe(1);
+    expect(bannerLoads(dom, 'end')).toBe(0); // waits for the first script to finish
+    dom.pending.shift()!();
+    expect(bannerLoads(dom, 'end')).toBe(1);
+  });
+
+  it('writes fresh banner options before each banner script', () => {
+    const dom = fakeDom({ visible: { side: true, end: true } });
+    run(dom, true);
+    const order = dom.appended.filter((a) => a.parent !== 'native').map((a) => (a.text ? 'options' : 'script'));
+    expect(order).toEqual(['options', 'script', 'options', 'script']);
+    const text = dom.appended.find((a) => a.text)!.text!;
+    expect(text).toContain('"key":"K"');
+    expect(text).toContain('"width":300');
+    expect(text).toContain('"height":250');
+  });
+
+  it('moves on to the next banner if one never finishes loading', () => {
+    vi.useFakeTimers();
+    const dom = fakeDom({ visible: { side: true, end: true }, autoLoad: false });
+    run(dom, true);
+    expect(bannerLoads(dom, 'end')).toBe(0);
+    vi.advanceTimersByTime(3000);
+    expect(bannerLoads(dom, 'end')).toBe(1);
   });
 
   it('loads the native banner into its container', () => {
     const dom = fakeDom({ visible: { side: true } });
     run(dom, true);
     expect(dom.appended).toContainEqual(expect.objectContaining({ parent: 'native', src: 'https://ads.example/native' }));
-  });
-
-  it('writes the banner options with the configured key and size', () => {
-    const dom = fakeDom({ visible: { side: true } });
-    run(dom, true);
-    const text = dom.appended.find((a) => a.text?.includes('atOptions'))!.text!;
-    expect(text).toContain('"key":"K"');
-    expect(text).toContain('"width":300');
-    expect(text).toContain('"height":250');
   });
 
   it('loads nothing and hides every slot when consent rules say no', () => {
@@ -151,9 +186,9 @@ describe('runAdsterra', () => {
 });
 
 describe('ADSTERRA config', () => {
-  it('keeps the interruptive formats off by default', () => {
+  it('keeps the pop-under off; the social bar is on (guide pages only)', () => {
     expect(ADSTERRA.popunder.enabled).toBe(false);
-    expect(ADSTERRA.socialBar.enabled).toBe(false);
+    expect(ADSTERRA.socialBar.enabled).toBe(true);
   });
 
   it('uses https everywhere and matches each key to its script URL', () => {
