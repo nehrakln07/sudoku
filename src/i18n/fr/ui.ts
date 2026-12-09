@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Basculer entre le thème clair et le thème sombre',
   languageLabel: 'Langue',
+  ads: {
+    label: 'Publicité',
+    sponsored: 'Lien sponsorisé',
+  },
   footer: {
     label: 'Pied de page',
     about: 'À propos',

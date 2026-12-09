@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, type Locale } from '../config';
+import { ADSTERRA, SITE_NAME, type Locale } from '../config';
 import { getGuides, getMessages, type Messages } from '../i18n';
 import { format } from '../i18n/format';
 import { localePath } from '../i18n/utils';
@@ -7,8 +7,10 @@ import { localePath } from '../i18n/utils';
 interface Props {
   locale: Locale;
   ui: Messages['ui'];
+  /** Show the labelled Adsterra direct link (only on pages that may show ads). */
+  sponsored?: boolean;
 }
-const { locale, ui } = Astro.props;
+const { locale, ui, sponsored = false } = Astro.props;
 const extra = getMessages(locale).features.nav;
 const guides = getGuides(locale);
 ---
@@ -36,6 +38,7 @@ const guides = getGuides(locale);
       </ul>
     </nav>
     <p class="muted">{ui.footer.note}</p>
+    {sponsored && <p class="muted adx-sponsored"><a href={ADSTERRA.directLink.href} target="_blank" rel="sponsored nofollow noopener">{ui.ads.sponsored}</a></p>}
     <p class="muted">{format(ui.footer.copyright, { year: new Date().getUTCFullYear(), site: SITE_NAME })}</p>
   </div>
 </footer>

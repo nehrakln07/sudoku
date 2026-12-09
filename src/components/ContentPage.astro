@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import { modifiedFor } from '../lib/modified';
 import type { ViewKey } from '../routes';
 import AdSlot from './AdSlot.astro';
+import AdsterraSlot from './AdsterraSlot.astro';
 import LastUpdated from './LastUpdated.astro';
 
 interface Props {
@@ -32,5 +33,6 @@ const updated = view && !customUpdated && !noindex ? modifiedFor(locale, view) :
   <slot name="head" slot="head" />
   <slot />
   {ads && !noindex && !adFree && <AdSlot position="inline" />}
+  {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="native" />}
   {updated && <LastUpdated locale={locale} date={updated} />}
 </Base>

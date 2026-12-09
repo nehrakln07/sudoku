@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Passa dal tema chiaro a quello scuro',
   languageLabel: 'Lingua',
+  ads: {
+    label: 'Pubblicità',
+    sponsored: 'Link sponsorizzato',
+  },
   footer: {
     label: 'Piè di pagina',
     about: 'Chi siamo',

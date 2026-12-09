@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Advertising (Adsterra)',
+        paragraphs: [
+          'We also show ads from Adsterra, an advertising network, on some pages. Adsterra and its partners may set cookies or read identifiers from your browser to deliver and measure ads. We do not control them, and their own privacy policies apply (see adsterra.com/privacy-policy).',
+          'Adsterra ads are loaded only for visitors outside Europe, or in Europe only when your browser’s consent settings allow it. The Kids section never loads them. Some pages also contain a link marked “Sponsored link”; it opens an advertiser’s page in a new tab only if you click it.',
+        ],
+      },
+      {
         heading: 'Analytics (Google Tag Manager)',
         paragraphs: [
           'We use Google Tag Manager to load measurement tags. They record aggregated usage such as which pages are viewed, the type of device and the approximate region. This data is processed by Google under its own privacy policy and is used only to improve the site.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Advertising and third parties',
         paragraphs: [
-          'The site shows advertising from Google AdSense and may link to other websites. We do not control third-party content, and a link or an advertisement is not an endorsement. See the Privacy Policy for how ads and cookies work.',
+          'The site shows advertising from Google AdSense and Adsterra, and may link to other websites. We do not control third-party content, and a link or an advertisement is not an endorsement. See the Privacy Policy for how ads and cookies work.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Advertising',
         paragraphs: [
-          'Advertisements on this site are served by Google and its partners. Their appearance is not an endorsement of any product or service, and we do not choose which ads you see.',
+          'Advertisements on this site are served by Google, Adsterra and their partners. Their appearance is not an endorsement of any product or service, and we do not choose which ads you see.',
         ],
       },
       {

@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: '切換淺色與深色主題',
   languageLabel: '語言',
+  ads: {
+    label: '廣告',
+    sponsored: '贊助連結',
+  },
   footer: {
     label: '頁尾',
     about: '關於本站',

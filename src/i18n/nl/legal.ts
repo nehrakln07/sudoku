@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Advertenties (Adsterra)',
+        paragraphs: [
+          'Op sommige pagina’s tonen we ook advertenties van Adsterra, een advertentienetwerk. Adsterra en zijn partners kunnen cookies plaatsen of identificatiegegevens uit je browser lezen om advertenties te tonen en te meten. Wij hebben daar geen controle over, en hun eigen privacybeleid is van toepassing (zie adsterra.com/privacy-policy).',
+          'Adsterra-advertenties worden alleen geladen voor bezoekers buiten Europa; in Europa alleen als de toestemmingsinstellingen van je browser dat toestaan. Het kindergedeelte laadt ze nooit. Sommige pagina’s bevatten ook een link met het label “Gesponsorde link”; die opent de pagina van een adverteerder alleen in een nieuw tabblad als je erop klikt.',
+        ],
+      },
+      {
         heading: 'Analyse (Google Tag Manager)',
         paragraphs: [
           'We gebruiken Google Tag Manager om meettags te laden. Die registreren gebundeld gebruik, zoals welke pagina’s worden bekeken, het type apparaat en de globale regio. Google verwerkt deze gegevens volgens zijn eigen privacybeleid, en we gebruiken ze alleen om de site te verbeteren.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Advertenties en derden',
         paragraphs: [
-          'De site toont advertenties van Google AdSense en kan linken naar andere websites. Wij hebben geen controle over content van derden, en een link of advertentie is geen aanbeveling. In het privacybeleid lees je hoe advertenties en cookies werken.',
+          'De site toont advertenties van Google AdSense en Adsterra en kan linken naar andere websites. Wij hebben geen controle over content van derden, en een link of advertentie is geen aanbeveling. In het privacybeleid lees je hoe advertenties en cookies werken.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Advertenties',
         paragraphs: [
-          'De advertenties op deze site worden getoond door Google en zijn partners. Dat ze verschijnen is geen aanbeveling van een product of dienst, en wij kiezen niet welke advertenties je ziet.',
+          'De advertenties op deze site worden getoond door Google, Adsterra en hun partners. Dat ze verschijnen is geen aanbeveling van een product of dienst, en wij kiezen niet welke advertenties je ziet.',
         ],
       },
       {

@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Publicidade (Adsterra)',
+        paragraphs: [
+          'Em algumas páginas, também exibimos anúncios da Adsterra, uma rede de publicidade. A Adsterra e seus parceiros podem definir cookies ou ler identificadores do seu navegador para exibir e medir os anúncios. Não os controlamos, e as políticas de privacidade deles se aplicam (veja adsterra.com/privacy-policy).',
+          'Os anúncios da Adsterra só são carregados para visitantes de fora da Europa; na Europa, somente se as configurações de consentimento do seu navegador permitirem. A seção infantil nunca os carrega. Algumas páginas também têm um link marcado como “Link patrocinado”; ele só abre a página de um anunciante em uma nova guia se você clicar nele.',
+        ],
+      },
+      {
         heading: 'Análise de uso (Google Tag Manager)',
         paragraphs: [
           'Usamos o Google Tag Manager para carregar tags de medição. Elas registram o uso de forma agregada, como as páginas visitadas, o tipo de dispositivo e a região aproximada. Esses dados são processados pelo Google de acordo com a política de privacidade dele e servem apenas para melhorar o site.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Publicidade e terceiros',
         paragraphs: [
-          'O site exibe anúncios do Google AdSense e pode ter links para outros sites. Não controlamos o conteúdo de terceiros, e um link ou anúncio não significa que o recomendamos. Veja na Política de Privacidade como funcionam os anúncios e os cookies.',
+          'O site exibe anúncios do Google AdSense e da Adsterra e pode ter links para outros sites. Não controlamos o conteúdo de terceiros, e um link ou anúncio não significa que o recomendamos. Veja na Política de Privacidade como funcionam os anúncios e os cookies.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Publicidade',
         paragraphs: [
-          'Os anúncios deste site são exibidos pelo Google e seus parceiros. A presença deles não é um endosso a nenhum produto ou serviço, e nós não escolhemos quais anúncios você vê.',
+          'Os anúncios deste site são exibidos pelo Google, pela Adsterra e seus parceiros. A presença deles não é um endosso a nenhum produto ou serviço, e nós não escolhemos quais anúncios você vê.',
         ],
       },
       {

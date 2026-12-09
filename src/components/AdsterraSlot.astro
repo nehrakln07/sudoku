@@ -1,0 +1,25 @@
+---
+import { ADSTERRA, type Locale } from '../config';
+import { getMessages } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  /** banner-side: desktop sidebar. banner-below: tablets and phones. native: after the text of guide pages. */
+  format: 'banner-side' | 'banner-below' | 'native';
+}
+const { locale, format } = Astro.props;
+const label = getMessages(locale).ui.ads.label;
+const native = format === 'native';
+const enabled = ADSTERRA.enabled && (native ? ADSTERRA.native.enabled : ADSTERRA.banner.enabled);
+---
+
+{
+  /* Hidden by CSS unless the base layout marked the page as allowed to show Adsterra (html[data-adx]); filled in
+     by src/lib/adsterra.ts after the page has loaded, and only when consent rules allow. Labelled as advertising. */
+  enabled && (
+    <div class={`adx-slot adx-slot--${format}`} role="group" aria-label={label}>
+      <span class="adx-slot__label">{label}</span>
+      <div class="adx-slot__box" data-adx={native ? 'native' : 'banner'} id={native ? `container-${ADSTERRA.native.key}` : undefined} />
+    </div>
+  )
+}

@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Przełącz jasny i ciemny motyw',
   languageLabel: 'Język',
+  ads: {
+    label: 'Reklama',
+    sponsored: 'Link sponsorowany',
+  },
   footer: {
     label: 'Stopka',
     about: 'O nas',

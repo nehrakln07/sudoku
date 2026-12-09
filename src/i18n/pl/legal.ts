@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Reklamy (Adsterra)',
+        paragraphs: [
+          'Na niektórych stronach wyświetlamy także reklamy Adsterra, sieci reklamowej. Adsterra i jej partnerzy mogą zapisywać pliki cookie lub odczytywać identyfikatory z Twojej przeglądarki, aby dostarczać reklamy i mierzyć ich skuteczność. Nie mamy nad nimi kontroli i obowiązują ich własne polityki prywatności (zob. adsterra.com/privacy-policy).',
+          'Reklamy Adsterra ładują się tylko odwiedzającym spoza Europy, a w Europie wyłącznie wtedy, gdy pozwalają na to ustawienia zgody w Twojej przeglądarce. Sekcja dla dzieci nigdy ich nie ładuje. Niektóre strony zawierają też link oznaczony jako „Link sponsorowany”; otwiera on stronę reklamodawcy w nowej karcie tylko wtedy, gdy w niego klikniesz.',
+        ],
+      },
+      {
         heading: 'Analityka (Google Tag Manager)',
         paragraphs: [
           'Do ładowania tagów pomiarowych używamy Google Tag Manager. Tagi zapisują zbiorcze dane o korzystaniu ze strony, takie jak wyświetlane strony, typ urządzenia i przybliżony region. Dane te przetwarza Google zgodnie z własną polityką prywatności, a my wykorzystujemy je wyłącznie do ulepszania strony.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Reklamy i podmioty trzecie',
         paragraphs: [
-          'Strona wyświetla reklamy z Google AdSense i może zawierać linki do innych witryn. Nie mamy kontroli nad treściami podmiotów trzecich, a link lub reklama nie oznaczają naszej rekomendacji. Jak działają reklamy i pliki cookie, wyjaśnia Polityka prywatności.',
+          'Strona wyświetla reklamy z Google AdSense i Adsterra oraz może zawierać linki do innych witryn. Nie mamy kontroli nad treściami podmiotów trzecich, a link lub reklama nie oznaczają naszej rekomendacji. Jak działają reklamy i pliki cookie, wyjaśnia Polityka prywatności.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Reklamy',
         paragraphs: [
-          'Reklamy na tej stronie wyświetlają Google i jego partnerzy. Ich obecność nie oznacza rekomendacji żadnego produktu ani usługi, a my nie wybieramy, jakie reklamy widzisz.',
+          'Reklamy na tej stronie wyświetlają Google, Adsterra i ich partnerzy. Ich obecność nie oznacza rekomendacji żadnego produktu ani usługi, a my nie wybieramy, jakie reklamy widzisz.',
         ],
       },
       {
