@@ -83,7 +83,10 @@ interface Page {
 }
 
 const count = (html: string, re: RegExp) => (html.match(re) || []).length;
-const files = walk(dist).filter((f) => f.endsWith('index.html') || f.endsWith('404.html'));
+// /dragon/ holds standalone static games (public/dragon/), not Sudoku pages, so the page rules do not apply.
+const files = walk(dist).filter(
+  (f) => (f.endsWith('index.html') || f.endsWith('404.html')) && !relative(dist, f).startsWith('dragon'),
+);
 const pages = new Map<string, Page>();
 const live = LIVE.map((l) => l.code);
 const expectedHreflang = [...live, 'x-default'].sort().join(',');
@@ -417,7 +420,9 @@ for (const p of pages.values()) {
     if (!target) {
       // a file in dist (images, json, xml) is fine; a missing page is a broken link
       const asFile = join(dist, path);
-      if (!(existsSync(asFile) && statSync(asFile).isFile())) err(here, `broken internal link ${href}`);
+      const asDirIndex = join(asFile, 'index.html'); // standalone pages such as /dragon/wave/
+      const ok = (existsSync(asFile) && statSync(asFile).isFile()) || (path.endsWith('/') && existsSync(asDirIndex));
+      if (!ok) err(here, `broken internal link ${href}`);
       continue;
     }
     if (!path.endsWith('/')) err(here, `internal link without trailing slash: ${href}`);

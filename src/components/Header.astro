@@ -26,6 +26,8 @@ const links = [
   { href: '/strategy/', label: ui.nav.strategy, secondary: true },
   { href: '/solver/', label: ui.nav.solver, secondary: true },
   { href: '/printable/', label: ui.nav.printable, secondary: true },
+  // Standalone English-only game (public/dragon/wave/): fixed URL, no locale prefix, brand name is not translated.
+  { href: '/dragon/wave/', label: 'Dragon Wave', secondary: false, fixed: true },
 ];
 const current = (href: string) =>
   href === '/' ? path === '/' : path === href || path.startsWith(href.replace(/\/$/, '') + '/');
@@ -47,7 +49,7 @@ const current = (href: string) =>
         {
           links.map((l) => (
             <li class={l.secondary ? 'nav-secondary' : undefined}>
-              <a href={localePath(locale, l.href)} aria-current={current(l.href) ? 'page' : undefined}>
+              <a href={l.fixed ? l.href : localePath(locale, l.href)} aria-current={current(l.href) ? 'page' : undefined}>
                 {l.label}
               </a>
             </li>
