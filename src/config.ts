@@ -40,6 +40,15 @@ export const ADSTERRA = {
    * the page. Guide pages: one at the end. The banner script reads a single global, so banners load one after another.
    */
   banner: { enabled: true, key: '4f3c6c89f727d628e834b5d570e1bce7', src: 'https://bauval.org/22/4f3c6c89f727d628e834b5d570e1bce7', width: 300, height: 250 },
+  /**
+   * Other iframe banner sizes, each with its own key from the Adsterra dashboard. They load through the same queue as
+   * the 300x250 banner. leader (728x90): wide screens. strip (320x50): phones. tall (160x600): the desktop sidebar.
+   */
+  banners: {
+    leader: { enabled: true, key: 'f368a567fd3703e8edc3bb44630f40a0', src: 'https://bauval.org/22/f368a567fd3703e8edc3bb44630f40a0', width: 728, height: 90 },
+    strip: { enabled: true, key: 'f08d38e77d6ab8e50c7921baf046365b', src: 'https://bauval.org/22/f08d38e77d6ab8e50c7921baf046365b', width: 320, height: 50 },
+    tall: { enabled: true, key: 'b39b36c5967c68bd466731d535446b78', src: 'https://bauval.org/22/b39b36c5967c68bd466731d535446b78', width: 160, height: 600 },
+  },
   /** Native banner: after the text of guide pages. The script fills the container with id `container-<key>`. */
   native: { enabled: true, key: '441877878d0a7c49e1e591aa2943a5a7', src: 'https://bauval.org/21/441877878d0a7c49e1e591aa2943a5a7' },
   /** Direct link, shown as a clearly labelled "Sponsored link" in the footer. It opens in a new tab only when clicked. */

@@ -57,8 +57,9 @@ function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolea
   /** Scripts waiting for their onload when autoLoad is off. */
   const pending: Array<() => void> = [];
   const slots: Record<string, { hidden: boolean }> = {};
-  const mk = (name: string, visible: boolean) => ({
+  const mk = (name: string, visible: boolean, size?: string) => ({
     name,
+    getAttribute: (attr: string) => (attr === 'data-adx-size' ? (size ?? null) : null),
     hidden: false,
     offsetParent: visible ? {} : null,
     closest: () => slots[name]!,
@@ -75,6 +76,8 @@ function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolea
     below: mk('below', options.visible.below ?? false),
     end: mk('end', options.visible.end ?? true),
     native: mk('native', true),
+    leader: mk('leader', options.visible.leader ?? false, 'leader'),
+    mystery: mk('mystery', options.visible.mystery ?? false, 'unknown'),
   };
   for (const name of Object.keys(boxes)) slots[name] = { hidden: false };
   const body = { appendChild: (child: Child) => appended.push({ parent: 'body', src: child.src }) };
@@ -83,7 +86,7 @@ function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolea
     body,
     createElement: (): Child & { setAttribute(): void } => ({ setAttribute() {} }),
     querySelectorAll: (selector: string) => {
-      if (selector === '[data-adx="banner"]') return [boxes.side, boxes.below, boxes.end];
+      if (selector === '[data-adx="banner"]') return [boxes.side, boxes.below, boxes.end, boxes.leader, boxes.mystery];
       if (selector === '.adx-slot') return Object.values(slots);
       return [];
     },
@@ -162,6 +165,19 @@ describe('runAdsterra', () => {
     expect(bannerLoads(dom, 'end')).toBe(1);
   });
 
+  it('loads a banner of another size with its own key, and collapses sizes that are not configured', () => {
+    const dom = fakeDom({ visible: { side: true, leader: true, mystery: true }, autoLoad: true });
+    run(dom, true, { banners: { leader: { key: 'L', src: 'https://ads.example/leader', width: 728, height: 90 } } });
+    expect(dom.appended).toContainEqual(expect.objectContaining({ parent: 'leader', src: 'https://ads.example/leader' }));
+    const options = dom.appended.filter((a) => a.parent === 'leader' && a.text).map((a) => a.text!);
+    expect(options[0]).toContain('"key":"L"');
+    expect(options[0]).toContain('"width":728');
+    expect(options[0]).toContain('"height":90');
+    expect(bannerLoads(dom, 'leader')).toBe(0);
+    expect(dom.slots.mystery!.hidden).toBe(true);
+    expect(dom.slots.leader!.hidden).toBe(false);
+  });
+
   it('loads the native banner into its container', () => {
     const dom = fakeDom({ visible: { side: true } });
     run(dom, true);
@@ -192,11 +208,12 @@ describe('ADSTERRA config', () => {
   });
 
   it('uses https everywhere and matches each key to its script URL', () => {
-    for (const url of [ADSTERRA.banner.src, ADSTERRA.native.src, ADSTERRA.directLink.href, ADSTERRA.popunder.src, ADSTERRA.socialBar.src]) {
+    for (const url of [ADSTERRA.banner.src, ...Object.values(ADSTERRA.banners).map((b) => b.src), ADSTERRA.native.src, ADSTERRA.directLink.href, ADSTERRA.popunder.src, ADSTERRA.socialBar.src]) {
       expect(url.startsWith('https://')).toBe(true);
     }
     expect(ADSTERRA.banner.src.endsWith(ADSTERRA.banner.key)).toBe(true);
     expect(ADSTERRA.native.src.endsWith(ADSTERRA.native.key)).toBe(true);
+    for (const b of Object.values(ADSTERRA.banners)) expect(b.src.endsWith(b.key)).toBe(true);
   });
 
   it('reserves the 300x250 banner size', () => {

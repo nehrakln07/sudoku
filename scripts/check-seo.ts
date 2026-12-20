@@ -576,7 +576,7 @@ if (ADSENSE_CLIENT) {
 // The pop-under and social bar scripts never appear on game pages.
 {
   const kidsPaths = new Set(BUILT.map((l) => localePath(l.code, '/kids/')));
-  const urls = [ADSTERRA.banner.src, ADSTERRA.native.src, ADSTERRA.directLink.href, ADSTERRA.popunder.src, ADSTERRA.socialBar.src];
+  const urls = [ADSTERRA.banner.src, ...Object.values(ADSTERRA.banners).map((b) => b.src), ADSTERRA.native.src, ADSTERRA.directLink.href, ADSTERRA.popunder.src, ADSTERRA.socialBar.src];
   const hosts = [...new Set(urls.map((u) => new URL(u).host))];
   for (const p of pages.values()) {
     const here = p.is404 ? '404.html' : p.rel;

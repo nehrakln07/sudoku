@@ -74,6 +74,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .rotate{display:none;font-size:13px;color:var(--gold)}
 @media (orientation:portrait) and (max-width:700px){.rotate{display:block}}
 </style>
+<style>
+.adx{margin-top:28px;text-align:center}
+.adx[hidden]{display:none}
+.adx span{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.adx__box{margin-inline:auto;overflow:hidden;max-width:100%}
+</style>
 <div class="overlay" id="menu">
   <div class="panel clear">
     <h1 class="title">Dragon<br>Wave</h1>
@@ -87,6 +93,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <p class="meta" id="pearlTotal">Pearls 0 / 54</p>
     <p class="rotate">Turn your phone sideways for the best view.</p>
     <p class="meta">Prototype · Space, W or ↑ to fly · slide along walls safely · P to pause</p>
+    <!-- Adsterra banner: main menu only, at the very end of the panel and well away from the buttons. Never shown while flying. -->
+    <div class="adx" id="adx" role="group" aria-label="Advertisement" hidden><span>Advertisement</span><div class="adx__box" id="adxBox"></div></div>
   </div>
 </div>
 
@@ -677,6 +685,49 @@ hot?.snapshot?.(() => ({ save }));
 const boot = d => { if (d && d.save) save = Object.assign(save, d.save); renderMenus(); show('menu'); };
 hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
 requestAnimationFrame(t => { last = t; frame(t); });
+})();
+</script>
+<script>
+/* Adsterra banner for the main menu. Same rules as the rest of the site (src/lib/adsterra.ts): loads after the page has
+   finished loading; in Europe only when a TCF consent platform reports consent for purposes 1 and 2. */
+(function () {
+  var sizes = { leader: { key: 'f368a567fd3703e8edc3bb44630f40a0', width: 728, height: 90 }, strip: { key: 'f08d38e77d6ab8e50c7921baf046365b', width: 320, height: 50 } };
+  function allowed(tz, tcf) {
+    var europe = !tz || /^(Europe\/|Atlantic\/(Reykjavik|Canary|Azores|Madeira|Faroe)$)/.test(tz);
+    if (!europe) return true;
+    if (!tcf) return false;
+    if (tcf.gdprApplies === false) return true;
+    var c = tcf.purposeConsent || {};
+    return (tcf.eventStatus === 'useractioncomplete' || tcf.eventStatus === 'tcloaded') && c['1'] === true && c['2'] === true;
+  }
+  function load() {
+    var size = sizes[window.innerWidth >= 800 ? 'leader' : 'strip'];
+    var wrap = document.getElementById('adx'), box = document.getElementById('adxBox');
+    box.style.width = size.width + 'px'; box.style.height = size.height + 'px';
+    wrap.hidden = false;
+    var o = document.createElement('script');
+    o.text = 'atOptions = ' + JSON.stringify({ key: size.key, format: 'iframe', height: size.height, width: size.width, params: {} }) + ';';
+    box.appendChild(o);
+    var t = document.createElement('script');
+    t.async = true; t.setAttribute('data-cfasync', 'false'); t.src = 'https://bauval.org/22/' + size.key;
+    box.appendChild(t);
+  }
+  function start() {
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var done = false;
+    function finish(tcf) { if (allowed(tz, tcf)) load(); }
+    if (typeof window.__tcfapi !== 'function') return finish(null);
+    window.__tcfapi('addEventListener', 2, function (d, ok) {
+      if (!ok || !d || done) return;
+      var st = d.eventStatus;
+      if (st !== 'useractioncomplete' && st !== 'tcloaded') return;
+      done = true;
+      finish({ gdprApplies: d.gdprApplies, purposeConsent: (d.purpose && d.purpose.consents) || {}, eventStatus: st });
+    });
+    setTimeout(function () { if (!done) { done = true; finish(null); } }, 4000);
+  }
+  function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(start); }
+  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
 })();
 </script>
 </body>

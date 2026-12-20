@@ -6,6 +6,8 @@
 
 export interface AdsterraClientConfig {
   banner: { enabled: boolean; key: string; src: string; width: number; height: number } | null;
+  /** Other banner sizes, by the name a slot gives in data-adx-size. A slot whose size is missing here is collapsed. */
+  banners?: Record<string, { key: string; src: string; width: number; height: number }> | null;
   native: { enabled: boolean; key: string; src: string } | null;
   popunder: string | null;
   socialBar: string | null;
@@ -70,10 +72,15 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
     // The banner script reads a global (atOptions), so banners load one after another: set the options, load the
     // script, and only start the next banner once it has finished (or after a timeout). Containers that are hidden
     // by CSS (the desktop sidebar on a phone, the phone slot on a desktop) are skipped and collapsed.
-    if (config.banner && config.banner.enabled) {
-      const banner = config.banner;
+    const banners = config.banners || {};
+    if ((config.banner && config.banner.enabled) || Object.keys(banners).length) {
+      const defaultBanner = config.banner && config.banner.enabled ? config.banner : null;
+      const pick = (el: HTMLElement) => {
+        const size = el.getAttribute('data-adx-size');
+        return size ? banners[size] || null : defaultBanner;
+      };
       const slots = Array.from(document.querySelectorAll<HTMLElement>('[data-adx="banner"]'));
-      const queue = slots.filter(visible);
+      const queue = slots.filter((el) => visible(el) && pick(el));
       slots.forEach((el) => {
         const slot = el.closest<HTMLElement>('.adx-slot');
         if (queue.indexOf(el) < 0 && slot) slot.hidden = true;
@@ -81,6 +88,7 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
       const next = (): void => {
         const target = queue.shift();
         if (!target) return;
+        const banner = pick(target)!;
         const options = document.createElement('script');
         options.text = 'atOptions = ' + JSON.stringify({ key: banner.key, format: 'iframe', height: banner.height, width: banner.width, params: {} }) + ';';
         win.atOptions = undefined;

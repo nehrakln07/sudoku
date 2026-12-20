@@ -69,6 +69,7 @@ const guides = getGuides(locale);
 
   <div class="prose">
     <Sections sections={sections} />
+    <AdsterraSlot locale={locale} format="banner-mid" />
     <Faq heading={ui.faqHeading} items={faq} />
     {
       guides && (
@@ -84,6 +85,8 @@ const guides = getGuides(locale);
   <slot name="walkthrough" />
   <slot name="after-text" />
 
+  <AdsterraSlot locale={locale} format="banner-leader" />
+  <AdsterraSlot locale={locale} format="banner-strip" />
   <AdsterraSlot locale={locale} format="banner-below" />
 
   <LevelCards locale={locale} ui={ui} levels={messages.game.difficulties} summaries={ui.levelSummaries} exclude={level} />
@@ -93,5 +96,6 @@ const guides = getGuides(locale);
   <div slot="aside" class="page__aside">
     <AdSlot position="sidebar" />
     <AdsterraSlot locale={locale} format="banner-side" />
+    <AdsterraSlot locale={locale} format="banner-tall" />
   </div>
 </Base>

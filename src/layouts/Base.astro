@@ -69,6 +69,7 @@ const showAnalytics = Boolean(GTM_ID) && !adFree;
 const showAdsterra = ADSTERRA.enabled && !noindex && !adFree;
 const adsterraConfig: AdsterraClientConfig = {
   banner: ADSTERRA.banner.enabled ? { ...ADSTERRA.banner } : null,
+  banners: Object.fromEntries(Object.entries(ADSTERRA.banners).filter(([, b]) => b.enabled).map(([name, b]) => [name, { key: b.key, src: b.src, width: b.width, height: b.height }])),
   native: ADSTERRA.native.enabled ? { ...ADSTERRA.native } : null,
   popunder: ADSTERRA.popunder.enabled && interruptive ? ADSTERRA.popunder.src : null,
   socialBar: ADSTERRA.socialBar.enabled && interruptive ? ADSTERRA.socialBar.src : null,

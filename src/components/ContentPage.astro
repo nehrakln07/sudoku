@@ -29,11 +29,21 @@ const { locale, path, title, description, jsonLd, noindex, ogImage, adFree, view
 const updated = view && !customUpdated && !noindex ? modifiedFor(locale, view) : null;
 ---
 
-<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogImage={ogImage} adFree={adFree} interruptive={ads}>
+<Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogImage={ogImage} adFree={adFree} interruptive={ads} aside={ads && !noindex && !adFree}>
   <slot name="head" slot="head" />
   <slot />
   {ads && !noindex && !adFree && <AdSlot position="inline" />}
+  {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-mid" />}
+  {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-leader" />}
+  {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-strip" />}
   {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="native" />}
   {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-end" />}
   {updated && <LastUpdated locale={locale} date={updated} />}
+  {
+    ads && !noindex && !adFree && (
+      <div slot="aside" class="page__aside">
+        <AdsterraSlot locale={locale} format="banner-tall" />
+      </div>
+    )
+  }
 </Base>

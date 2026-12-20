@@ -29,7 +29,7 @@ async function open(path, { width, height, timezone, tcf }) {
     const url = route.request().url();
     requested.push(url);
     const body = url.includes('/22/')
-      ? `document.currentScript.parentElement.insertAdjacentHTML('beforeend','<div class="fake-banner" style="width:300px;height:250px;background:#888"></div>')`
+      ? `document.currentScript.parentElement.insertAdjacentHTML('beforeend','<div class="fake-banner" style="width:100%;height:50px;background:#888"></div>')`
       : url.includes('/21/')
         ? `document.getElementById('${NATIVE_ID}').innerHTML='<div class="fake-native" style="height:260px;background:#777"></div>'`
         : '';
@@ -63,13 +63,13 @@ const DESKTOP = { width: 1280, height: 900, timezone: 'Asia/Kolkata' };
 const PHONE = { width: 360, height: 740, timezone: 'America/New_York' };
 
 for (const [label, viewport, expected] of [
-  ['desktop', DESKTOP, ['banner-end', 'banner-side']],
-  ['phone', PHONE, ['banner-below', 'banner-end']],
+  ['desktop', DESKTOP, ['banner-end', 'banner-leader', 'banner-mid', 'banner-side', 'banner-tall']],
+  ['phone', PHONE, ['banner-below', 'banner-end', 'banner-mid', 'banner-strip']],
 ]) {
   const { page, context, requested } = await open('/', viewport);
   const slots = (await visibleSlots(page)).sort();
   check(JSON.stringify(slots) === JSON.stringify(expected), `game page, ${label}: visible slots are ${expected.join(' + ')} (got ${slots.join(', ')})`);
-  check((await page.locator('.fake-banner').count()) === 2 && bannerRequests(requested) === 2, `game page, ${label}: two banners loaded`);
+  check((await page.locator('.fake-banner').count()) === expected.length && bannerRequests(requested) === expected.length, `game page, ${label}: ${expected.length} banners loaded`);
   check(!socialBar(requested) && !popunder(requested), `game page, ${label}: no social bar, no pop-under`);
   check((await overflowX(page)) <= 0, `game page, ${label}: no horizontal overflow`);
   if (label === 'phone') {
@@ -79,11 +79,15 @@ for (const [label, viewport, expected] of [
   await context.close();
 }
 
+const guideExpected = {
+  desktop: ['banner-end', 'banner-leader', 'banner-mid', 'banner-tall', 'native'],
+  phone: ['banner-end', 'banner-mid', 'banner-strip', 'native'],
+};
 for (const [label, viewport] of [['desktop', { ...DESKTOP, timezone: 'Asia/Tokyo' }], ['phone', { ...PHONE, timezone: 'Asia/Kolkata' }]]) {
   const { page, context, requested } = await open('/how-to-play/', viewport);
   const slots = (await visibleSlots(page)).sort();
-  check(JSON.stringify(slots) === JSON.stringify(['banner-end', 'native']), `guide page, ${label}: native + end banner (got ${slots.join(', ')})`);
-  check((await page.locator('.fake-native').count()) === 1 && (await page.locator('.fake-banner').count()) === 1, `guide page, ${label}: both filled`);
+  check(JSON.stringify(slots) === JSON.stringify(guideExpected[label]), `guide page, ${label}: all guide slots (got ${slots.join(', ')})`);
+  check((await page.locator('.fake-native').count()) === 1 && (await page.locator('.fake-banner').count()) === guideExpected[label].length - 1, `guide page, ${label}: both filled`);
   check(socialBar(requested), `guide page, ${label}: social bar loaded`);
   check(!popunder(requested), `guide page, ${label}: pop-under not loaded`);
   check((await overflowX(page)) <= 0, `guide page, ${label}: no horizontal overflow`);
@@ -103,7 +107,7 @@ for (const path of ['/privacy/', '/about/', '/contact/', '/terms/', '/kids/', '/
 }
 {
   const { context, requested } = await open('/how-to-play/', { ...DESKTOP, timezone: 'Europe/Paris', tcf: true });
-  check(bannerRequests(requested) === 1 && socialBar(requested), 'Europe with TCF consent: ads load');
+  check(bannerRequests(requested) === 4 && socialBar(requested), 'Europe with TCF consent: ads load');
   await context.close();
 }
 {

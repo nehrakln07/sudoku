@@ -4,13 +4,14 @@ import { getMessages } from '../i18n';
 
 interface Props {
   locale: Locale;
-  /** banner-side: desktop sidebar. banner-below: tablets and phones. banner-end: end of the page. native: after the text of guide pages. */
-  format: 'banner-side' | 'banner-below' | 'banner-end' | 'native';
+  /** banner-side: desktop sidebar. banner-below: tablets and phones. banner-mid: between the text and the rest of the page, all screens. banner-end: end of the page. banner-leader: 728x90, wide screens. banner-strip: 320x50, phones. banner-tall: 160x600, desktop sidebar. native: after the text of guide pages. */
+  format: 'banner-side' | 'banner-below' | 'banner-mid' | 'banner-end' | 'banner-leader' | 'banner-strip' | 'banner-tall' | 'native';
 }
 const { locale, format } = Astro.props;
 const label = getMessages(locale).ui.ads.label;
 const native = format === 'native';
-const enabled = ADSTERRA.enabled && (native ? ADSTERRA.native.enabled : ADSTERRA.banner.enabled);
+const size = format === 'banner-leader' ? 'leader' : format === 'banner-strip' ? 'strip' : format === 'banner-tall' ? 'tall' : null;
+const enabled = ADSTERRA.enabled && (native ? ADSTERRA.native.enabled : size ? ADSTERRA.banners[size].enabled : ADSTERRA.banner.enabled);
 ---
 
 {
@@ -19,7 +20,7 @@ const enabled = ADSTERRA.enabled && (native ? ADSTERRA.native.enabled : ADSTERRA
   enabled && (
     <div class={`adx-slot adx-slot--${format}`} role="group" aria-label={label}>
       <span class="adx-slot__label">{label}</span>
-      <div class="adx-slot__box" data-adx={native ? 'native' : 'banner'} id={native ? `container-${ADSTERRA.native.key}` : undefined} />
+      <div class="adx-slot__box" data-adx={native ? 'native' : 'banner'} data-adx-size={size ?? undefined} id={native ? `container-${ADSTERRA.native.key}` : undefined} />
     </div>
   )
 }
