@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Zwischen hellem und dunklem Design wechseln',
   languageLabel: 'Sprache',
+  ads: {
+    label: 'Werbung',
+    sponsored: 'Gesponserter Link',
+  },
   footer: {
     label: 'Fußbereich',
     about: 'Über uns',

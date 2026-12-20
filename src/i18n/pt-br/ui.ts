@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Alternar entre tema claro e escuro',
   languageLabel: 'Idioma',
+  ads: {
+    label: 'Publicidade',
+    sponsored: 'Link patrocinado',
+  },
   footer: {
     label: 'Rodapé',
     about: 'Sobre',

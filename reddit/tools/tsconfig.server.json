@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["node", "vite/client"]
+  },
+  "include": ["../src/server/**/*", "../src/shared/**/*", "../tests/server/**/*", "../tests/*.ts", "../../src/engine/**/*.ts"],
+  "exclude": ["../../src/engine/__tests__/**"]
+}

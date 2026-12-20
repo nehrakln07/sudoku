@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Switch between light and dark theme',
   languageLabel: 'Language',
+  ads: {
+    label: 'Advertisement',
+    sponsored: 'Sponsored link',
+  },
   footer: {
     label: 'Footer',
     about: 'About',

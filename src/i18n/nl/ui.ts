@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'Wissel tussen licht en donker thema',
   languageLabel: 'Taal',
+  ads: {
+    label: 'Advertentie',
+    sponsored: 'Gesponsorde link',
+  },
   footer: {
     label: 'Voettekst',
     about: 'Over ons',

@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: '廣告（Adsterra）',
+        paragraphs: [
+          '部分頁面也會顯示廣告聯播網 Adsterra 的廣告。Adsterra 與其合作夥伴可能會設定 Cookie 或讀取瀏覽器中的識別碼，以投放並衡量廣告。我們無法控制這些行為，其隱私權政策另行適用（請參閱 adsterra.com/privacy-policy）。',
+          'Adsterra 廣告只會對歐洲以外的訪客載入；在歐洲，只有在瀏覽器的同意設定允許時才會載入。兒童專區絕不會載入。部分頁面也有標示為「贊助連結」的連結，只有在你點擊時，才會在新分頁開啟廣告主的頁面。',
+        ],
+      },
+      {
         heading: '流量分析（Google Tag Manager）',
         paragraphs: [
           '我們使用 Google Tag Manager 載入量測標記。這些標記會記錄彙整後的使用情形，例如瀏覽了哪些頁面、裝置類型與大致的地區。這些資料由 Google 依其自己的隱私權政策處理，我們只會用來改善網站。',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: '廣告與第三方',
         paragraphs: [
-          '本站會顯示 Google AdSense 的廣告，也可能連結到其他網站。我們無法控制第三方的內容，連結或廣告也不代表我們的背書。廣告與 Cookie 的運作方式，請參閱隱私權政策。',
+          '本站會顯示 Google AdSense 與 Adsterra 的廣告，也可能連結到其他網站。我們無法控制第三方的內容，連結或廣告也不代表我們的背書。廣告與 Cookie 的運作方式，請參閱隱私權政策。',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: '廣告',
         paragraphs: [
-          '本站的廣告由 Google 及其合作夥伴提供。廣告的出現不代表我們推薦任何產品或服務，我們也不會選擇你看到哪些廣告。',
+          '本站的廣告由 Google、Adsterra 及其合作夥伴提供。廣告的出現不代表我們推薦任何產品或服務，我們也不會選擇你看到哪些廣告。',
         ],
       },
       {

@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Publicité (Adsterra)',
+        paragraphs: [
+          'Sur certaines pages, nous affichons aussi des publicités d’Adsterra, un réseau publicitaire. Adsterra et ses partenaires peuvent déposer des cookies ou lire des identifiants dans votre navigateur pour diffuser et mesurer les publicités. Nous ne les contrôlons pas, et leurs propres politiques de confidentialité s’appliquent (voir adsterra.com/privacy-policy).',
+          'Les publicités d’Adsterra ne sont chargées que pour les visiteurs situés hors d’Europe ; en Europe, seulement si les paramètres de consentement de votre navigateur l’autorisent. L’espace Enfants ne les charge jamais. Certaines pages contiennent aussi un lien signalé « Lien sponsorisé » ; il n’ouvre la page d’un annonceur dans un nouvel onglet que si vous cliquez dessus.',
+        ],
+      },
+      {
         heading: 'Mesure d’audience (Google Tag Manager)',
         paragraphs: [
           'Nous utilisons Google Tag Manager pour charger des balises de mesure. Elles enregistrent l’utilisation de façon agrégée, par exemple les pages consultées, le type d’appareil et la région approximative. Ces données sont traitées par Google selon sa propre politique de confidentialité, et nous les utilisons uniquement pour améliorer le site.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Publicité et tiers',
         paragraphs: [
-          'Le site affiche de la publicité de Google AdSense et peut renvoyer vers d’autres sites. Nous ne contrôlons pas le contenu des tiers, et un lien ou une publicité ne vaut pas recommandation. Consultez la politique de confidentialité pour savoir comment fonctionnent les publicités et les cookies.',
+          'Le site affiche de la publicité de Google AdSense et d’Adsterra, et peut renvoyer vers d’autres sites. Nous ne contrôlons pas le contenu des tiers, et un lien ou une publicité ne vaut pas recommandation. Consultez la politique de confidentialité pour savoir comment fonctionnent les publicités et les cookies.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Publicité',
         paragraphs: [
-          'Les publicités de ce site sont diffusées par Google et ses partenaires. Leur présence ne vaut pas recommandation d’un produit ou d’un service, et nous ne choisissons pas les annonces que vous voyez.',
+          'Les publicités de ce site sont diffusées par Google, Adsterra et leurs partenaires. Leur présence ne vaut pas recommandation d’un produit ou d’un service, et nous ne choisissons pas les annonces que vous voyez.',
         ],
       },
       {

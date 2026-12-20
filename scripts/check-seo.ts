@@ -23,7 +23,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ADSENSE_CLIENT, SITE_URL as SITE } from '../src/config';
+import { ADSENSE_CLIENT, ADSTERRA, SITE_URL as SITE } from '../src/config';
 import { BUILT, LIVE, REGISTRY, info } from '../src/i18n/registry';
 import { localePath } from '../src/i18n/utils';
 import { sitemapName } from '../src/lib/sitemap';
@@ -568,6 +568,33 @@ if (ADSENSE_CLIENT) {
       for (const page of ['/about/', '/privacy/', '/terms/', '/disclaimer/', '/contact/']) {
         if (!p.hrefs.includes(localePath(p.code as Locale, page))) err(here, `footer does not link to ${page}`);
       }
+    }
+  }
+}
+// ---------------------------------------------------------------- Adsterra
+// Same page rules as AdSense: only indexable content pages. Never on noindex, error, embed or child-directed pages.
+// The pop-under and social bar scripts never appear on game pages.
+{
+  const kidsPaths = new Set(BUILT.map((l) => localePath(l.code, '/kids/')));
+  const urls = [ADSTERRA.banner.src, ADSTERRA.native.src, ADSTERRA.directLink.href, ADSTERRA.popunder.src, ADSTERRA.socialBar.src];
+  const hosts = [...new Set(urls.map((u) => new URL(u).host))];
+  for (const p of pages.values()) {
+    const here = p.is404 ? '404.html' : p.rel;
+    const kids = kidsPaths.has(p.rel);
+    const allowed = ADSTERRA.enabled && !p.noindex && !p.is404 && !p.embed && !kids;
+    const marked = /<html[^>]*\sdata-adx[\s=>]/.test(p.html);
+    const mentionsHost = hosts.some((h) => p.html.includes(h));
+    if (!allowed && (marked || mentionsHost)) err(here, 'must not load Adsterra (noindex, error, embed or child-directed page)');
+    if (allowed && !mentionsHost) err(here, 'is missing the Adsterra loader');
+    if (mentionsHost && !p.html.includes('rel="sponsored nofollow noopener"') && ADSTERRA.directLink.enabled && allowed) err(here, 'Adsterra direct link is missing rel="sponsored nofollow noopener"');
+    // Interruptive formats (social bar, pop-under) belong on guide pages only: never on game pages or info pages.
+    const isGame = /component-url="[^"]*\/Game\./.test(p.html);
+    const isGuide = p.html.includes('adx-slot--native');
+    for (const src of [ADSTERRA.popunder.src, ADSTERRA.socialBar.src]) {
+      if (p.html.includes(src) && (isGame || !isGuide)) err(here, 'loads an interruptive Adsterra format outside the guide pages');
+    }
+    if (allowed && (ADSTERRA.socialBar.enabled && isGuide) !== p.html.includes(ADSTERRA.socialBar.src)) {
+      err(here, 'social bar is on the wrong pages (expected on guide pages only)');
     }
   }
 }

@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: 'ライトテーマとダークテーマを切り替える',
   languageLabel: '言語',
+  ads: {
+    label: '広告',
+    sponsored: 'スポンサーリンク',
+  },
   footer: {
     label: 'フッター',
     about: 'このサイトについて',

@@ -4,7 +4,8 @@ import '../styles/base.css';
 import '../styles/board.css';
 import '../styles/diagram.css';
 import '../styles/print.css';
-import { ADSENSE_CLIENT, GTM_ID, SITE_NAME, SITE_URL, type Locale } from '../config';
+import { ADSENSE_CLIENT, ADSTERRA, GTM_ID, SITE_NAME, SITE_URL, type Locale } from '../config';
+import { adsterraDecision, runAdsterra, type AdsterraClientConfig } from '../lib/adsterra';
 import { preferredLocale, runBanner, type BannerData } from '../i18n/banner';
 import { LIVE, info } from '../i18n/registry';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -30,9 +31,11 @@ interface Props {
   ogImage?: 'default' | 'game' | 'guide' | 'tool' | 'print' | 'kids';
   /** Child-directed or error pages: no advertising script and no analytics tags. */
   adFree?: boolean;
+  /** Guide pages only: allows the interruptive ad formats (social bar, pop-under) if they are enabled. Game pages never set it. */
+  interruptive?: boolean;
 }
 
-const { locale, path, title, description, jsonLd = [], noindex: noindexProp = false, aside = false, ogType = 'website', ogImage: ogKind = 'default', adFree = false } = Astro.props;
+const { locale, path, title, description, jsonLd = [], noindex: noindexProp = false, aside = false, ogType = 'website', ogImage: ogKind = 'default', adFree = false, interruptive = false } = Astro.props;
 const here = info(locale);
 // Languages still under review are reachable but never indexed.
 const noindex = noindexProp || here.status !== 'live';
@@ -60,6 +63,17 @@ const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new
 // Google AdSense runs only on indexable content pages; never on noindex, error or child-directed pages.
 const showAds = Boolean(ADSENSE_CLIENT) && !noindex && !adFree;
 const showAnalytics = Boolean(GTM_ID) && !adFree;
+// Adsterra follows the same page rules as AdSense (indexable, not child-directed), but loads only after the page
+// has finished loading and never for European visitors without consent (see src/lib/adsterra.ts). Interruptive
+// formats (social bar, pop-under) load only where a page asks for them with `interruptive` (guide pages), never on game pages.
+const showAdsterra = ADSTERRA.enabled && !noindex && !adFree;
+const adsterraConfig: AdsterraClientConfig = {
+  banner: ADSTERRA.banner.enabled ? { ...ADSTERRA.banner } : null,
+  native: ADSTERRA.native.enabled ? { ...ADSTERRA.native } : null,
+  popunder: ADSTERRA.popunder.enabled && interruptive ? ADSTERRA.popunder.src : null,
+  socialBar: ADSTERRA.socialBar.enabled && interruptive ? ADSTERRA.socialBar.src : null,
+};
+const adsterraScript = `(${runAdsterra.toString()})(${JSON.stringify(adsterraConfig)}, ${adsterraDecision.toString()});`;
 // Consent Mode defaults, set before GTM and AdSense load. In the EEA, UK and Switzerland nothing that needs
 // consent is used until the visitor chooses in Google's consent message (configured in AdSense > Privacy & messaging).
 const consentScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],wait_for_update:500});`;
@@ -67,7 +81,7 @@ const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, $
 ---
 
 <!doctype html>
-<html lang={here.code} dir={here.dir}>
+<html lang={here.code} dir={here.dir} data-adx={showAdsterra ? true : undefined}>
   <head>
     <meta charset="utf-8" />
     {(showAnalytics || showAds) && <script is:inline set:html={consentScript} />}
@@ -139,8 +153,9 @@ const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, $
         <slot name="aside" />
       </div>
     </div>
-    <Footer locale={locale} ui={ui} />
+    <Footer locale={locale} ui={ui} sponsored={showAdsterra && ADSTERRA.directLink.enabled} />
     <script is:inline set:html={bannerScript} />
+    {showAdsterra && <script is:inline set:html={adsterraScript} />}
     <script is:inline>
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {

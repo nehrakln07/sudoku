@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Werbung (Adsterra)',
+        paragraphs: [
+          'Auf einigen Seiten zeigen wir außerdem Anzeigen von Adsterra, einem Werbenetzwerk. Adsterra und seine Partner können Cookies setzen oder Kennungen aus deinem Browser auslesen, um Anzeigen auszuspielen und zu messen. Wir haben darauf keinen Einfluss, und es gelten deren eigene Datenschutzerklärungen (siehe adsterra.com/privacy-policy).',
+          'Adsterra-Anzeigen werden nur für Besucher außerhalb Europas geladen; in Europa nur, wenn die Einwilligungseinstellungen deines Browsers es erlauben. Im Kinderbereich werden sie nie geladen. Einige Seiten enthalten außerdem einen Link mit der Kennzeichnung „Gesponserter Link“; er öffnet die Seite eines Werbetreibenden nur dann in einem neuen Tab, wenn du ihn anklickst.',
+        ],
+      },
+      {
         heading: 'Analyse (Google Tag Manager)',
         paragraphs: [
           'Wir verwenden den Google Tag Manager, um Messcodes zu laden. Sie erfassen die Nutzung in zusammengefasster Form, etwa welche Seiten aufgerufen werden, welche Geräteart verwendet wird und aus welcher ungefähren Region der Aufruf kommt. Diese Daten verarbeitet Google nach der eigenen Datenschutzerklärung, und wir nutzen sie nur, um die Seite zu verbessern.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Werbung und Dritte',
         paragraphs: [
-          'Die Seite zeigt Werbung von Google AdSense und kann auf andere Websites verweisen. Wir haben keinen Einfluss auf Inhalte Dritter, und ein Link oder eine Anzeige ist keine Empfehlung. Wie Werbung und Cookies funktionieren, steht in der Datenschutzerklärung.',
+          'Die Seite zeigt Werbung von Google AdSense sowie von Adsterra und kann auf andere Websites verweisen. Wir haben keinen Einfluss auf Inhalte Dritter, und ein Link oder eine Anzeige ist keine Empfehlung. Wie Werbung und Cookies funktionieren, steht in der Datenschutzerklärung.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Werbung',
         paragraphs: [
-          'Die Anzeigen auf dieser Seite werden von Google und seinen Partnern ausgespielt. Ihr Erscheinen ist keine Empfehlung für ein Produkt oder eine Dienstleistung, und wir wählen nicht aus, welche Anzeigen du siehst.',
+          'Die Anzeigen auf dieser Seite werden von Google, Adsterra und deren Partnern ausgespielt. Ihr Erscheinen ist keine Empfehlung für ein Produkt oder eine Dienstleistung, und wir wählen nicht aus, welche Anzeigen du siehst.',
         ],
       },
       {

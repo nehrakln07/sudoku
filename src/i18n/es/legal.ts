@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Publicidad (Adsterra)',
+        paragraphs: [
+          'En algunas páginas también mostramos anuncios de Adsterra, una red publicitaria. Adsterra y sus socios pueden instalar cookies o leer identificadores de tu navegador para ofrecer y medir los anuncios. No los controlamos, y se aplican sus propias políticas de privacidad (consulta adsterra.com/privacy-policy).',
+          'Los anuncios de Adsterra solo se cargan para visitantes de fuera de Europa; en Europa, solo si los ajustes de consentimiento de tu navegador lo permiten. La sección infantil nunca los carga. Algunas páginas incluyen además un enlace marcado como «Enlace patrocinado»; solo abre la página de un anunciante en una pestaña nueva si haces clic en él.',
+        ],
+      },
+      {
         heading: 'Analítica (Google Tag Manager)',
         paragraphs: [
           'Usamos Google Tag Manager para cargar etiquetas de medición. Estas registran el uso de forma agregada, por ejemplo qué páginas se ven, el tipo de dispositivo y la región aproximada. Google trata estos datos conforme a su propia política de privacidad, y los usamos solo para mejorar la web.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Publicidad y terceros',
         paragraphs: [
-          'La web muestra publicidad de Google AdSense y puede enlazar a otros sitios. No controlamos el contenido de terceros, y un enlace o un anuncio no implica que lo recomendemos. Consulta la Política de privacidad para saber cómo funcionan los anuncios y las cookies.',
+          'La web muestra publicidad de Google AdSense y de Adsterra, y puede enlazar a otros sitios. No controlamos el contenido de terceros, y un enlace o un anuncio no implica que lo recomendemos. Consulta la Política de privacidad para saber cómo funcionan los anuncios y las cookies.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Publicidad',
         paragraphs: [
-          'Los anuncios de esta web los sirven Google y sus socios. Que aparezcan aquí no supone respaldar ningún producto o servicio, y nosotros no elegimos qué anuncios ves.',
+          'Los anuncios de esta web los sirven Google, Adsterra y sus socios. Que aparezcan aquí no supone respaldar ningún producto o servicio, y nosotros no elegimos qué anuncios ves.',
         ],
       },
       {

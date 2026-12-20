@@ -1,0 +1,163 @@
+@import '../../../src/styles/tokens.css';
+@import '../../../src/styles/base.css';
+@import '../../../src/styles/board.css';
+
+/* Reddit webview layout. Everything else (board, pad, tools, buttons) comes from the website's CSS. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  padding: 0.5rem 0.75rem 1rem;
+  line-height: 1.4;
+}
+.muted {
+  color: var(--muted);
+}
+.center {
+  min-height: 80vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Menu */
+.menu {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  /* Children keep their natural height even if a parent ever gets a fixed height. */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+.menu > * {
+  flex: none;
+}
+.menu__title {
+  margin: 0.25rem 0 0;
+}
+.menu__title + p {
+  margin: -0.4rem 0 0.2rem;
+}
+.menu h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+.panel {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius);
+}
+.panel p {
+  margin: 0 0 0.6rem;
+}
+.panel strong {
+  display: inline;
+  color: inherit;
+  margin: 0;
+}
+.levels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.menu__footer {
+  text-align: center;
+}
+
+/* Leaderboard */
+.board-list h3 {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+.board-list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.board-list li {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border-soft);
+  font-variant-numeric: tabular-nums;
+}
+.board-list li.is-me {
+  background: var(--cell-peer);
+  font-weight: 700;
+}
+.board-list__rank {
+  color: var(--muted);
+}
+.board-list__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Win screen */
+.win {
+  width: min(100%, 460px);
+  margin: 1rem auto;
+  text-align: center;
+}
+.win .board-list {
+  text-align: start;
+}
+.win__actions {
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Inline splash: fixed content, never scrolls (scrolling inside inline posts is not allowed). */
+body:has(.splash) {
+  padding: 0;
+  overflow: hidden;
+}
+.splash {
+  height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  text-align: center;
+  overflow: hidden;
+}
+.splash h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.splash p {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 0.9rem;
+}
+.splash__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1.6rem);
+  border: 2px solid var(--line-thick);
+  border-radius: 4px;
+}
+.splash__grid i {
+  display: grid;
+  place-items: center;
+  height: 1.6rem;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--digit-given);
+  border: 0.5px solid var(--line-thin);
+}
+.splash__play {
+  margin-top: 0.25rem;
+  min-width: 11rem;
+}

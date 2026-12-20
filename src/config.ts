@@ -25,6 +25,35 @@ export const ADSENSE_CLIENT = 'ca-pub-7538706815083041';
  */
 export const ADSENSE_SLOTS: Record<'below' | 'sidebar' | 'inline', string> = { below: '', sidebar: '', inline: '' };
 
+/**
+ * Adsterra ad formats. Placed only on indexable, non-child-directed pages (the same pages that may show AdSense),
+ * loaded after the page has finished loading, and never for visitors in the EEA, UK or Switzerland unless the
+ * browser reports consent through the TCF API (see src/lib/adsterra.ts).
+ *
+ * Set `enabled` to false to build the site without any Adsterra code. The keys below are the public embed keys
+ * from the Adsterra dashboard.
+ */
+export const ADSTERRA = {
+  enabled: true,
+  /**
+   * 300x250 iframe banner. Game pages: desktop sidebar (or after the text on tablets and phones) plus one at the end of
+   * the page. Guide pages: one at the end. The banner script reads a single global, so banners load one after another.
+   */
+  banner: { enabled: true, key: '4f3c6c89f727d628e834b5d570e1bce7', src: 'https://bauval.org/22/4f3c6c89f727d628e834b5d570e1bce7', width: 300, height: 250 },
+  /** Native banner: after the text of guide pages. The script fills the container with id `container-<key>`. */
+  native: { enabled: true, key: '441877878d0a7c49e1e591aa2943a5a7', src: 'https://bauval.org/21/441877878d0a7c49e1e591aa2943a5a7' },
+  /** Direct link, shown as a clearly labelled "Sponsored link" in the footer. It opens in a new tab only when clicked. */
+  directLink: { enabled: true, href: 'https://araplhn.org/4/812a995b937054f21b851b4897bc6d61' },
+  /**
+   * Interruptive formats. They load only on guide pages (never on game pages, where the social bar would float over
+   * the number pad and a pop-under would open on the first tap of a cell), and only where Adsterra is allowed at all.
+   * The pop-under is OFF: it opens a new tab on the first click and is the format most likely to put an AdSense review
+   * at risk. The social bar is ON; set it to false to remove it.
+   */
+  popunder: { enabled: false, src: 'https://abscloud.org/1/b0e7325e3ce40a1168b06ea5b55325a8' },
+  socialBar: { enabled: true, src: 'https://bauval.org/14/6ddd34e73ac79e46f36bcf1ac68b1e69' },
+} as const;
+
 export { DEFAULT_LOCALE };
 export type { Locale };
 

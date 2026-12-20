@@ -1,0 +1,38 @@
+{
+  "name": "sudokutoki",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Sudoku Toki as a Reddit-native game (Devvit Web). Reuses the engine and game reducer from ../src.",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "engines": {
+    "node": ">=24.18.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "devvit playtest",
+    "login": "devvit login",
+    "test": "vitest run",
+    "check:browser": "node scripts/browser-check.mjs",
+    "test:types": "tsc -p tools/tsconfig.client.json && tsc -p tools/tsconfig.server.json",
+    "deploy": "npm run test:types && npm test && devvit upload",
+    "launch": "npm run deploy && devvit publish"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.6",
+    "@devvit/web": "0.15.6",
+    "@hono/node-server": "2.1.11",
+    "devvit": "0.15.6",
+    "hono": "4.13.23",
+    "preact": "11.2.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "@testing-library/preact": "3.2.6",
+    "@types/node": "^24.13.3",
+    "happy-dom": "21.0.4",
+    "typescript": "^6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

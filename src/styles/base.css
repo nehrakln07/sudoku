@@ -328,6 +328,57 @@ button:disabled {
   }
 }
 
+/* Adsterra. Hidden unless the base layout sets html[data-adx] (indexable, non-child-directed pages), so there are
+   never empty boxes elsewhere. The box has a fixed size so loading the ad cannot shift the page. */
+.adx-slot {
+  display: none;
+}
+html[data-adx] .adx-slot {
+  display: block;
+  margin-block: 1.5rem;
+  text-align: center;
+}
+/* Sidebar banner: desktop only. The doubled class makes this beat the rule above whatever the order. */
+html[data-adx] .adx-slot.adx-slot--banner-side {
+  display: none;
+}
+.adx-slot[hidden] {
+  display: none !important;
+}
+.adx-slot__label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.adx-slot__box {
+  max-width: 100%;
+  min-height: 250px;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.adx-slot--banner-side .adx-slot__box,
+.adx-slot--banner-below .adx-slot__box,
+.adx-slot--banner-end .adx-slot__box {
+  width: 300px;
+}
+@media (min-width: 1024px) {
+  html[data-adx] .adx-slot.adx-slot--banner-below {
+    display: none;
+  }
+  html[data-adx] .adx-slot.adx-slot--banner-side {
+    display: block;
+    position: sticky;
+    top: 1rem;
+    margin-top: 0;
+  }
+}
+.adx-sponsored a {
+  color: inherit;
+}
+
 .page-head {
   margin-bottom: 0.75rem;
 }

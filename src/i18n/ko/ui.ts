@@ -20,6 +20,10 @@ export const ui = {
   },
   themeToggle: '라이트 테마와 다크 테마 전환',
   languageLabel: '언어',
+  ads: {
+    label: '광고',
+    sponsored: '스폰서 링크',
+  },
   footer: {
     label: '하단 메뉴',
     about: '소개',

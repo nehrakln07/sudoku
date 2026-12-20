@@ -15,6 +15,13 @@ export const legal = {
         ],
       },
       {
+        heading: 'Pubblicità (Adsterra)',
+        paragraphs: [
+          'In alcune pagine mostriamo anche annunci di Adsterra, una rete pubblicitaria. Adsterra e i suoi partner possono impostare cookie o leggere identificatori dal tuo browser per erogare e misurare gli annunci. Non li controlliamo, e si applicano le loro informative sulla privacy (vedi adsterra.com/privacy-policy).',
+          'Gli annunci di Adsterra vengono caricati solo per i visitatori fuori dall’Europa; in Europa solo se le impostazioni di consenso del browser lo permettono. La sezione Bambini non li carica mai. Alcune pagine contengono anche un link contrassegnato come «Link sponsorizzato»; apre la pagina di un inserzionista in una nuova scheda solo se ci clicchi.',
+        ],
+      },
+      {
         heading: 'Statistiche (Google Tag Manager)',
         paragraphs: [
           'Usiamo Google Tag Manager per caricare i tag di misurazione. Registrano dati d’uso aggregati, come le pagine visualizzate, il tipo di dispositivo e la regione approssimativa. Questi dati sono trattati da Google secondo la propria informativa sulla privacy e li usiamo solo per migliorare il sito.',
@@ -67,7 +74,7 @@ export const legal = {
       {
         heading: 'Pubblicità e terze parti',
         paragraphs: [
-          'Il sito mostra pubblicità di Google AdSense e può rimandare ad altri siti. Non controlliamo i contenuti di terze parti, e un link o un annuncio non è una raccomandazione. Consulta l’Informativa sulla privacy per sapere come funzionano annunci e cookie.',
+          'Il sito mostra pubblicità di Google AdSense e di Adsterra e può rimandare ad altri siti. Non controlliamo i contenuti di terze parti, e un link o un annuncio non è una raccomandazione. Consulta l’Informativa sulla privacy per sapere come funzionano annunci e cookie.',
         ],
       },
       {
@@ -116,7 +123,7 @@ export const legal = {
       {
         heading: 'Pubblicità',
         paragraphs: [
-          'Gli annunci di questo sito sono forniti da Google e dai suoi partner. La loro presenza non è una raccomandazione di alcun prodotto o servizio, e non siamo noi a scegliere quali annunci vedi.',
+          'Gli annunci di questo sito sono forniti da Google, da Adsterra e dai rispettivi partner. La loro presenza non è una raccomandazione di alcun prodotto o servizio, e non siamo noi a scegliere quali annunci vedi.',
         ],
       },
       {
