@@ -70,7 +70,8 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
 
   function load(): void {
     // The banner script reads a global (atOptions), so banners load one after another: set the options, load the
-    // script, and only start the next banner once it has finished (or after a timeout). Containers that are hidden
+    // script, and only start the next banner once it has finished (or after a long safety timeout: a script that is
+    // merely slow must not be overtaken, or it would read the next banner's options). Containers that are hidden
     // by CSS (the desktop sidebar on a phone, the phone slot on a desktop) are skipped and collapsed.
     const banners = config.banners || {};
     if ((config.banner && config.banner.enabled) || Object.keys(banners).length) {
@@ -100,7 +101,7 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
           next();
         };
         add(banner.src, target, advance);
-        setTimeout(advance, 3000);
+        setTimeout(advance, 10000);
       };
       next();
     }
@@ -124,6 +125,12 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
       if (decide({ timeZone, tcf })) load();
       else hideAll();
     };
+    // Outside Europe no consent answer is needed, so do not wait for one (a consent platform that is slow or blocked
+    // would only delay the ads). Europe falls through to the TCF check below.
+    if (decide({ timeZone, tcf: null })) {
+      load();
+      return;
+    }
     if (typeof win.__tcfapi !== 'function') {
       finish(null);
       return;
@@ -145,12 +152,15 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
     }, 4000);
   }
 
-  // After the page has loaded and the browser is idle, so ads never compete with the game for the first paint.
+  // Once the page is parsed and the browser is idle, so ads never compete with the game for the first paint. This
+  // deliberately does not wait for the window `load` event: that event also waits for every third-party request, and
+  // where Google's hosts (Tag Manager, AdSense) are blocked, as in mainland China, those requests hang and `load`
+  // can be delayed for a minute or more, or until the visitor has left.
   const kickoff = () => {
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
     if (idle) idle(start, { timeout: 3000 });
     else setTimeout(start, 1500);
   };
-  if (document.readyState === 'complete') kickoff();
-  else window.addEventListener('load', kickoff, { once: true });
+  if (document.readyState !== 'loading') kickoff();
+  else document.addEventListener('DOMContentLoaded', kickoff, { once: true });
 }

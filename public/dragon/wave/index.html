@@ -688,8 +688,8 @@ requestAnimationFrame(t => { last = t; frame(t); });
 })();
 </script>
 <script>
-/* Adsterra banner for the main menu. Same rules as the rest of the site (src/lib/adsterra.ts): loads after the page has
-   finished loading; in Europe only when a TCF consent platform reports consent for purposes 1 and 2. */
+/* Adsterra banner for the main menu. Same rules as the rest of the site (src/lib/adsterra.ts): loads once the page is parsed and
+   idle (not on the window load event, which hangs where Google hosts are blocked, e.g. China); in Europe only when a TCF consent platform reports consent for purposes 1 and 2. */
 (function () {
   var sizes = { leader: { key: 'f368a567fd3703e8edc3bb44630f40a0', width: 728, height: 90 }, strip: { key: 'f08d38e77d6ab8e50c7921baf046365b', width: 320, height: 50 } };
   function allowed(tz, tcf) {
@@ -716,6 +716,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var done = false;
     function finish(tcf) { if (allowed(tz, tcf)) load(); }
+    if (allowed(tz, null)) return load();
     if (typeof window.__tcfapi !== 'function') return finish(null);
     window.__tcfapi('addEventListener', 2, function (d, ok) {
       if (!ok || !d || done) return;
@@ -727,7 +728,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
     setTimeout(function () { if (!done) { done = true; finish(null); } }, 4000);
   }
   function idle() { (window.requestIdleCallback || function (f) { setTimeout(f, 800); })(start); }
-  if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+  if (document.readyState !== 'loading') idle(); else document.addEventListener('DOMContentLoaded', idle);
 })();
 </script>
 </body>

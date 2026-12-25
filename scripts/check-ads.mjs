@@ -57,7 +57,6 @@ const visibleSlots = (page) =>
 const overflowX = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 const socialBar = (requested) => requested.some((u) => u.includes('/14/'));
 const popunder = (requested) => requested.some((u) => u.includes('/1/'));
-const bannerRequests = (requested) => requested.filter((u) => u.includes('/22/')).length;
 
 const DESKTOP = { width: 1280, height: 900, timezone: 'Asia/Kolkata' };
 const PHONE = { width: 360, height: 740, timezone: 'America/New_York' };
@@ -69,7 +68,8 @@ for (const [label, viewport, expected] of [
   const { page, context, requested } = await open('/', viewport);
   const slots = (await visibleSlots(page)).sort();
   check(JSON.stringify(slots) === JSON.stringify(expected), `game page, ${label}: visible slots are ${expected.join(' + ')} (got ${slots.join(', ')})`);
-  check((await page.locator('.fake-banner').count()) === expected.length && bannerRequests(requested) === expected.length, `game page, ${label}: ${expected.length} banners loaded`);
+  // Count rendered banners, not requests: slots that share a banner key reuse the browser's cached script.
+  check((await page.locator('.fake-banner').count()) === expected.length, `game page, ${label}: ${expected.length} banners loaded`);
   check(!socialBar(requested) && !popunder(requested), `game page, ${label}: no social bar, no pop-under`);
   check((await overflowX(page)) <= 0, `game page, ${label}: no horizontal overflow`);
   if (label === 'phone') {
@@ -106,8 +106,8 @@ for (const path of ['/privacy/', '/about/', '/contact/', '/terms/', '/kids/', '/
   await context.close();
 }
 {
-  const { context, requested } = await open('/how-to-play/', { ...DESKTOP, timezone: 'Europe/Paris', tcf: true });
-  check(bannerRequests(requested) === 4 && socialBar(requested), 'Europe with TCF consent: ads load');
+  const { page, context, requested } = await open('/how-to-play/', { ...DESKTOP, timezone: 'Europe/Paris', tcf: true });
+  check((await page.locator('.fake-banner').count()) === 4 && socialBar(requested), 'Europe with TCF consent: ads load');
   await context.close();
 }
 {

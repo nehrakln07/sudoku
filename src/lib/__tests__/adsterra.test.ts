@@ -162,7 +162,32 @@ describe('runAdsterra', () => {
     run(dom, true);
     expect(bannerLoads(dom, 'end')).toBe(0);
     vi.advanceTimersByTime(3000);
+    expect(bannerLoads(dom, 'end')).toBe(0); // a slow script is not overtaken
+    vi.advanceTimersByTime(7000);
     expect(bannerLoads(dom, 'end')).toBe(1);
+  });
+
+  it('starts once the page is parsed, without waiting for the window load event', () => {
+    const dom = fakeDom({ visible: { side: true } });
+    const listeners: Record<string, () => void> = {};
+    (dom.document as unknown as { readyState: string }).readyState = 'loading';
+    (dom.document as unknown as { addEventListener: (e: string, cb: () => void) => void }).addEventListener = (e, cb) => (listeners[e] = cb);
+    run(dom, true);
+    expect(dom.appended).toEqual([]);
+    expect(Object.keys(listeners)).toEqual(['DOMContentLoaded']);
+    listeners.DOMContentLoaded!();
+    expect(bannerLoads(dom, 'side')).toBe(1);
+  });
+
+  it('does not wait for a consent platform outside Europe', () => {
+    const dom = fakeDom({ visible: { side: true } });
+    vi.stubGlobal('document', dom.document);
+    const tcf = vi.fn();
+    vi.stubGlobal('window', { requestIdleCallback: (cb: () => void) => cb(), addEventListener() {}, __tcfapi: tcf });
+    vi.stubGlobal('getComputedStyle', () => ({ position: 'static' }));
+    runAdsterra(config, (input) => input.timeZone !== 'Europe/Paris');
+    expect(tcf).not.toHaveBeenCalled();
+    expect(bannerLoads(dom, 'side')).toBe(1);
   });
 
   it('loads a banner of another size with its own key, and collapses sizes that are not configured', () => {
