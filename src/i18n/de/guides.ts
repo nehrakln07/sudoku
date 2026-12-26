@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: 'Wer diese Seite macht',
     who: [
       'Sudoku Toki ist ein unabhängiges Projekt. Es wird nicht von einem Verlag oder einem Werbenetzwerk betrieben, und die Anleitungen, der Rätselgenerator und die Seite selbst entstehen gemeinsam in einem Projekt.',
-      'Die Seite hat keine Konten, und deine Spiele bleiben in deinem Browser. Sie ist kostenlos und wird durch Google-AdSense-Anzeigen finanziert, die nie im Spielfeld oder im Kinderbereich erscheinen.',
+      'Die Seite hat keine Konten, und deine Spiele bleiben in deinem Browser. Sie ist kostenlos und wird durch Anzeigen finanziert, die nie im Spielfeld oder im Kinderbereich erscheinen.',
     ],
     guaranteeHeading: 'Das Versprechen: nie raten',
     guarantee: [

@@ -226,7 +226,7 @@ public/kids/      4x4 and 6x6 puzzles
 
 1. Push the repository to GitHub or GitLab and import it in Vercel (Add New → Project).
 2. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`, Node.js 22.
-3. Deploy. Add your custom domain under Domains and make **`sudokutoki.com` the primary domain** (set `www.sudokutoki.com` to redirect to it), so it matches `SITE_URL` in `src/config.ts`. Canonical URLs, sitemaps, hreflang and `ads.txt` all assume the apex domain.
+3. Deploy. Add your custom domain under Domains and make **`sudokutoki.com` the primary domain** (set `www.sudokutoki.com` to redirect to it), so it matches `SITE_URL` in `src/config.ts`. Canonical URLs, sitemaps and hreflang all assume the apex domain.
 4. Add the daily deploy hook described above.
 
 [vercel.json](vercel.json) sets long-lived caching for hashed assets, `no-cache` for `sw.js`, and a few security headers. The 404 page is a single multilingual `404.html` that shows the language matching the URL.
@@ -237,9 +237,7 @@ You can also deploy from the command line: `npm run build && npx vercel deploy -
 
 Progress is kept in `localStorage` only, and every access is wrapped in `try/catch`, so the game still works (without saving) when storage is blocked. There are no accounts.
 
-The site uses Google Tag Manager (`GTM_ID`) and Google AdSense (`ADSENSE_CLIENT`), both set in [src/config.ts](src/config.ts) and both skipped when set to `''`. The Privacy Policy, Terms, Disclaimer and Contact pages describe this, are linked from every footer, and exist in every live language. Keep them in step with the code.
+The site uses Google Tag Manager (`GTM_ID`, set in [src/config.ts](src/config.ts), skipped when set to `''`) and Adsterra ads (`ADSTERRA` in the same file; set `enabled: false` to build without any Adsterra code). The Privacy Policy, Terms, Disclaimer and Contact pages describe this, are linked from every footer, and exist in every live language. Keep them in step with the code.
 
-- **Where ads load:** the AdSense script is added by [Base.astro](src/layouts/Base.astro) on indexable content pages only. It is never loaded on noindex pages, the 404 page, the embeddable widget or the child-directed Kids page (which also skips Tag Manager).
-- **Consent:** Base.astro sets Google Consent Mode defaults (denied in the EEA, UK and Switzerland) before any Google tag loads. Turn on the GDPR message in AdSense → Privacy & messaging so visitors there are asked.
-- **Ad units:** `ADSENSE_SLOTS` in `src/config.ts` holds the ad unit IDs. An empty ID renders nothing, so there are no blank boxes before approval. Paste the IDs after approval and the reserved, fixed-size containers appear without shifting the layout.
-- **ads.txt:** [public/ads.txt](public/ads.txt) must match `ADSENSE_CLIENT`; `npm run build` checks it, along with where the script is and is not loaded.
+- **Where ads load:** Adsterra is added by [Base.astro](src/layouts/Base.astro) on indexable content pages only. It is never loaded on noindex pages, the 404 page, the embeddable widget or the child-directed Kids page (which also skips Tag Manager). `npm run build` checks where it is and is not loaded.
+- **Consent:** Base.astro sets Google Consent Mode defaults (denied in the EEA, UK and Switzerland) before Tag Manager loads. Adsterra loads in Europe only when a TCF consent platform reports consent (see [src/lib/adsterra.ts](src/lib/adsterra.ts)).

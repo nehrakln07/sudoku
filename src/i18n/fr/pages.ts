@@ -376,14 +376,14 @@ export const pages = {
   },
   privacy: {
     title: 'Politique de confidentialité | Sudoku Toki',
-    description: 'Comment Sudoku Toki traite les données : ce qui reste sur votre appareil, le fonctionnement des publicités Google AdSense et des cookies, et vos choix.',
+    description: 'Comment Sudoku Toki traite les données : ce qui reste sur votre appareil, le fonctionnement des publicités et des cookies, et vos choix.',
     h1: 'Politique de confidentialité',
     updated: 'Dernière mise à jour : 1er décembre 2026',
     sections: [
       {
         heading: 'En bref',
         paragraphs: [
-          'Sudoku Toki n’a pas de comptes et ne demande jamais d’informations personnelles, et vos parties restent dans votre navigateur. Pour que le site reste gratuit, nous affichons des publicités Google AdSense et utilisons Google Tag Manager pour mesurer l’utilisation de façon anonyme. Ces services de Google peuvent utiliser des cookies et des technologies similaires, comme expliqué ci-dessous.',
+          'Sudoku Toki n’a pas de comptes et ne demande jamais d’informations personnelles, et vos parties restent dans votre navigateur. Pour que le site reste gratuit, nous affichons des publicités d’Adsterra et utilisons Google Tag Manager pour mesurer l’utilisation de façon anonyme. Ces services peuvent utiliser des cookies et des technologies similaires, comme expliqué ci-dessous.',
         ],
       },
       {

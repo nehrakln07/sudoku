@@ -7,7 +7,6 @@ import { SITE_URL } from '../config';
  */
 const NAMED_CRAWLERS = [
   'Googlebot', // Google Search
-  'Mediapartners-Google', // Google AdSense: reads pages to choose and approve ads
   'GPTBot', // OpenAI: model training
   'OAI-SearchBot', // OpenAI: ChatGPT search
   'ChatGPT-User', // OpenAI: fetches when a ChatGPT user asks

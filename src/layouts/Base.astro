@@ -4,7 +4,7 @@ import '../styles/base.css';
 import '../styles/board.css';
 import '../styles/diagram.css';
 import '../styles/print.css';
-import { ADSENSE_CLIENT, ADSTERRA, GTM_ID, SITE_NAME, SITE_URL, type Locale } from '../config';
+import { ADSTERRA, GTM_ID, SITE_NAME, SITE_URL, type Locale } from '../config';
 import { adsterraDecision, runAdsterra, type AdsterraClientConfig } from '../lib/adsterra';
 import { preferredLocale, runBanner, type BannerData } from '../i18n/banner';
 import { LIVE, info } from '../i18n/registry';
@@ -60,11 +60,8 @@ const bannerData: BannerData = {
 };
 // Standard Google Tag Manager snippet; skipped entirely when GTM_ID is empty.
 const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(GTM_ID)});`;
-// Google AdSense runs only on indexable content pages; never on noindex, error or child-directed pages.
-const showAds = Boolean(ADSENSE_CLIENT) && !noindex && !adFree;
 const showAnalytics = Boolean(GTM_ID) && !adFree;
-// Adsterra follows the same page rules as AdSense (indexable, not child-directed), but loads only after the page
-// has finished loading and never for European visitors without consent (see src/lib/adsterra.ts). Interruptive
+// Adsterra runs only on indexable, non-child-directed pages. It loads once the page is parsed and idle, and never for European visitors without consent (see src/lib/adsterra.ts). Interruptive
 // formats (social bar, pop-under) load only where a page asks for them with `interruptive` (guide pages), never on game pages.
 const showAdsterra = ADSTERRA.enabled && !noindex && !adFree;
 const adsterraConfig: AdsterraClientConfig = {
@@ -75,8 +72,8 @@ const adsterraConfig: AdsterraClientConfig = {
   socialBar: ADSTERRA.socialBar.enabled && interruptive ? ADSTERRA.socialBar.src : null,
 };
 const adsterraScript = `(${runAdsterra.toString()})(${JSON.stringify(adsterraConfig)}, ${adsterraDecision.toString()});`;
-// Consent Mode defaults, set before GTM and AdSense load. In the EEA, UK and Switzerland nothing that needs
-// consent is used until the visitor chooses in Google's consent message (configured in AdSense > Privacy & messaging).
+// Consent Mode defaults, set before GTM loads. In the EEA, UK and Switzerland nothing that needs consent is used
+// until the visitor chooses.
 const consentScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH'],wait_for_update:500});`;
 const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, ${preferredLocale.toString()});`;
 ---
@@ -85,7 +82,7 @@ const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, $
 <html lang={here.code} dir={here.dir} data-adx={showAdsterra ? true : undefined}>
   <head>
     <meta charset="utf-8" />
-    {(showAnalytics || showAds) && <script is:inline set:html={consentScript} />}
+    {showAnalytics && <script is:inline set:html={consentScript} />}
     {showAnalytics && <script is:inline set:html={gtmScript} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
@@ -130,8 +127,6 @@ const bannerScript = `(${runBanner.toString()})(${JSON.stringify(bannerData)}, $
       } catch (e) {}
     </script>
 
-    {showAds && <meta name="google-adsense-account" content={ADSENSE_CLIENT} />}
-    {showAds && <script is:inline async crossorigin="anonymous" src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}></script>}
 
     <slot name="head" />
 

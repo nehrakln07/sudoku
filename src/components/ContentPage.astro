@@ -3,7 +3,6 @@ import type { Locale } from '../config';
 import Base from '../layouts/Base.astro';
 import { modifiedFor } from '../lib/modified';
 import type { ViewKey } from '../routes';
-import AdSlot from './AdSlot.astro';
 import AdsterraSlot from './AdsterraSlot.astro';
 import LastUpdated from './LastUpdated.astro';
 
@@ -22,7 +21,7 @@ interface Props {
   view?: ViewKey;
   /** Pages that place the last-updated line themselves. */
   customUpdated?: boolean;
-  /** Guide pages: show the in-article ad unit after the text (renders nothing until its unit ID is set). */
+  /** Guide pages: show the ad slots after the text and allow the interruptive formats. */
   ads?: boolean;
 }
 const { locale, path, title, description, jsonLd, noindex, ogImage, adFree, view, customUpdated = false, ads = false } = Astro.props;
@@ -32,7 +31,6 @@ const updated = view && !customUpdated && !noindex ? modifiedFor(locale, view) :
 <Base locale={locale} path={path} title={title} description={description} jsonLd={jsonLd} noindex={noindex} ogImage={ogImage} adFree={adFree} interruptive={ads} aside={ads && !noindex && !adFree}>
   <slot name="head" slot="head" />
   <slot />
-  {ads && !noindex && !adFree && <AdSlot position="inline" />}
   {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-mid" />}
   {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-leader" />}
   {ads && !noindex && !adFree && <AdsterraSlot locale={locale} format="banner-strip" />}

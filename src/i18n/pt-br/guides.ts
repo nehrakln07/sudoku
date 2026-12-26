@@ -371,7 +371,7 @@ export const guides = {
     whoHeading: 'Quem faz este site',
     who: [
       'O Sudoku Toki é um projeto independente. Não é mantido por uma editora nem por uma rede de publicidade, e os guias, o gerador de jogos e o próprio site são construídos juntos em um só projeto.',
-      'O site não tem contas, e os seus jogos ficam no seu navegador. Ele é gratuito e se mantém com anúncios do Google AdSense, que nunca aparecem dentro do tabuleiro nem na seção Crianças.',
+      'O site não tem contas, e os seus jogos ficam no seu navegador. Ele é gratuito e se mantém com anúncios, que nunca aparecem dentro do tabuleiro nem na seção Crianças.',
     ],
     guaranteeHeading: 'A garantia de zero chute',
     guarantee: [

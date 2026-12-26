@@ -375,14 +375,14 @@ export const pages = {
   },
   privacy: {
     title: '隱私權政策 | Sudoku Toki',
-    description: '了解 Sudoku Toki 如何處理資料：哪些內容只存在你的裝置上、Google AdSense 廣告與 Cookie 的運作方式，以及你可以做的選擇。',
+    description: '了解 Sudoku Toki 如何處理資料：哪些內容只存在你的裝置上、廣告與 Cookie 的運作方式，以及你可以做的選擇。',
     h1: '隱私權政策',
     updated: '最後更新：2026 年 12 月 1 日',
     sections: [
       {
         heading: '重點摘要',
         paragraphs: [
-          'Sudoku Toki 沒有帳號，也不會要求你提供個人資料，你的遊戲進度只會留在你的瀏覽器中。為了讓本站維持免費，我們會顯示 Google AdSense 的廣告，並使用 Google Tag Manager 進行匿名的使用情形量測。這些 Google 服務可能會使用 Cookie 與類似技術，詳情見下方說明。',
+          'Sudoku Toki 沒有帳號，也不會要求你提供個人資料，你的遊戲進度只會留在你的瀏覽器中。為了讓本站維持免費，我們會顯示 Adsterra 的廣告，並使用 Google Tag Manager 進行匿名的使用情形量測。這些服務可能會使用 Cookie 與類似技術，詳情見下方說明。',
         ],
       },
       {

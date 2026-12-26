@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: 'Werbung (Google AdSense)',
-        paragraphs: [
-          'Damit die Seite kostenlos bleibt, zeigen wir Werbung von Google AdSense. Drittanbieter, darunter Google, verwenden Cookies, um Anzeigen auszuspielen, die auf deinen früheren Besuchen dieser und anderer Websites beruhen.',
-          'Durch die Verwendung von Werbe-Cookies, darunter das DoubleClick-DART-Cookie, können Google und seine Partner dir Anzeigen auf Grundlage deines Besuchs dieser und anderer Websites im Internet anzeigen. Auch andere Werbenetzwerke und Anbieter, die Anzeigen über AdSense ausliefern, können Cookies setzen oder Kennungen aus deinem Browser auslesen. Darauf haben wir keinen Einfluss, es gelten ihre eigenen Datenschutzerklärungen.',
-          'Der personalisierten Werbung kannst du in den Anzeigeneinstellungen von Google (adssettings.google.com) oder unter www.aboutads.info widersprechen. Wie Google Daten von Websites nutzt, die seine Dienste einsetzen, erfährst du unter policies.google.com/technologies/partner-sites.',
-        ],
-      },
-      {
         heading: 'Werbung (Adsterra)',
         paragraphs: [
           'Auf einigen Seiten zeigen wir außerdem Anzeigen von Adsterra, einem Werbenetzwerk. Adsterra und seine Partner können Cookies setzen oder Kennungen aus deinem Browser auslesen, um Anzeigen auszuspielen und zu messen. Wir haben darauf keinen Einfluss, und es gelten deren eigene Datenschutzerklärungen (siehe adsterra.com/privacy-policy).',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: 'Deine Rechte und Kontakt',
         paragraphs: [
-          'Je nach Wohnort hast du das Recht, Auskunft über die zu dir gespeicherten Daten zu verlangen, sie berichtigen oder löschen zu lassen und ihrer Verwendung zu widersprechen. Da wir selbst keine personenbezogenen Daten speichern, richtest du Anfragen zu Werbedaten am besten über die oben genannten Links an Google. Für alles andere schreib an {email}.',
+          'Je nach Wohnort hast du das Recht, Auskunft über die zu dir gespeicherten Daten zu verlangen, sie berichtigen oder löschen zu lassen und ihrer Verwendung zu widersprechen. Da wir selbst keine personenbezogenen Daten speichern, richtest du Anfragen zu Werbedaten am besten direkt an die oben genannten Werbeunternehmen (es gelten deren eigene Datenschutzerklärungen). Für alles andere schreib an {email}.',
           'Ändert sich diese Erklärung, veröffentlichen wir die neue Fassung auf dieser Seite mit einem neuen Datum bei „Zuletzt aktualisiert“.',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: 'Werbung und Dritte',
         paragraphs: [
-          'Die Seite zeigt Werbung von Google AdSense sowie von Adsterra und kann auf andere Websites verweisen. Wir haben keinen Einfluss auf Inhalte Dritter, und ein Link oder eine Anzeige ist keine Empfehlung. Wie Werbung und Cookies funktionieren, steht in der Datenschutzerklärung.',
+          'Die Seite zeigt Werbung von Adsterra und kann auf andere Websites verweisen. Wir haben keinen Einfluss auf Inhalte Dritter, und ein Link oder eine Anzeige ist keine Empfehlung. Wie Werbung und Cookies funktionieren, steht in der Datenschutzerklärung.',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: 'Werbung',
         paragraphs: [
-          'Die Anzeigen auf dieser Seite werden von Google, Adsterra und deren Partnern ausgespielt. Ihr Erscheinen ist keine Empfehlung für ein Produkt oder eine Dienstleistung, und wir wählen nicht aus, welche Anzeigen du siehst.',
+          'Die Anzeigen auf dieser Seite werden von Adsterra und deren Partnern ausgespielt. Ihr Erscheinen ist keine Empfehlung für ein Produkt oder eine Dienstleistung, und wir wählen nicht aus, welche Anzeigen du siehst.',
         ],
       },
       {

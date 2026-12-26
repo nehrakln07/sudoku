@@ -23,7 +23,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ADSENSE_CLIENT, ADSTERRA, SITE_URL as SITE } from '../src/config';
+import { ADSTERRA, SITE_URL as SITE } from '../src/config';
 import { BUILT, LIVE, REGISTRY, info } from '../src/i18n/registry';
 import { localePath } from '../src/i18n/utils';
 import { sitemapName } from '../src/lib/sitemap';
@@ -155,7 +155,7 @@ const pageByUrl = (url: string) => pages.get(url.replace(SITE, ''));
 const seenTitle = new Map<string, string>();
 const seenDesc = new Map<string, string>();
 const seenCanon = new Map<string, string>();
-const bots = ['Googlebot', 'Mediapartners-Google', 'AdsBot-Google', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Applebot'];
+const bots = ['Googlebot', 'AdsBot-Google', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Applebot'];
 const builtPages = new Map<string, number>(BUILT.map((l) => [l.code, 0]));
 
 for (const p of pages.values()) {
@@ -369,7 +369,7 @@ for (const p of pages.values()) {
   }
   const isHome = p.rel === '/' || prefixes.some((l) => p.rel === `/${l.prefix}/`);
   if (isHome) for (const need of ['WebSite', 'Organization', 'VideoGame', 'FAQPage']) if (!types.includes(need)) fail(`home page lacks ${need} JSON-LD`);
-  if (p.html.includes('class="ad-slot ad-slot--below"') && !types.includes('VideoGame')) fail('game page lacks VideoGame JSON-LD');
+  if (/component-url="[^"]*\/Game\./.test(p.html) && !types.includes('VideoGame')) fail('game page lacks VideoGame JSON-LD');
   if (p.html.includes('id="step-1"') && !p.noindex && !types.includes('HowTo')) fail('page with numbered steps lacks HowTo JSON-LD');
   if (p.modified && !isoDate.test(p.modified)) fail('last-updated date is not an ISO date');
   if (p.modified && p.modified > todayUtc) fail('last-updated date is in the future');
@@ -544,26 +544,13 @@ for (const bot of bots) if (!new RegExp(`User-agent: ${bot}\\s+Allow: /`).test(r
 if (/Disallow:\s*\S/.test(robots)) err('robots.txt', 'contains a Disallow rule');
 if (!existsSync(join(dist, '404.html'))) err('build', '404.html is missing');
 
-// ---------------------------------------------------------------- AdSense readiness
-// ads.txt matches the publisher ID; the AdSense script is on indexable content pages and nowhere else (never on
-// noindex, error, embed or child-directed pages); no empty ad boxes; every indexable page links to the trust pages.
-if (ADSENSE_CLIENT) {
-  const publisher = ADSENSE_CLIENT.replace(/^ca-/, '');
-  const adsTxt = existsSync(join(dist, 'ads.txt')) ? readFileSync(join(dist, 'ads.txt'), 'utf8') : '';
-  if (!new RegExp(`^google\\.com,\\s*${publisher},\\s*DIRECT,\\s*f08c47fec0942fa0\\s*$`, 'm').test(adsTxt)) {
-    err('ads.txt', `missing, or not matching ${publisher} (expected "google.com, ${publisher}, DIRECT, f08c47fec0942fa0")`);
-  }
-  const adScript = `pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+// ---------------------------------------------------------------- Trust pages and child-directed pages
+// Every indexable page links to the trust pages; the child-directed Kids pages never load Google Tag Manager.
+{
   const kidsPaths = new Set(BUILT.map((l) => localePath(l.code, '/kids/')));
   for (const p of pages.values()) {
     const here = p.is404 ? '404.html' : p.rel;
-    const kids = kidsPaths.has(p.rel);
-    const wantsAds = !p.noindex && !p.is404 && !p.embed && !kids;
-    const hasScript = p.html.includes(adScript);
-    if (wantsAds && !hasScript) err(here, 'is missing the AdSense script');
-    if (!wantsAds && hasScript) err(here, 'must not load the AdSense script (noindex, error, embed or child-directed page)');
-    if (kids && p.html.includes('googletagmanager.com')) err(here, 'child-directed page loads Google Tag Manager');
-    if (/class="ad-slot[^"]*"[^>]*>\s*<\/div>/.test(p.html)) err(here, 'has an empty ad slot box');
+    if (kidsPaths.has(p.rel) && p.html.includes('googletagmanager.com')) err(here, 'child-directed page loads Google Tag Manager');
     if (!p.is404 && !p.embed && !p.noindex) {
       for (const page of ['/about/', '/privacy/', '/terms/', '/disclaimer/', '/contact/']) {
         if (!p.hrefs.includes(localePath(p.code as Locale, page))) err(here, `footer does not link to ${page}`);
@@ -572,7 +559,7 @@ if (ADSENSE_CLIENT) {
   }
 }
 // ---------------------------------------------------------------- Adsterra
-// Same page rules as AdSense: only indexable content pages. Never on noindex, error, embed or child-directed pages.
+// Only indexable content pages. Never on noindex, error, embed or child-directed pages.
 // The pop-under and social bar scripts never appear on game pages.
 {
   const kidsPaths = new Set(BUILT.map((l) => localePath(l.code, '/kids/')));

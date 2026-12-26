@@ -374,14 +374,14 @@ export const pages = {
   },
   privacy: {
     title: 'プライバシーポリシー｜Sudoku Toki',
-    description: 'Sudoku Tokiのデータの扱いについて。端末に保存される情報、Google AdSenseの広告とCookieの仕組み、選択できる設定をご説明します。',
+    description: 'Sudoku Tokiのデータの扱いについて。端末に保存される情報、広告とCookieの仕組み、選択できる設定をご説明します。',
     h1: 'プライバシーポリシー',
     updated: '最終更新日：2026年12月1日',
     sections: [
       {
         heading: '要点',
         paragraphs: [
-          'Sudoku Tokiにはアカウントがなく、個人情報をお尋ねすることもありません。ゲームの記録はお使いのブラウザの中に残ります。サイトを無料で運営するため、Google AdSenseの広告を表示し、匿名の利用状況の計測にGoogle Tag Managerを使用しています。これらのGoogleのサービスは、以下で説明するとおり、Cookieなどの技術を使用する場合があります。',
+          'Sudoku Tokiにはアカウントがなく、個人情報をお尋ねすることもありません。ゲームの記録はお使いのブラウザの中に残ります。サイトを無料で運営するため、Adsterraの広告を表示し、匿名の利用状況の計測にGoogle Tag Managerを使用しています。これらのサービスは、以下で説明するとおり、Cookieなどの技術を使用する場合があります。',
         ],
       },
       {

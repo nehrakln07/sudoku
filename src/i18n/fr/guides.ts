@@ -370,7 +370,7 @@ export const guides = {
     whoHeading: 'Qui fait ce site',
     who: [
       'Sudoku Toki est un projet indépendant. Il n’est géré ni par un éditeur ni par un réseau publicitaire, et les guides, le générateur de grilles et le site lui-même sont conçus ensemble dans un seul projet.',
-      'Le site n’a pas de comptes, et vos parties restent dans votre navigateur. Il est gratuit et financé par les publicités Google AdSense, qui n’apparaissent jamais dans la grille de jeu ni dans l’espace Enfants.',
+      'Le site n’a pas de comptes, et vos parties restent dans votre navigateur. Il est gratuit et financé par la publicité, qui n’apparaissent jamais dans la grille de jeu ni dans l’espace Enfants.',
     ],
     guaranteeHeading: 'La garantie sans devinette',
     guarantee: [

@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: 'Publicité (Google AdSense)',
-        paragraphs: [
-          'Pour que le site reste gratuit, nous affichons des publicités diffusées par Google AdSense. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur ce site et sur d’autres sites.',
-          'L’utilisation de cookies publicitaires par Google, notamment le cookie DoubleClick DART, lui permet, ainsi qu’à ses partenaires, de vous proposer des annonces en fonction de votre visite sur ce site et sur d’autres sites d’Internet. D’autres régies publicitaires et fournisseurs tiers qui diffusent des annonces via AdSense peuvent aussi déposer des cookies ou lire des identifiants depuis votre navigateur. Nous ne les contrôlons pas, et leurs propres politiques de confidentialité s’appliquent.',
-          'Vous pouvez refuser la publicité personnalisée dans les paramètres des annonces de Google (adssettings.google.com) ou sur www.aboutads.info. Vous pouvez consulter la façon dont Google utilise les données des sites qui recourent à ses services sur policies.google.com/technologies/partner-sites.',
-        ],
-      },
-      {
         heading: 'Publicité (Adsterra)',
         paragraphs: [
           'Sur certaines pages, nous affichons aussi des publicités d’Adsterra, un réseau publicitaire. Adsterra et ses partenaires peuvent déposer des cookies ou lire des identifiants dans votre navigateur pour diffuser et mesurer les publicités. Nous ne les contrôlons pas, et leurs propres politiques de confidentialité s’appliquent (voir adsterra.com/privacy-policy).',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: 'Vos droits et nous contacter',
         paragraphs: [
-          'Selon votre lieu de résidence, vous pouvez avoir le droit de demander quelles données sont détenues à votre sujet, de les faire rectifier ou supprimer, et de vous opposer à leur utilisation. Comme nous ne détenons nous-mêmes aucune donnée personnelle, il vaut mieux adresser les demandes concernant les données publicitaires à Google, via les liens ci-dessus. Pour tout le reste, écrivez à {email}.',
+          'Selon votre lieu de résidence, vous pouvez avoir le droit de demander quelles données sont détenues à votre sujet, de les faire rectifier ou supprimer, et de vous opposer à leur utilisation. Comme nous ne détenons nous-mêmes aucune donnée personnelle, il vaut mieux adresser les demandes concernant les données publicitaires directement aux sociétés publicitaires citées ci-dessus (leurs propres politiques de confidentialité s’appliquent). Pour tout le reste, écrivez à {email}.',
           'Si cette politique change, la nouvelle version est publiée sur cette page avec une nouvelle date de « Dernière mise à jour ».',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: 'Publicité et tiers',
         paragraphs: [
-          'Le site affiche de la publicité de Google AdSense et d’Adsterra, et peut renvoyer vers d’autres sites. Nous ne contrôlons pas le contenu des tiers, et un lien ou une publicité ne vaut pas recommandation. Consultez la politique de confidentialité pour savoir comment fonctionnent les publicités et les cookies.',
+          'Le site affiche de la publicité d’Adsterra, et peut renvoyer vers d’autres sites. Nous ne contrôlons pas le contenu des tiers, et un lien ou une publicité ne vaut pas recommandation. Consultez la politique de confidentialité pour savoir comment fonctionnent les publicités et les cookies.',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: 'Publicité',
         paragraphs: [
-          'Les publicités de ce site sont diffusées par Google, Adsterra et leurs partenaires. Leur présence ne vaut pas recommandation d’un produit ou d’un service, et nous ne choisissons pas les annonces que vous voyez.',
+          'Les publicités de ce site sont diffusées par Adsterra et ses partenaires. Leur présence ne vaut pas recommandation d’un produit ou d’un service, et nous ne choisissons pas les annonces que vous voyez.',
         ],
       },
       {

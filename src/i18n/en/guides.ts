@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: 'Who makes this site',
     who: [
       'Sudoku Toki is an independent project. It is not run by a publisher or an advertising network, and the guides, the puzzle generator and the site itself are built together in one project.',
-      'The site has no accounts, and your games stay in your browser. It is free to use and paid for by Google AdSense ads, which never appear inside the game board or in the Kids section.',
+      'The site has no accounts, and your games stay in your browser. It is free to use and paid for by ads, which never appear inside the game board or in the Kids section.',
     ],
     guaranteeHeading: 'The no-guessing guarantee',
     guarantee: [

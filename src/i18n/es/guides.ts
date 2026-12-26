@@ -370,7 +370,7 @@ export const guides = {
     whoHeading: 'Quién hace esta web',
     who: [
       'Sudoku Toki es un proyecto independiente. No lo gestiona ninguna editorial ni red publicitaria, y las guías, el generador de sudokus y la propia web se construyen juntos en un solo proyecto.',
-      'La web no tiene cuentas y tus partidas se quedan en tu navegador. Es gratuita y se financia con anuncios de Google AdSense, que nunca aparecen dentro del tablero ni en la sección Niños.',
+      'La web no tiene cuentas y tus partidas se quedan en tu navegador. Es gratuita y se financia con anuncios, que nunca aparecen dentro del tablero ni en la sección Niños.',
     ],
     guaranteeHeading: 'La garantía de no adivinar',
     guarantee: [

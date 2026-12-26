@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: '廣告（Google AdSense）',
-        paragraphs: [
-          '為了讓本站維持免費，我們會顯示由 Google AdSense 提供的廣告。包括 Google 在內的第三方供應商會使用 Cookie，根據你先前造訪本站與其他網站的紀錄來投放廣告。',
-          'Google 使用廣告 Cookie（包括 DoubleClick DART Cookie），讓 Google 及其合作夥伴能根據你造訪本站與網路上其他網站的情形向你投放廣告。透過 AdSense 投放廣告的其他第三方廣告聯播網與供應商，也可能在你的瀏覽器中放置 Cookie 或讀取識別碼。這些不在我們的控制範圍內，適用它們各自的隱私權政策。',
-          '你可以在 Google 的廣告設定（adssettings.google.com）或 www.aboutads.info 退出個人化廣告。想了解 Google 如何使用使用其服務之網站的資料，請參閱 policies.google.com/technologies/partner-sites。',
-        ],
-      },
-      {
         heading: '廣告（Adsterra）',
         paragraphs: [
           '部分頁面也會顯示廣告聯播網 Adsterra 的廣告。Adsterra 與其合作夥伴可能會設定 Cookie 或讀取瀏覽器中的識別碼，以投放並衡量廣告。我們無法控制這些行為，其隱私權政策另行適用（請參閱 adsterra.com/privacy-policy）。',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: '你的權利與聯絡方式',
         paragraphs: [
-          '依你所在的地區，你可能有權詢問我們持有哪些關於你的資料、要求更正或刪除，以及反對資料的使用。由於我們自己沒有持有任何個人資料，關於廣告資料的請求，最好透過上方連結直接向 Google 提出。其他事項，請寫信到 {email}。',
+          '依你所在的地區，你可能有權詢問我們持有哪些關於你的資料、要求更正或刪除，以及反對資料的使用。由於我們自己沒有持有任何個人資料，關於廣告資料的請求，最好直接向上述廣告業者提出（適用其各自的隱私權政策）。其他事項，請寫信到 {email}。',
           '如果本政策有變更，新版本會刊登在這個頁面，並更新「最後更新」日期。',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: '廣告與第三方',
         paragraphs: [
-          '本站會顯示 Google AdSense 與 Adsterra 的廣告，也可能連結到其他網站。我們無法控制第三方的內容，連結或廣告也不代表我們的背書。廣告與 Cookie 的運作方式，請參閱隱私權政策。',
+          '本站會顯示 Adsterra 的廣告，也可能連結到其他網站。我們無法控制第三方的內容，連結或廣告也不代表我們的背書。廣告與 Cookie 的運作方式，請參閱隱私權政策。',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: '廣告',
         paragraphs: [
-          '本站的廣告由 Google、Adsterra 及其合作夥伴提供。廣告的出現不代表我們推薦任何產品或服務，我們也不會選擇你看到哪些廣告。',
+          '本站的廣告由 Adsterra 及其合作夥伴提供。廣告的出現不代表我們推薦任何產品或服務，我們也不會選擇你看到哪些廣告。',
         ],
       },
       {

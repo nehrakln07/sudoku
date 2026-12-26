@@ -375,14 +375,14 @@ export const pages = {
   },
   privacy: {
     title: '개인정보 처리방침 | Sudoku Toki',
-    description: 'Sudoku Toki가 데이터를 다루는 방법을 알려 드려요. 기기에 남는 정보, Google AdSense 광고와 쿠키의 작동 방식, 내가 고를 수 있는 선택지예요.',
+    description: 'Sudoku Toki가 데이터를 다루는 방법을 알려 드려요. 기기에 남는 정보, 광고와 쿠키의 작동 방식, 내가 고를 수 있는 선택지예요.',
     h1: '개인정보 처리방침',
     updated: '최종 수정일: 2026년 12월 1일',
     sections: [
       {
         heading: '한 줄 요약',
         paragraphs: [
-          'Sudoku Toki에는 계정이 없고 개인정보를 요구하지 않으며, 게임 기록은 내 브라우저에 남아요. 사이트를 무료로 운영하기 위해 Google AdSense 광고를 보여 드리고, 익명 이용 측정에는 Google Tag Manager를 써요. 이런 Google 서비스는 아래에서 설명하는 것처럼 쿠키와 비슷한 기술을 사용할 수 있어요.',
+          'Sudoku Toki에는 계정이 없고 개인정보를 요구하지 않으며, 게임 기록은 내 브라우저에 남아요. 사이트를 무료로 운영하기 위해 Adsterra 광고를 보여 드리고, 익명 이용 측정에는 Google Tag Manager를 써요. 이런 서비스는 아래에서 설명하는 것처럼 쿠키와 비슷한 기술을 사용할 수 있어요.',
         ],
       },
       {

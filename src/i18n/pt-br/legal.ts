@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: 'Publicidade (Google AdSense)',
-        paragraphs: [
-          'Para manter o site gratuito, mostramos anúncios do Google AdSense. Fornecedores terceirizados, incluindo o Google, usam cookies para exibir anúncios com base nas suas visitas anteriores a este site e a outros sites.',
-          'O uso de cookies de publicidade pelo Google, incluindo o cookie DoubleClick DART, permite que ele e seus parceiros exibam anúncios para você com base na sua visita a este site e a outros sites da internet. Outras redes de anúncios e fornecedores terceirizados que exibem anúncios pelo AdSense também podem instalar cookies ou ler identificadores do seu navegador. Não temos controle sobre eles, e valem as políticas de privacidade de cada um.',
-          'Você pode desativar a publicidade personalizada nas Configurações de anúncios do Google (adssettings.google.com) ou em www.aboutads.info. Para saber como o Google usa dados de sites que utilizam seus serviços, acesse policies.google.com/technologies/partner-sites.',
-        ],
-      },
-      {
         heading: 'Publicidade (Adsterra)',
         paragraphs: [
           'Em algumas páginas, também exibimos anúncios da Adsterra, uma rede de publicidade. A Adsterra e seus parceiros podem definir cookies ou ler identificadores do seu navegador para exibir e medir os anúncios. Não os controlamos, e as políticas de privacidade deles se aplicam (veja adsterra.com/privacy-policy).',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: 'Seus direitos e contato',
         paragraphs: [
-          'Dependendo de onde você mora, você pode ter o direito de saber quais dados existem sobre você, de corrigi-los ou excluí-los e de se opor ao uso deles. Como não guardamos dados pessoais, o melhor é enviar ao Google, pelos links acima, os pedidos sobre dados de publicidade. Para qualquer outro assunto, escreva para {email}.',
+          'Dependendo de onde você mora, você pode ter o direito de saber quais dados existem sobre você, de corrigi-los ou excluí-los e de se opor ao uso deles. Como não guardamos dados pessoais, o melhor é enviar os pedidos sobre dados de publicidade diretamente às empresas de publicidade citadas acima (valem as políticas de privacidade delas). Para qualquer outro assunto, escreva para {email}.',
           'Se esta política mudar, a nova versão será publicada nesta página com uma nova data de “Última atualização”.',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: 'Publicidade e terceiros',
         paragraphs: [
-          'O site exibe anúncios do Google AdSense e da Adsterra e pode ter links para outros sites. Não controlamos o conteúdo de terceiros, e um link ou anúncio não significa que o recomendamos. Veja na Política de Privacidade como funcionam os anúncios e os cookies.',
+          'O site exibe anúncios da Adsterra e pode ter links para outros sites. Não controlamos o conteúdo de terceiros, e um link ou anúncio não significa que o recomendamos. Veja na Política de Privacidade como funcionam os anúncios e os cookies.',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: 'Publicidade',
         paragraphs: [
-          'Os anúncios deste site são exibidos pelo Google, pela Adsterra e seus parceiros. A presença deles não é um endosso a nenhum produto ou serviço, e nós não escolhemos quais anúncios você vê.',
+          'Os anúncios deste site são exibidos pela Adsterra e seus parceiros. A presença deles não é um endosso a nenhum produto ou serviço, e nós não escolhemos quais anúncios você vê.',
         ],
       },
       {

@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: 'Kto tworzy tę stronę',
     who: [
       'Sudoku Toki to niezależny projekt. Nie prowadzi go wydawca ani sieć reklamowa, a poradniki, generator łamigłówek i sama strona powstają razem w jednym projekcie.',
-      'Strona nie ma kont, a Twoje gry zostają w przeglądarce. Jest bezpłatna i utrzymuje się z reklam Google AdSense, które nigdy nie pojawiają się na planszy ani w sekcji dla dzieci.',
+      'Strona nie ma kont, a Twoje gry zostają w przeglądarce. Jest bezpłatna i utrzymuje się z reklam, które nigdy nie pojawiają się na planszy ani w sekcji dla dzieci.',
     ],
     guaranteeHeading: 'Gwarancja bez zgadywania',
     guarantee: [

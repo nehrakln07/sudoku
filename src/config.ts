@@ -15,18 +15,7 @@ export const CONTACT_EMAIL = 'theforkline@gmail.com';
 export const CONTACT_URL = 'https://github.com/nehrakln07/sudoku/issues';
 
 /**
- * Google AdSense publisher ID. It must match public/ads.txt (checked at build time).
- * Set to '' to build the site without the AdSense script.
- */
-export const ADSENSE_CLIENT = 'ca-pub-7538706815083041';
-/**
- * Ad unit IDs: below = under the game board, sidebar = desktop column beside the game, inline = after the text of guide pages (the data-ad-slot number from AdSense > Ads > By ad unit). A unit with an empty ID renders
- * nothing, so no blank boxes are shown before the units exist. After approval, paste the IDs here.
- */
-export const ADSENSE_SLOTS: Record<'below' | 'sidebar' | 'inline', string> = { below: '', sidebar: '', inline: '' };
-
-/**
- * Adsterra ad formats. Placed only on indexable, non-child-directed pages (the same pages that may show AdSense),
+ * Adsterra ad formats. Placed only on indexable, non-child-directed pages (indexable content pages only),
  * loaded after the page has finished loading, and never for visitors in the EEA, UK or Switzerland unless the
  * browser reports consent through the TCF API (see src/lib/adsterra.ts).
  *
@@ -56,8 +45,7 @@ export const ADSTERRA = {
   /**
    * Interruptive formats. They load only on guide pages (never on game pages, where the social bar would float over
    * the number pad and a pop-under would open on the first tap of a cell), and only where Adsterra is allowed at all.
-   * The pop-under is OFF: it opens a new tab on the first click and is the format most likely to put an AdSense review
-   * at risk. The social bar is ON; set it to false to remove it.
+   * The pop-under is OFF: it opens a new tab on the first click and is the most intrusive format. The social bar is ON; set it to false to remove it.
    */
   popunder: { enabled: false, src: 'https://abscloud.org/1/b0e7325e3ce40a1168b06ea5b55325a8' },
   socialBar: { enabled: true, src: 'https://bauval.org/14/6ddd34e73ac79e46f36bcf1ac68b1e69' },

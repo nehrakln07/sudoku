@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: 'Advertising (Google AdSense)',
-        paragraphs: [
-          'To keep the site free we show ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this site and to other websites.',
-          'Google’s use of advertising cookies, including the DoubleClick DART cookie, enables it and its partners to serve ads to you based on your visit to this site and to other sites on the internet. Other third-party ad networks and vendors that serve ads through AdSense may also place cookies or read identifiers from your browser. We do not control them, and their own privacy policies apply.',
-          'You can opt out of personalised advertising at Google’s Ads Settings (adssettings.google.com) or at www.aboutads.info. You can read how Google uses data from sites that use its services at policies.google.com/technologies/partner-sites.',
-        ],
-      },
-      {
         heading: 'Advertising (Adsterra)',
         paragraphs: [
           'We also show ads from Adsterra, an advertising network, on some pages. Adsterra and its partners may set cookies or read identifiers from your browser to deliver and measure ads. We do not control them, and their own privacy policies apply (see adsterra.com/privacy-policy).',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: 'Your rights and contact',
         paragraphs: [
-          'Depending on where you live, you may have the right to ask what data is held about you, to have it corrected or deleted, and to object to its use. Because we hold no personal data ourselves, requests about advertising data are best sent to Google through the links above. For anything else, write to {email}.',
+          'Depending on where you live, you may have the right to ask what data is held about you, to have it corrected or deleted, and to object to its use. Because we hold no personal data ourselves, requests about advertising data are best sent directly to the advertising companies named above, whose own privacy policies apply. For anything else, write to {email}.',
           'If this policy changes, the new version is published on this page with a new “Last updated” date.',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: 'Advertising and third parties',
         paragraphs: [
-          'The site shows advertising from Google AdSense and Adsterra, and may link to other websites. We do not control third-party content, and a link or an advertisement is not an endorsement. See the Privacy Policy for how ads and cookies work.',
+          'The site shows advertising from Adsterra, and may link to other websites. We do not control third-party content, and a link or an advertisement is not an endorsement. See the Privacy Policy for how ads and cookies work.',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: 'Advertising',
         paragraphs: [
-          'Advertisements on this site are served by Google, Adsterra and their partners. Their appearance is not an endorsement of any product or service, and we do not choose which ads you see.',
+          'Advertisements on this site are served by Adsterra and its partners. Their appearance is not an endorsement of any product or service, and we do not choose which ads you see.',
         ],
       },
       {

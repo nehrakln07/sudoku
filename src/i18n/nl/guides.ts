@@ -369,7 +369,7 @@ export const guides = {
     whoHeading: 'Wie deze site maakt',
     who: [
       'Sudoku Toki is een onafhankelijk project. Het wordt niet beheerd door een uitgever of een advertentienetwerk, en de gidsen, de puzzelgenerator en de site zelf worden samen in één project gebouwd.',
-      'De site heeft geen accounts en je spellen blijven in je browser. Hij is gratis te gebruiken en wordt betaald met advertenties van Google AdSense, die nooit in het speelbord of in het onderdeel Kinderen verschijnen.',
+      'De site heeft geen accounts en je spellen blijven in je browser. Hij is gratis te gebruiken en wordt betaald met advertenties, die nooit in het speelbord of in het onderdeel Kinderen verschijnen.',
     ],
     guaranteeHeading: 'De garantie dat gokken niet nodig is',
     guarantee: [

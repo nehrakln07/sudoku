@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: 'Advertenties (Google AdSense)',
-        paragraphs: [
-          'Om de site gratis te houden tonen we advertenties van Google AdSense. Externe partijen, waaronder Google, gebruiken cookies om advertenties te tonen op basis van je eerdere bezoeken aan deze site en aan andere websites.',
-          'Doordat Google advertentiecookies gebruikt, waaronder de DoubleClick DART-cookie, kunnen Google en zijn partners je advertenties tonen op basis van je bezoek aan deze site en aan andere sites op internet. Andere externe advertentienetwerken en leveranciers die via AdSense advertenties tonen, kunnen ook cookies plaatsen of identificatiegegevens uit je browser lezen. Wij hebben daar geen controle over, en hun eigen privacybeleid is van toepassing.',
-          'Je kunt je afmelden voor gepersonaliseerde advertenties via de advertentie-instellingen van Google (adssettings.google.com) of via www.aboutads.info. Hoe Google gegevens gebruikt van sites die zijn diensten gebruiken, lees je op policies.google.com/technologies/partner-sites.',
-        ],
-      },
-      {
         heading: 'Advertenties (Adsterra)',
         paragraphs: [
           'Op sommige pagina’s tonen we ook advertenties van Adsterra, een advertentienetwerk. Adsterra en zijn partners kunnen cookies plaatsen of identificatiegegevens uit je browser lezen om advertenties te tonen en te meten. Wij hebben daar geen controle over, en hun eigen privacybeleid is van toepassing (zie adsterra.com/privacy-policy).',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: 'Je rechten en contact',
         paragraphs: [
-          'Afhankelijk van waar je woont heb je misschien het recht om te vragen welke gegevens over jou zijn vastgelegd, om ze te laten corrigeren of verwijderen en om bezwaar te maken tegen het gebruik ervan. Omdat wij zelf geen persoonsgegevens bewaren, kun je verzoeken over advertentiegegevens het best via de links hierboven aan Google richten. Voor al het andere kun je mailen naar {email}.',
+          'Afhankelijk van waar je woont heb je misschien het recht om te vragen welke gegevens over jou zijn vastgelegd, om ze te laten corrigeren of verwijderen en om bezwaar te maken tegen het gebruik ervan. Omdat wij zelf geen persoonsgegevens bewaren, kun je verzoeken over advertentiegegevens het best rechtstreeks richten aan de hierboven genoemde advertentiebedrijven (hun eigen privacybeleid is van toepassing). Voor al het andere kun je mailen naar {email}.',
           'Als dit beleid verandert, wordt de nieuwe versie op deze pagina gepubliceerd met een nieuwe datum bij “Laatst bijgewerkt”.',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: 'Advertenties en derden',
         paragraphs: [
-          'De site toont advertenties van Google AdSense en Adsterra en kan linken naar andere websites. Wij hebben geen controle over content van derden, en een link of advertentie is geen aanbeveling. In het privacybeleid lees je hoe advertenties en cookies werken.',
+          'De site toont advertenties van Adsterra en kan linken naar andere websites. Wij hebben geen controle over content van derden, en een link of advertentie is geen aanbeveling. In het privacybeleid lees je hoe advertenties en cookies werken.',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: 'Advertenties',
         paragraphs: [
-          'De advertenties op deze site worden getoond door Google, Adsterra en hun partners. Dat ze verschijnen is geen aanbeveling van een product of dienst, en wij kiezen niet welke advertenties je ziet.',
+          'De advertenties op deze site worden getoond door Adsterra en haar partners. Dat ze verschijnen is geen aanbeveling van een product of dienst, en wij kiezen niet welke advertenties je ziet.',
         ],
       },
       {

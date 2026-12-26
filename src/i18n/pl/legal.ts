@@ -7,14 +7,6 @@ export const legal = {
   privacy: {
     sections: [
       {
-        heading: 'Reklamy (Google AdSense)',
-        paragraphs: [
-          'Aby strona mogła być bezpłatna, wyświetlamy reklamy z Google AdSense. Zewnętrzni dostawcy, w tym Google, używają plików cookie, aby wyświetlać reklamy na podstawie wcześniejszych wizyt na tej i innych stronach.',
-          'Dzięki reklamowym plikom cookie Google, w tym plikowi cookie DoubleClick DART, Google i jego partnerzy mogą wyświetlać Ci reklamy na podstawie odwiedzin tej strony i innych stron w internecie. Inne zewnętrzne sieci i dostawcy reklam działający przez AdSense mogą też zapisywać pliki cookie lub odczytywać identyfikatory z Twojej przeglądarki. Nie mamy nad nimi kontroli i obowiązują ich własne polityki prywatności.',
-          'Personalizowane reklamy możesz wyłączyć w Ustawieniach reklam Google (adssettings.google.com) lub na stronie www.aboutads.info. Informacje o tym, jak Google wykorzystuje dane ze stron korzystających z jego usług, znajdziesz pod adresem policies.google.com/technologies/partner-sites.',
-        ],
-      },
-      {
         heading: 'Reklamy (Adsterra)',
         paragraphs: [
           'Na niektórych stronach wyświetlamy także reklamy Adsterra, sieci reklamowej. Adsterra i jej partnerzy mogą zapisywać pliki cookie lub odczytywać identyfikatory z Twojej przeglądarki, aby dostarczać reklamy i mierzyć ich skuteczność. Nie mamy nad nimi kontroli i obowiązują ich własne polityki prywatności (zob. adsterra.com/privacy-policy).',
@@ -42,7 +34,7 @@ export const legal = {
       {
         heading: 'Twoje prawa i kontakt',
         paragraphs: [
-          'W zależności od miejsca zamieszkania możesz mieć prawo zapytać, jakie dane są o Tobie przechowywane, poprosić o ich poprawienie lub usunięcie oraz sprzeciwić się ich wykorzystywaniu. Ponieważ sami nie przechowujemy danych osobowych, prośby dotyczące danych reklamowych najlepiej kierować do Google przez linki powyżej. We wszystkich innych sprawach napisz na {email}.',
+          'W zależności od miejsca zamieszkania możesz mieć prawo zapytać, jakie dane są o Tobie przechowywane, poprosić o ich poprawienie lub usunięcie oraz sprzeciwić się ich wykorzystywaniu. Ponieważ sami nie przechowujemy danych osobowych, prośby dotyczące danych reklamowych najlepiej kierować bezpośrednio do wymienionych wyżej firm reklamowych (obowiązują ich własne polityki prywatności). We wszystkich innych sprawach napisz na {email}.',
           'Jeśli ta polityka się zmieni, nowa wersja pojawi się na tej stronie z nową datą ostatniej aktualizacji.',
         ],
       },
@@ -74,7 +66,7 @@ export const legal = {
       {
         heading: 'Reklamy i podmioty trzecie',
         paragraphs: [
-          'Strona wyświetla reklamy z Google AdSense i Adsterra oraz może zawierać linki do innych witryn. Nie mamy kontroli nad treściami podmiotów trzecich, a link lub reklama nie oznaczają naszej rekomendacji. Jak działają reklamy i pliki cookie, wyjaśnia Polityka prywatności.',
+          'Strona wyświetla reklamy z Adsterra oraz może zawierać linki do innych witryn. Nie mamy kontroli nad treściami podmiotów trzecich, a link lub reklama nie oznaczają naszej rekomendacji. Jak działają reklamy i pliki cookie, wyjaśnia Polityka prywatności.',
         ],
       },
       {
@@ -123,7 +115,7 @@ export const legal = {
       {
         heading: 'Reklamy',
         paragraphs: [
-          'Reklamy na tej stronie wyświetlają Google, Adsterra i ich partnerzy. Ich obecność nie oznacza rekomendacji żadnego produktu ani usługi, a my nie wybieramy, jakie reklamy widzisz.',
+          'Reklamy na tej stronie wyświetlają Adsterra i jej partnerzy. Ich obecność nie oznacza rekomendacji żadnego produktu ani usługi, a my nie wybieramy, jakie reklamy widzisz.',
         ],
       },
       {

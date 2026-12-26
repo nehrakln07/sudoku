@@ -376,14 +376,14 @@ export const pages = {
   },
   privacy: {
     title: 'Privacy Policy | Sudoku Toki',
-    description: 'How Sudoku Toki handles data: what stays on your device, how Google AdSense ads and cookies work, and your choices.',
+    description: 'How Sudoku Toki handles data: what stays on your device, how ads and cookies work, and your choices.',
     h1: 'Privacy Policy',
     updated: 'Last updated: 1 December 2026',
     sections: [
       {
         heading: 'The short version',
         paragraphs: [
-          'Sudoku Toki has no accounts and never asks for personal information, and your games stay in your browser. To keep the site free we show ads from Google AdSense and use Google Tag Manager for anonymous usage measurement. These Google services may use cookies and similar technologies, as explained below.',
+          'Sudoku Toki has no accounts and never asks for personal information, and your games stay in your browser. To keep the site free we show ads from Adsterra and use Google Tag Manager for anonymous usage measurement. These services may use cookies and similar technologies, as explained below.',
         ],
       },
       {

@@ -154,7 +154,7 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
 
   // Once the page is parsed and the browser is idle, so ads never compete with the game for the first paint. This
   // deliberately does not wait for the window `load` event: that event also waits for every third-party request, and
-  // where Google's hosts (Tag Manager, AdSense) are blocked, as in mainland China, those requests hang and `load`
+  // where Google's hosts (Tag Manager) are blocked, as in mainland China, those requests hang and `load`
   // can be delayed for a minute or more, or until the visitor has left.
   const kickoff = () => {
     const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void }).requestIdleCallback;
