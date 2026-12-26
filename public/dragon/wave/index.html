@@ -710,6 +710,17 @@ requestAnimationFrame(t => { last = t; frame(t); });
     box.appendChild(o);
     var t = document.createElement('script');
     t.async = true; t.setAttribute('data-cfasync', 'false'); t.src = 'https://bauval.org/22/' + size.key;
+    // Same adsterra_load_failed event as src/lib/adsterra.ts: error, timeout (10 s) or empty (script ran, no ad after 6 s).
+    var started = Date.now(), settled = false, sent = {}, slot = size === sizes.leader ? 'leader' : 'strip';
+    function report(reason) {
+      if (sent[reason]) return;
+      sent[reason] = true;
+      var host = ''; try { host = new URL(t.src).hostname; } catch (e) {}
+      (window.dataLayer = window.dataLayer || []).push({ event: 'adsterra_load_failed', adsterra_format: 'banner', adsterra_slot: slot, adsterra_reason: reason, adsterra_host: host, adsterra_ms: Date.now() - started });
+    }
+    var watchdog = setTimeout(function () { if (!settled) report('timeout'); }, 10000);
+    t.onerror = function () { settled = true; clearTimeout(watchdog); report('error'); };
+    t.onload = function () { settled = true; clearTimeout(watchdog); setTimeout(function () { if (!box.querySelector('iframe')) report('empty'); }, 6000); };
     box.appendChild(t);
   }
   function start() {

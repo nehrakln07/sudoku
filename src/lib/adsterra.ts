@@ -43,18 +43,58 @@ export function adsterraDecision(input: DecisionInput): boolean {
 export function runAdsterra(config: AdsterraClientConfig, decide: (input: DecisionInput) => boolean): void {
   const win = window as unknown as {
     atOptions?: unknown;
+    dataLayer?: unknown[];
     __tcfapi?: (command: string, version: number, callback: (data: DecisionInput['tcf'], ok: boolean) => void) => void;
   };
 
-  function add(src: string, parent: Element, done?: () => void): void {
+  // One `adsterra_load_failed` event per page for each distinct failure, pushed to the Tag Manager data layer.
+  // Parameters: adsterra_format (banner, native, social_bar, popunder), adsterra_slot (banner size name, or
+  // "default"), adsterra_reason, adsterra_host (the ad host that was asked) and adsterra_ms (time since the request).
+  // Reasons: "error" (the request failed: blocked, DNS, reset), "timeout" (no answer within 10 s) and "empty" (the
+  // script loaded but no ad appeared: for example the ad's own requests were blocked).
+  const reported: Record<string, boolean> = {};
+  function report(format: string, slot: string, reason: string, src: string, started: number): void {
+    const key = [format, slot, reason, src].join('|');
+    if (reported[key]) return;
+    reported[key] = true;
+    let host = '';
+    try {
+      host = new URL(src).hostname;
+    } catch {
+      host = '';
+    }
+    const layer = win.dataLayer || (win.dataLayer = []);
+    layer.push({ event: 'adsterra_load_failed', adsterra_format: format, adsterra_slot: slot, adsterra_reason: reason, adsterra_host: host, adsterra_ms: Date.now() - started });
+  }
+
+  function add(src: string, parent: Element, format: string, slot: string, done?: () => void): void {
     const script = document.createElement('script');
     script.async = true;
     script.src = src;
     script.setAttribute('data-cfasync', 'false');
-    if (done) {
-      script.onload = done;
-      script.onerror = done;
-    }
+    const started = Date.now();
+    let settled = false;
+    const watchdog = setTimeout(() => {
+      if (!settled) report(format, slot, 'timeout', src, started);
+    }, 10000);
+    script.onerror = () => {
+      settled = true;
+      clearTimeout(watchdog);
+      report(format, slot, 'error', src, started);
+      if (done) done();
+    };
+    script.onload = () => {
+      settled = true;
+      clearTimeout(watchdog);
+      // Formats with a container must have put something in it a moment after their script ran.
+      const probe = format === 'banner' ? 'iframe' : format === 'native' ? '*:not(script)' : '';
+      if (probe) {
+        setTimeout(() => {
+          if (!parent.querySelector(probe)) report(format, slot, 'empty', src, started);
+        }, 6000);
+      }
+      if (done) done();
+    };
     parent.appendChild(script);
   }
 
@@ -100,17 +140,17 @@ export function runAdsterra(config: AdsterraClientConfig, decide: (input: Decisi
           advanced = true;
           next();
         };
-        add(banner.src, target, advance);
+        add(banner.src, target, 'banner', target.getAttribute('data-adx-size') || 'default', advance);
         setTimeout(advance, 10000);
       };
       next();
     }
     if (config.native && config.native.enabled) {
       const native = document.querySelector<HTMLElement>('[data-adx="native"]');
-      if (native) add(config.native.src, native);
+      if (native) add(config.native.src, native, 'native', 'default');
     }
-    if (config.popunder) add(config.popunder, document.body);
-    if (config.socialBar) add(config.socialBar, document.body);
+    if (config.popunder) add(config.popunder, document.body, 'popunder', 'default');
+    if (config.socialBar) add(config.socialBar, document.body, 'social_bar', 'default');
   }
 
   function start(): void {

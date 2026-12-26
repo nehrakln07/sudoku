@@ -52,10 +52,12 @@ describe('serialisation', () => {
 /** A just-enough DOM to watch what the loader does. */
 type Child = { src?: string; text?: string; onload?: () => void; onerror?: () => void };
 
-function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolean; autoLoad?: boolean }) {
+function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolean; autoLoad?: boolean; filled?: boolean }) {
   const appended: Array<{ parent: string; src?: string; text?: string }> = [];
   /** Scripts waiting for their onload when autoLoad is off. */
   const pending: Array<() => void> = [];
+  /** onerror handlers of the scripts added so far, so a test can make one fail. */
+  const errors: Array<() => void> = [];
   const slots: Record<string, { hidden: boolean }> = {};
   const mk = (name: string, visible: boolean, size?: string) => ({
     name,
@@ -63,8 +65,11 @@ function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolea
     hidden: false,
     offsetParent: visible ? {} : null,
     closest: () => slots[name]!,
+    /** Whether the ad put anything (an iframe, native markup) into the container. */
+    querySelector: () => (options.filled === false ? null : {}),
     appendChild(child: Child) {
       appended.push({ parent: name, src: child.src, text: child.text });
+      if (child.src && child.onerror) errors.push(child.onerror);
       if (child.src && child.onload) {
         if (options.autoLoad === false) pending.push(child.onload);
         else child.onload();
@@ -80,7 +85,13 @@ function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolea
     mystery: mk('mystery', options.visible.mystery ?? false, 'unknown'),
   };
   for (const name of Object.keys(boxes)) slots[name] = { hidden: false };
-  const body = { appendChild: (child: Child) => appended.push({ parent: 'body', src: child.src }) };
+  const body = {
+    appendChild(child: Child) {
+      appended.push({ parent: 'body', src: child.src });
+      if (child.onerror) errors.push(child.onerror);
+      if (child.onload && options.autoLoad !== false) child.onload();
+    },
+  };
   const document = {
     readyState: 'complete',
     body,
@@ -92,7 +103,7 @@ function fakeDom(options: { visible: Record<string, boolean>; hasNative?: boolea
     },
     querySelector: (selector: string) => (selector === '[data-adx="native"]' && options.hasNative !== false ? boxes.native : null),
   };
-  return { document, appended, slots, pending };
+  return { document, appended, slots, pending, errors };
 }
 
 describe('runAdsterra', () => {
@@ -110,10 +121,14 @@ describe('runAdsterra', () => {
 
   function run(dom: ReturnType<typeof fakeDom>, allow: boolean, extra: Partial<AdsterraClientConfig> = {}) {
     vi.stubGlobal('document', dom.document);
-    vi.stubGlobal('window', { requestIdleCallback: (cb: () => void) => cb(), addEventListener() {} });
+    const win: { dataLayer?: Array<Record<string, unknown>> } & Record<string, unknown> = { requestIdleCallback: (cb: () => void) => cb(), addEventListener() {} };
+    vi.stubGlobal('window', win);
     vi.stubGlobal('getComputedStyle', () => ({ position: 'static' }));
     runAdsterra({ ...config, ...extra }, () => allow);
+    return win;
   }
+
+  const failures = (win: { dataLayer?: Array<Record<string, unknown>> }) => (win.dataLayer ?? []).filter((e) => e.event === 'adsterra_load_failed');
 
   const bannerLoads = (dom: ReturnType<typeof fakeDom>, parent: string) => dom.appended.filter((a) => a.parent === parent && a.src === 'https://ads.example/banner').length;
 
@@ -188,6 +203,62 @@ describe('runAdsterra', () => {
     runAdsterra(config, (input) => input.timeZone !== 'Europe/Paris');
     expect(tcf).not.toHaveBeenCalled();
     expect(bannerLoads(dom, 'side')).toBe(1);
+  });
+
+  describe('load failure events', () => {
+    it('pushes adsterra_load_failed when a banner script fails, and still moves on to the next banner', () => {
+      const dom = fakeDom({ visible: { side: true, end: true }, autoLoad: false });
+      const win = run(dom, true);
+      dom.errors.shift()!();
+      expect(failures(win)).toEqual([
+        { event: 'adsterra_load_failed', adsterra_format: 'banner', adsterra_slot: 'default', adsterra_reason: 'error', adsterra_host: 'ads.example', adsterra_ms: expect.any(Number) },
+      ]);
+      expect(bannerLoads(dom, 'end')).toBe(1);
+    });
+
+    it('reports a script that never answers as a timeout, once', () => {
+      vi.useFakeTimers();
+      const dom = fakeDom({ visible: { side: true }, autoLoad: false });
+      const win = run(dom, true);
+      expect(failures(win)).toEqual([]);
+      vi.advanceTimersByTime(10000);
+      vi.advanceTimersByTime(10000);
+      expect(failures(win).map((e) => e.adsterra_reason)).toContain('timeout');
+      expect(failures(win).filter((e) => e.adsterra_format === 'banner' && e.adsterra_reason === 'timeout')).toHaveLength(1);
+    });
+
+    it('reports a script that loaded but drew no ad as empty', () => {
+      vi.useFakeTimers();
+      const dom = fakeDom({ visible: { side: true }, filled: false });
+      const win = run(dom, true);
+      expect(failures(win)).toEqual([]);
+      vi.advanceTimersByTime(6000);
+      expect(failures(win).map((e) => `${e.adsterra_format}:${e.adsterra_reason}`).sort()).toEqual(['banner:empty', 'native:empty']);
+    });
+
+    it('sends nothing when the ads load and draw', () => {
+      vi.useFakeTimers();
+      const dom = fakeDom({ visible: { side: true, end: true } });
+      const win = run(dom, true, { socialBar: 'https://ads.example/bar' });
+      vi.advanceTimersByTime(30000);
+      expect(failures(win)).toEqual([]);
+    });
+
+    it('reports one event per distinct failure, not one per slot', () => {
+      const dom = fakeDom({ visible: { side: true, end: true } });
+      const win = run(dom, true);
+      dom.errors.forEach((fail) => fail());
+      expect(failures(win).filter((e) => e.adsterra_format === 'banner')).toHaveLength(1);
+    });
+
+    it('covers the social bar and pop-under, which have no container to check', () => {
+      const dom = fakeDom({ visible: { side: true } });
+      const win = run(dom, true, { popunder: 'https://pop.example/p', socialBar: 'https://bar.example/b' });
+      dom.errors.forEach((fail) => fail());
+      const formats = failures(win).map((e) => `${e.adsterra_format}@${e.adsterra_host}`);
+      expect(formats).toContain('social_bar@bar.example');
+      expect(formats).toContain('popunder@pop.example');
+    });
   });
 
   it('loads a banner of another size with its own key, and collapses sizes that are not configured', () => {
